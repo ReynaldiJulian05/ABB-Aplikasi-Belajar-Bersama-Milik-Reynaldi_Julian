@@ -9,7 +9,7 @@
 > **ABB — Aplikasi Belajar Bersama** dibuat dan dibagikan secara **100% GRATIS** oleh **Reynaldi Julian**.  
 > **Jika Anda membayar** untuk mendapatkan file ini melalui *marketplace* (Shopee, Tokopedia, TikTok Shop, dll.), media sosial, atau grup berbayar, **Anda telah ditipu**.  
 > Segera ajukan **pengembalian dana (*refund*)**, beri ulasan peringatan untuk pembeli lain, dan laporkan tautan penjual ke: **reynaldijulian05@gmail.com**
-
+> Link Resmi hanya ada di https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/
 Platform belajar mandiri *single-file* HTML yang dirancang untuk membantu pelajar Indonesia mempersiapkan **SPMB PKN STAN** dan **UTBK-SNBT** secara terstruktur, kredibel, dan dapat digunakan **100% tanpa koneksi internet**.
 
 ---
