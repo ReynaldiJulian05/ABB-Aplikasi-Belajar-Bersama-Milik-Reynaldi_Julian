@@ -1,0 +1,304 @@
+/* ABB — Aplikasi Belajar Bersama v15.0 (Modular + PWA) | by Reynaldi Julian | src/css/05-print.css */
+    /* ==================== v14.2 PRINT FIX STYLES (ZERO OVERLAP & CLEAN PAGE BREAK) ==================== */
+    @media print {
+      @page {
+        size: auto;
+        margin: 11mm 11mm 12mm 11mm;
+      }
+      :root, body, body.dark {
+        --bg: #ffffff !important;
+        --surface: #ffffff !important;
+        --surface-alt: #f8fafc !important;
+        --text: #0f172a !important;
+        --text-muted: #334155 !important;
+        --border: #cbd5e1 !important;
+        --note-bg: #ffffff !important;
+        --note-border: #d97706 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 9.5pt !important;
+        line-height: 1.45 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, nav.tabs, .no-print, #exitPrintFocusBar, .pomo-bar,
+      .v12-breadcrumb, .v12-tts-bar, .toast-popup, .modal-backdrop,
+      #qrisLightboxOverlay, #tamperLockOverlay:not(.open) {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: relative !important;
+        z-index: 1 !important;
+      }
+      /* Izinkan container .card besar terpecah alami antar halaman agar tidak memotong border atau membuat halaman kosong */
+      .card {
+        box-shadow: none !important;
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 0 8px 0 !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+      .card-header {
+        margin-bottom: 8px !important;
+        padding-bottom: 6px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      h1, h2, h3, h4, summary {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      /* Jaga keutuhan kartu-kartu item kecil agar tidak terpotong di tengah */
+      .sd-to-review-item, .pasal-card, .notebook-box, .sd-to-hero-result,
+      .stat-box, .bookmark-item, .ieee-item-card, .sd-book-card,
+      .anti-resale-banner, .creator-card, .worked-box, .trap-box, tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+      }
+      .sd-to-review-item {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 9px 12px !important;
+        margin: 0 0 8px 0 !important;
+      }
+      .sd-to-review-item.ok { border-left: 4px solid #16a34a !important; }
+      .sd-to-review-item.bad { border-left: 4px solid #dc2626 !important; }
+      .sd-to-review-item.empty { border-left: 4px solid #64748b !important; }
+      .sd-svg-stage, .svg-box {
+        padding: 6px 8px !important;
+        margin: 6px 0 !important;
+        max-width: 280px !important;
+        border-width: 1px !important;
+        border-radius: 8px !important;
+        background: #ffffff !important;
+      }
+      .sd-svg-stage svg, .svg-box svg {
+        max-height: 115px !important;
+        width: auto !important;
+        max-width: 100% !important;
+      }
+      .notebook-box {
+        background: #fffbeb !important;
+        border: 1.5px dashed #d97706 !important;
+        border-radius: 7px !important;
+        padding: 7px 10px !important;
+        margin-top: 6px !important;
+        font-size: 8.5pt !important;
+      }
+      .anti-resale-banner {
+        padding: 6px 10px !important;
+        margin-bottom: 8px !important;
+        font-size: 8pt !important;
+      }
+      .table-wrap { overflow: visible !important; }
+      thead { display: table-header-group !important; }
+      /* Tabel pembungkus dinamis saat print: tfoot memesan ruang aman footer di SETIAP halaman */
+      table.abb-print-sheet,
+      table.abb-print-sheet > thead,
+      table.abb-print-sheet > tbody,
+      table.abb-print-sheet > tfoot,
+      table.abb-print-sheet > thead > tr,
+      table.abb-print-sheet > tbody > tr,
+      table.abb-print-sheet > tfoot > tr,
+      table.abb-print-sheet > thead > tr > td,
+      table.abb-print-sheet > tbody > tr > td,
+      table.abb-print-sheet > tfoot > tr > td {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      .abb-print-header-spacer {
+        height: 2mm !important;
+      }
+      .abb-print-footer-spacer {
+        height: 11mm !important;
+      }
+      .print-watermark-footer {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 8mm !important;
+        padding: 1mm 2mm !important;
+        text-align: center !important;
+        font-size: 7pt !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        color: #475569 !important;
+        border-top: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        z-index: 50 !important;
+      }
+      .print-watermark-diag {
+        display: block !important;
+        position: fixed !important;
+        top: 44% !important;
+        left: 5% !important;
+        right: 5% !important;
+        text-align: center !important;
+        font-size: 24pt !important;
+        font-weight: 800 !important;
+        color: rgba(15, 23, 42, 0.045) !important;
+        transform: rotate(-26deg) !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+        user-select: none !important;
+      }
+    }
+
+    /* ==================== v14.3 PRINT V2 (FIX CTRL+P BLANK + ADJUSTABLE A4/CUSTOM) ==================== */
+    .abb-print-sheet, .abb-print-tbody, .abb-print-tcell { display: block; width: 100%; }
+    .abb-print-tfoot, .abb-print-tfoot-cell { display: none; }
+
+    #exitPrintFocusBar {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+      padding: 10px 16px !important;
+      border-bottom: 2px solid #f59e0b;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .abb-pbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .abb-pbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.79rem;
+    }
+    .abb-pctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #e2e8f0;
+      font-weight: 600;
+      margin: 0;
+    }
+    .abb-pctrl select {
+      width: auto !important;
+      padding: 3px 7px !important;
+      font-size: 0.78rem !important;
+      border-radius: 6px !important;
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border: 1px solid #475569 !important;
+    }
+    .abb-pctrl input[type="number"] {
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border: 1px solid #475569 !important;
+    }
+    body.print-focus.abb-print-clean #studyActionsDesktop,
+    body.print-focus.abb-print-clean .abb-print-ui-chrome {
+      display: none !important;
+    }
+
+    @media print {
+      /* KRITIS: Matikan semua animasi/transisi agar .view-panel.active (fadeIn opacity:0) TIDAK tercetak kosong saat Ctrl+P */
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .view-panel { display: none !important; }
+      .view-panel.active {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
+      /* Wrapper tabel statis murni CSS — memesan ruang footer di tiap halaman tanpa memindahkan <main> di DOM */
+      .abb-print-sheet {
+        display: table !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+        border: none !important;
+      }
+      .abb-print-tbody { display: table-row-group !important; }
+      .abb-print-tcell { display: table-cell !important; padding: 0 !important; border: none !important; vertical-align: top !important; }
+      .abb-print-tfoot { display: table-footer-group !important; }
+      .abb-print-tfoot-cell {
+        display: table-cell !important;
+        height: 11mm !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+      /* Sembunyikan tombol aksi & filter latihan saat clean mode aktif (default ON) */
+      body.abb-print-clean #studyActionsDesktop,
+      body.abb-print-clean .abb-print-ui-chrome {
+        display: none !important;
+      }
+      body.abb-print-fit1 .sd-to-review-item,
+      body.abb-print-fit1 .options-list,
+      body.abb-print-fit1 .option-item {
+        margin-bottom: 4px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+      }
+      main {
+        zoom: var(--abb-print-zoom, 1) !important;
+      }
+    }
+
+    /* ==================== v14.4 QUICK WIN STYLES (REDUCED MOTION & ERROR BANNER) ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    #abbGlobalErrorBanner {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+      background: #450a0a;
+      color: #fef2f2;
+      border: 2px solid #ef4444;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 100001;
+      display: none;
+      font-size: 0.84rem;
+    }
+    #abbGlobalErrorBanner.open { display: block; }
+    #abbGlobalErrorBanner pre {
+      margin: 6px 0 8px;
+      padding: 6px 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 90px;
+      overflow-y: auto;
+      color: #fecaca;
+    }

@@ -1,0 +1,19 @@
+{
+  "name": "abb-aplikasi-belajar-bersama",
+  "version": "15.0.0",
+  "description": "ABB — Aplikasi Belajar Bersama by Reynaldi Julian (100% Gratis, Offline-First Modular + PWA untuk SD Kelas 1-6, UTBK-SNBT & SPMB PKN STAN)",
+  "author": "Reynaldi Julian <reynaldijulian05@gmail.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian.git"
+  },
+  "homepage": "https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/",
+  "scripts": {
+    "build": "node build.js",
+    "build:py": "python3 build.py",
+    "verify": "python3 verify.py",
+    "preview": "python3 -m http.server 8080"
+  }
+}

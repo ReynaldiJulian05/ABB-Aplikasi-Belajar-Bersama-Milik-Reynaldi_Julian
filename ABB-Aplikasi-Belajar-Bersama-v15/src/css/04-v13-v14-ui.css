@@ -1,0 +1,346 @@
+/* ABB — Aplikasi Belajar Bersama v15.0 (Modular + PWA) | by Reynaldi Julian | src/css/04-v13-v14-ui.css */
+    /* ==================== v13 STYLES (ATUR SESI, MODE ACAK SD, TKP 1-5 & EVALUASI 3 BAGIAN) ==================== */
+    .v13-session-panel {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .v13-session-panel.sd-theme {
+      border-color: #d97706;
+      border-left-color: #d97706;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+    }
+    .v13-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .v13-panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    .v13-sublabel {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      margin-bottom: 6px;
+    }
+    .v13-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .v13-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.14s;
+      touch-action: manipulation;
+    }
+    .v13-chip:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .v13-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .v13-session-panel.sd-theme .v13-chip.active { background: #d97706; border-color: #b45309; }
+    .v13-custom-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .v13-custom-wrap input[type="number"] {
+      width: 96px;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .v13-count-hint {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--warning);
+      margin-top: 5px;
+      min-height: 1.1em;
+    }
+    .v13-panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .v13-gen-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .v13-session-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: 1px solid var(--primary);
+    }
+    body.dark .v13-session-status-bar { color: #e2e8f0; }
+    .v13-sd-filter-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 860px) { .v13-sd-filter-layout { grid-template-columns: 1fr; } }
+    .v13-order-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+    }
+    .v13-order-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+      transition: all 0.14s;
+      touch-action: manipulation;
+    }
+    .v13-order-btn:hover { border-color: #7c3aed; }
+    .v13-order-btn.active { background: #7c3aed; color: #fff; border-color: #6d28d9; }
+    .v13-cross-mapel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1.5px solid currentColor;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      margin-left: auto;
+    }
+    .sd-card-text-only {
+      padding: 24px 22px;
+    }
+    .sd-card-text-only .sd-q-text {
+      margin: 16px 0 20px !important;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .v13-tkp-badge {
+      margin-left: auto;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v13-tkp-5 { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .v13-tkp-4 { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .v13-tkp-3 { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .v13-tkp-2 { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .v13-tkp-1 { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .v13-eval-section {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.92rem;
+    }
+    .v13-eval-up { border-left: 5px solid #2563eb; }
+    .v13-eval-back { border-left: 5px solid #16a34a; }
+    .v13-eval-weak { border-left: 5px solid #dc2626; background: var(--danger-soft); }
+    .v13-eval-forward { border-left: 5px solid #d97706; background: var(--warning-soft); }
+    .v13-weak-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .v13-weak-chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    /* ==================== v14 TAHAP 1 STYLES (MODE TRY-OUT SD KELAS 1–6) ==================== */
+    .sd-to-pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .sd-to-pkg-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sd-to-pkg-card:hover:not(:disabled) {
+      border-color: #d97706;
+      transform: translateY(-2px);
+    }
+    .sd-to-pkg-card.active {
+      border-color: #d97706;
+      background: #fffbeb;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.16);
+    }
+    body.dark .sd-to-pkg-card.active {
+      background: #2b2113;
+    }
+    .sd-to-pkg-card:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+    .sd-to-stage-fase-a .question-text {
+      font-size: clamp(1.18rem, 2.7vw, 1.42rem) !important;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+    .sd-to-stage-fase-a .option-item {
+      font-size: clamp(1.125rem, 2.3vw, 1.24rem) !important;
+      padding: 15px 18px;
+      border-radius: 15px;
+      border-width: 3px;
+      min-height: 60px;
+      font-weight: 700;
+    }
+    .sd-to-stage-fase-a .option-letter {
+      min-width: 36px;
+      height: 36px;
+      font-size: 1rem;
+    }
+    .sd-to-stage-fase-b .question-text {
+      font-size: clamp(1.06rem, 2.2vw, 1.22rem) !important;
+      font-weight: 700;
+    }
+    .sd-to-stage-fase-b .option-item {
+      font-size: 1.02rem;
+      padding: 13px 16px;
+      border-radius: 12px;
+      min-height: 52px;
+    }
+    .sd-to-stage-fase-c .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .sd-to-hero-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 2px solid var(--border);
+    }
+    .sd-to-hero-pass {
+      background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+      border-color: #16a34a;
+      color: #0f172a;
+    }
+    .sd-to-hero-retry {
+      background: linear-gradient(135deg, #fef3c7 0%, #ffedd5 100%);
+      border-color: #d97706;
+      color: #0f172a;
+    }
+    body.dark .sd-to-hero-pass {
+      background: linear-gradient(135deg, #14532d 0%, #422006 100%);
+      color: #f8fafc;
+    }
+    body.dark .sd-to-hero-retry {
+      background: linear-gradient(135deg, #451a03 0%, #431407 100%);
+      color: #f8fafc;
+    }
+    .sd-to-review-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+      break-inside: avoid;
+    }
+    .sd-to-review-item.ok { border-left: 5px solid #16a34a; }
+    .sd-to-review-item.bad { border-left: 5px solid #dc2626; }
+    .sd-to-review-item.empty { border-left: 5px solid #64748b; }
+
+
+    /* ==================== v14.1 TTS PRO STYLES ==================== */
+    .v12-tts-bar.tts-speaking {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+    }
+    .tts-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      margin-right: 4px;
+      animation: ttsPulse 1s infinite ease-in-out;
+    }
+    @keyframes ttsPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+    .tts-voice-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+    }
+

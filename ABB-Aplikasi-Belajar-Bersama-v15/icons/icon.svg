@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#1e3a8a"/>
+  <rect x="34" y="34" width="444" height="444" rx="82" fill="none" stroke="#f59e0b" stroke-width="10"/>
+  <rect x="84" y="114" width="164" height="270" rx="22" fill="#f59e0b"/>
+  <rect x="264" y="114" width="164" height="270" rx="22" fill="#ffffff"/>
+  <rect x="96" y="198" width="320" height="106" rx="26" fill="#0f172a" stroke="#f59e0b" stroke-width="8"/>
+  <text x="256" y="275" font-family="sans-serif" font-size="82" font-weight="bold" text-anchor="middle" fill="#ffffff">ABB</text>
+  <text x="256" y="438" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#fde68a">100% GRATIS</text>
+</svg>

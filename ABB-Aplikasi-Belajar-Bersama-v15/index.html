@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v15 Modular + PWA)</title>
+  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk SD (Kelas 1–6), UTBK-SNBT (7 subtes), dan SPMB PKN STAN (SKD). Dilengkapi generator soal, LKS, Try-Out, TTS Pro, mode cetak A4/Custom, dan 196 referensi IEEE terverifikasi." />
+  <meta name="author" content="Reynaldi Julian" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v15 Modular + PWA)" />
+  <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, UTBK-SNBT, dan SPMB PKN STAN dengan 196 daftar pustaka IEEE terverifikasi." />
+  <meta property="og:url" content="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Crect x='10' y='14' width='20' height='36' rx='3' fill='%23f59e0b'/%3E%3Crect x='34' y='14' width='20' height='36' rx='3' fill='%23ffffff'/%3E%3Ctext x='32' y='40' font-family='Segoe UI,sans-serif' font-size='15' font-weight='900' text-anchor='middle' fill='%230f172a'%3EABB%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ABB Belajar" />
+  <link rel="stylesheet" href="./src/css/01-base-layout.css" />
+  <link rel="stylesheet" href="./src/css/02-features.css" />
+  <link rel="stylesheet" href="./src/css/03-sd-mode.css" />
+  <link rel="stylesheet" href="./src/css/04-v13-v14-ui.css" />
+  <link rel="stylesheet" href="./src/css/05-print.css" />
+</head>
+<body>
+
+<div id="abbGlobalErrorBanner" class="no-print" role="alert" aria-live="assertive">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+    <strong>⚠️ Terjadi kendala teknis ringan pada aplikasi</strong>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('abbGlobalErrorBanner').classList.remove('open')">✕ Tutup</button>
+  </div>
+  <pre id="abbGlobalErrorText"></pre>
+  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+    <button type="button" class="btn btn-warning btn-sm" id="abbCopyErrorBtn">📋 Salin Detail Error</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="location.reload()">🔄 Muat Ulang Halaman</button>
+    <small style="color:#fecaca;">Laporkan ke reynaldijulian05@gmail.com bila kendala berulang.</small>
+  </div>
+</div>
+
+<div id="exitPrintFocusBar" class="no-print">
+  <div class="abb-pbar-row">
+    <span style="font-size:0.9rem;">🖨️ <strong>Mode Cetak &amp; Catatan</strong></span>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="btn btn-warning btn-sm" onclick="AbbPrint.fitOnePage()" title="Hitung skala otomatis agar seluruh konten aktif muat 1 halaman">📄 Fit 1 Halaman</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="AbbPrint.setScale(100)">100%</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="AbbPrint.printNow()">🖨️ Cetak / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="app.togglePrintFocus()">✕ Keluar</button>
+    </div>
+  </div>
+  <div class="abb-pbar-controls">
+    <label class="abb-pctrl">
+      <span>Kertas:</span>
+      <select id="abbPrintPaper" onchange="AbbPrint.setPaper(this.value)">
+        <option value="A4">A4 (210×297 mm)</option>
+        <option value="F4">F4 / Folio (215×330 mm)</option>
+        <option value="LETTER">Letter (216×279 mm)</option>
+        <option value="LEGAL">Legal (216×356 mm)</option>
+        <option value="CUSTOM">Custom (mm)...</option>
+      </select>
+    </label>
+    <span id="abbPrintCustomWrap" style="display:none; align-items:center; gap:4px; font-size:0.78rem;">
+      <input type="number" id="abbPrintCustomW" min="80" max="600" value="210" style="width:62px; padding:3px 6px; font-size:0.78rem;" oninput="AbbPrint.setCustomSize()" aria-label="Lebar kertas mm" />
+      <span>×</span>
+      <input type="number" id="abbPrintCustomH" min="80" max="900" value="297" style="width:62px; padding:3px 6px; font-size:0.78rem;" oninput="AbbPrint.setCustomSize()" aria-label="Tinggi kertas mm" />
+      <span>mm</span>
+    </span>
+    <label class="abb-pctrl">
+      <span>Orientasi:</span>
+      <select id="abbPrintOrient" onchange="AbbPrint.setOrient(this.value)">
+        <option value="portrait">Portrait</option>
+        <option value="landscape">Landscape</option>
+        <option value="auto">Auto</option>
+      </select>
+    </label>
+    <label class="abb-pctrl">
+      <span>Margin:</span>
+      <select id="abbPrintMargin" onchange="AbbPrint.setMargin(parseInt(this.value, 10))">
+        <option value="6">Tipis (6 mm)</option>
+        <option value="10" selected>Normal (10 mm)</option>
+        <option value="15">Lebar (15 mm)</option>
+      </select>
+    </label>
+    <label class="abb-pctrl" style="min-width:175px;">
+      <span>Skala: <strong id="abbPrintScaleLbl" style="color:#fbbf24;">100%</strong></span>
+      <input type="range" id="abbPrintScale" min="40" max="130" step="2" value="100" oninput="AbbPrint.setScale(parseInt(this.value, 10))" style="width:92px; accent-color:#f59e0b; cursor:pointer;" />
+    </label>
+    <label class="abb-pctrl" style="cursor:pointer;">
+      <input type="checkbox" id="abbPrintCleanToggle" checked onchange="AbbPrint.setCleanUi(this.checked)" style="width:15px; height:15px; accent-color:#22c55e;" />
+      <span>Sembunyikan tombol &amp; filter</span>
+    </label>
+    <label class="abb-pctrl" style="cursor:pointer;">
+      <input type="checkbox" id="abbPrintPreviewToggle" onchange="AbbPrint.setPreviewOnScreen(this.checked)" style="width:15px; height:15px; accent-color:#38bdf8;" />
+      <span>Pratinjau skala di layar</span>
+    </label>
+  </div>
+</div>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div class="brand" onclick="app.goHome()">
+      <span class="brand-badge" id="activeModeBadge">ABB</span>
+      <div>
+        <h1>ABB — Aplikasi Belajar Bersama <span class="brand-by">by Reynaldi Julian</span></h1>
+        <small id="activeModeSubtitle">Gratis 100% &bull; Pengganti Bimbel, Buku Teks, LKS &amp; Simulasi Ujian</small>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-warning btn-sm" id="homeSwitchBtn" onclick="app.goHome()" style="display:none;">🏠 Ganti Mode / Beranda</button>
+      <button type="button" class="btn btn-success btn-sm" id="pwaInstallBtn" onclick="AbbPWA.promptInstall()" style="display:none;" title="Pasang ABB ke layar utama untuk akses offline penuh">📲 Install App</button>
+      <button class="btn btn-ghost btn-sm" id="pomoToggleBtn" onclick="app.togglePomodoroBar()">🍅 Pomodoro</button>
+      <button class="btn btn-ghost btn-sm" onclick="app.togglePrintFocus()">🖨️ Mode Catatan</button>
+      <button type="button" class="btn btn-ghost btn-sm font-btn" onclick="app.openDonationModal('direct')" title="Dukung pembuat ABB secara sukarela">💛 Donasi</button>
+      <div class="font-ctrl-group" role="group" aria-label="Pengaturan ukuran teks">
+        <button type="button" class="btn btn-ghost btn-sm font-btn" onclick="app.changeFont(-1)" aria-label="Perkecil teks">A-</button>
+        <button type="button" class="btn btn-ghost btn-sm font-scale-pill" id="fontScaleIndicator" onclick="app.setFontSize(16, false)" title="Ketuk untuk reset ukuran teks ke 100%">100%</button>
+        <button type="button" class="btn btn-ghost btn-sm font-btn" onclick="app.changeFont(1)" aria-label="Perbesar teks">A+</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="themeBtn" onclick="app.toggleTheme()">🌙 Gelap</button>
+    </div>
+  </div>
+</header>
+
+<div id="pomodoroBar" class="pomo-bar no-print">
+  <div class="pomo-inner">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <strong>🍅 Mode Fokus Pomodoro:</strong>
+      <span id="pomoPhaseBadge" class="badge" style="background:#f59e0b; color:#0f172a;">Fokus Belajar (25m)</span>
+      <span id="pomoClock" class="pomo-clock">25:00</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="pomoStartBtn" onclick="app.togglePomodoroRun()">▶️ Mulai</button>
+      <button class="btn btn-ghost btn-sm" onclick="app.resetPomodoro()">🔄 Reset</button>
+      <button class="btn btn-ghost btn-sm" onclick="app.switchPomodoroPhase()">☕ Ganti Fokus/Istirahat</button>
+      <button class="btn btn-ghost btn-sm" onclick="app.togglePomodoroBar()">✕</button>
+    </div>
+  </div>
+</div>
+
+
+<nav class="tabs no-print" id="workspaceNav" style="display:none;">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="belajar" onclick="app.switchTab('belajar')">💡 1. Mode Belajar (Auto-Reset)</button>
+    <button class="tab-btn" data-tab="materi" onclick="app.switchTab('materi')">📚 2. Perpustakaan Materi, LKS &amp; Video</button>
+    <button class="tab-btn" data-tab="tryout" onclick="app.switchTab('tryout')">⏱️ 3. Mode Try-Out</button>
+    <button class="tab-btn" data-tab="analitik" onclick="app.switchTab('analitik')">📊 4. Analitik, Buku Salah &amp; Catatan</button>
+    <button class="tab-btn" data-tab="referensi" onclick="app.switchTab('referensi')">📖 5. Daftar Pustaka IEEE (196)</button>
+    <button class="tab-btn" data-tab="pengaturan" onclick="app.switchTab('pengaturan')">⚙️ 6. Pengaturan &amp; Profil</button>
+  </div>
+</nav>
+
+<div id="globalBreadcrumb" class="v12-breadcrumb no-print" aria-label="Breadcrumb navigasi"></div>
+
+<div class="abb-print-sheet"><div class="abb-print-tbody"><div class="abb-print-tcell">
+<main>
+  <!-- ==================== HOMEPAGE (BERANDA MULTI-MODE) ==================== -->
+  <section id="view-home" class="view-panel active">
+    <div class="card" style="background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:#fff; border:none;">
+      <div style="max-width:820px;">
+        <span class="badge" style="background:#f59e0b; color:#0f172a; margin-bottom:10px;">PLATFORM BELAJAR MANDIRI 100% GRATIS</span>
+        <h2 style="margin:6px 0 10px; font-size:1.75rem; line-height:1.25;">Belajar Mandiri SD (Kelas 1–6), UTBK-SNBT &amp; SPMB PKN STAN — 100% Gratis!</h2>
+        <p style="margin:0; color:#e2e8f0; font-size:0.98rem;">
+          Pilih jalur belajarmu di bawah ini. Setiap mode dilengkapi <strong>Mode Belajar Auto-Reset + Kotak Bahan Catatan Buku</strong>, <strong>Perpustakaan Materi &amp; LKS Interaktif + Video YouTube</strong>, <strong>Simulasi Try-Out Ber-Timer</strong>, <strong>Mode SD Interaktif/Visual + Audio TTS Offline</strong>, serta <strong>196 Daftar Pustaka Format IEEE Terverifikasi</strong> dengan progres terisolasi penuh di browser.
+        </p>
+      </div>
+    </div>
+
+    <!-- Banner Anti-Penipuan / Disinsentif Penjualan Ulang (v10 Shield) -->
+    <div class="anti-resale-banner" id="homeAntiResaleBanner">
+      🛡️ <strong>PERINGATAN 100% GRATIS — DILARANG DIPERJUALBELIKAN:</strong> <strong>ABB — Aplikasi Belajar Bersama</strong> dibuat &amp; dibagikan secara <strong>cuma-cuma</strong> oleh <strong>Reynaldi Julian</strong>. Jika Anda membayar untuk mendapatkan file ini di <em>marketplace</em>/lokapasar daring atau grup berbayar, Anda telah ditipu — segera ajukan <strong><em>refund</em></strong> dan laporkan penjual ke <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:700; text-decoration:underline;">reynaldijulian05@gmail.com</a>.
+    </div>
+
+    <!-- 3 Kartu Pilihan Mode Utama (v15 Modular + PWA) -->
+    <div class="grid-3" style="margin-bottom:22px;">
+      <!-- Kartu 1: SPMB PKN STAN -->
+      <div class="mode-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="badge badge-twk">SEKOLAH KEDINASAN</span>
+            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">300+ Soal + Generator Offline</span>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:1.35rem;">🏛️ Mode SPMB PKN STAN (SKD)</h3>
+          <p style="margin:0; font-size:0.92rem; color:var(--text-muted);">
+            Fokus pada <strong>TWK, TIU, dan TKP</strong> sesuai standar CAT BKN &amp; PermenPAN-RB 13/2026 (plus bonus latihan TPA &amp; TBI). Dilengkapi Bedah Pasal UUD 1945, rumus cepat TIU, matriks skor 1–5 TKP, dan Try-Out 90/100 menit dengan evaluasi <em>Passing Grade</em>.
+          </p>
+          <div style="margin-top:14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
+              <span>Progres Belajar PKN STAN</span>
+              <span id="homeStanProgressLabel">0 / 300 soal (0%)</span>
+            </div>
+            <div class="bar-track"><div id="homeStanProgressBar" class="bar-fill" style="width:0%;"></div></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="app.selectMode('STAN')">🚀 Masuk Mode PKN STAN</button>
+          <button class="btn btn-sm" onclick="app.selectMode('STAN', 'tryout')">⏱️ Try-Out</button>
+        </div>
+      </div>
+
+      <!-- Kartu 2: UTBK-SNBT -->
+      <div class="mode-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="badge badge-pm">SELEKSI PTN (SNPMB)</span>
+            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">7 Subtes Resmi SNPMB</span>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:1.35rem;">🎓 Mode UTBK-SNBT (7 Subtes)</h3>
+          <p style="margin:0; font-size:0.92rem; color:var(--text-muted);">
+            Mencakup lengkap <strong>TPS</strong> (PU, PPU, PBM, PK) dan <strong>Tes Literasi</strong> (LBI, LBE, Penalaran Matematika). Dilengkapi LKS Interaktif SNBT, bedah EYD V, analisis teks panjang &amp; <em>Data Sufficiency</em>, serta Try-Out per subtes maupun paket penuh.
+          </p>
+          <div style="margin-top:14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
+              <span>Progres Belajar UTBK-SNBT</span>
+              <span id="homeSnbtProgressLabel">0 / 49 soal (0%)</span>
+            </div>
+            <div class="bar-track"><div id="homeSnbtProgressBar" class="bar-fill" style="width:0%; background:#0891b2;"></div></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#0891b2; border-color:#0891b2;" onclick="app.selectMode('SNBT')">🚀 Masuk Mode UTBK-SNBT</button>
+          <button class="btn btn-sm" onclick="app.selectMode('SNBT', 'tryout')">⏱️ Try-Out</button>
+        </div>
+      </div>
+
+      <!-- Kartu 3: Mode SD / Sekolah Dasar (Kelas 1–6) -->
+      <div class="mode-card mode-card-sd">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge" style="background:#fef3c7; color:#92400e;">KURIKULUM MERDEKA</span>
+            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">Fase A, B &amp; C &bull; Visual + Audio</span>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:1.35rem;">🎒 Mode SD / Sekolah Dasar (Kelas 1–6)</h3>
+          <p style="margin:0; font-size:0.92rem; color:var(--text-muted);">
+            Desain ceria &amp; ramah anak untuk <strong>Kelas 1–6</strong>. Dilengkapi ilustrasi <strong>SVG interaktif</strong>, tombol <strong>🔊 Dengarkan Soal</strong> (offline), generator soal <code>KidsVisualEngine</code>, LKS mini, tautan buku resmi SIBI, serta <strong>isolasi data ketat per kelas</strong>.
+          </p>
+          <div style="margin-top:14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
+              <span>Total Progres Mode SD (K1–K6)</span>
+              <span id="homeSdProgressLabel">0 / 71 soal (0 ⭐)</span>
+            </div>
+            <div class="bar-track"><div id="homeSdProgressBar" class="bar-fill" style="width:0%; background:#f59e0b;"></div></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#d97706; border-color:#d97706;" onclick="app.openSdMode()">🚀 Pilih Kelas 1 – 6</button>
+          <button class="btn btn-sm" onclick="app.openSdClass(1)">🧒 Kelas 1</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Akses Cepat Daftar Pustaka & Pengaturan dari Beranda -->
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+      <button class="btn" onclick="app.openGlobalTab('referensi')">📖 Buka 196 Daftar Pustaka Standar IEEE Terverifikasi ([1]–[196])</button>
+      <button class="btn" onclick="app.openGlobalTab('pengaturan')">⚙️ Pengaturan, Reset Progres &amp; Profil Pembuat</button>
+    </div>
+
+    <!-- Target Harian & Kontrak Belajar If-Then (Zimmerman 2002; Gollwitzer 1999) -->
+    <div class="srl-card no-print" id="homeSrlCard">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:0.98rem;">🎯 Target Harian &amp; Rencana <em>If-Then</em></strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Berbasis <em>Self-Regulated Learning</em> (Zimmerman, 2002) &amp; <em>Implementation Intentions</em> (Gollwitzer, 1999).</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; font-size:0.82rem;">
+          <label for="dailyGoalInput" style="font-weight:600; color:var(--text-muted);">Target/hari:</label>
+          <input type="number" id="dailyGoalInput" min="5" max="200" value="15" style="width:68px; padding:4px 8px; font-size:0.84rem;" onchange="app.saveDailyGoal(this.value)" />
+          <span>soal</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;">
+        <span id="dailyGoalLabel">Progres Hari Ini: 0 / 15 soal (0%)</span>
+        <span id="dailyGoalStreak" style="color:var(--success);"></span>
+      </div>
+      <div class="bar-track" style="margin-bottom:12px;"><div id="dailyGoalBar" class="bar-fill" style="width:0%; background:#16a34a;"></div></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <input type="text" id="ifThenInput" style="flex:1; min-width:220px; font-size:0.85rem;" placeholder="Kontrak If-Then: Jika pukul 19.30 selesai makan malam, maka saya mengerjakan 15 soal TIU/PK..." />
+        <button type="button" class="btn btn-success btn-sm" onclick="app.saveIfThenPlan()">💾 Simpan Rencana</button>
+      </div>
+    </div>
+
+    <!-- Kartu Donasi Sukarela Interaktif di Beranda (v11 Shield) -->
+    <div class="donate-home-card no-print" id="homeDonationCard">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div style="flex:1; min-width:230px;">
+          <div style="font-size:0.78rem; font-weight:800; color:#e11d48; text-transform:uppercase; letter-spacing:0.5px;">💛 Apresiasi &amp; Dukungan Sukarela</div>
+          <div style="font-size:1.02rem; font-weight:800; margin-top:2px;">Merasa terbantu oleh ABB? Dukung pembuatnya!</div>
+          <div style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">
+            Seluruh fitur tetap <strong>100% gratis tanpa iklan</strong>. Donasi sukarela via <strong>QRIS</strong> atau <strong>BCA <code>7621507781</code></strong> (a.n. Reynaldi Julian) sangat membantu semangat pembaruan soal &amp; materi.
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-sm" onclick="app.copyBankAccount()">📋 Salin BCA</button>
+          <button type="button" class="btn btn-donate btn-sm" onclick="app.openDonationModal('direct')">💛 Buka QRIS &amp; Donasi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer / Badge Profil Pembuat di Homepage -->
+    <footer class="creator-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.6px; font-weight:700; color:var(--primary);">Tentang Aplikasi &amp; Identitas Pembuat</div>
+          <div style="font-size:1.05rem; font-weight:800; margin-top:3px;">Dibuat oleh: Reynaldi Julian</div>
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-top:2px;">
+            Email: <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:600; text-decoration:underline;">reynaldijulian05@gmail.com</a>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">
+            GitHub Resmi: <a href="https://github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline; word-break:break-all;">github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian</a>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">
+            Link Resmi Sementara: <a href="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline; word-break:break-all;">abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev</a>
+          </div>
+        </div>
+        <div style="font-size:0.84rem; color:var(--text-muted); max-width:440px;">
+          <strong>ABB — Aplikasi Belajar Bersama</strong> (Mode SD Kelas 1–6, UTBK-SNBT &amp; SPMB PKN STAN <strong>v15 Modular + PWA</strong>) dirancang untuk membantu pelajar belajar otodidak secara terstruktur, kredibel, dan 100% gratis.
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== TAB 1: MODE BELAJAR (DINAMIS PER MODE) ==================== -->
+  <section id="view-belajar" class="view-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="studyModeTitle">💡 Mode Belajar Mandiri</h2>
+          <small style="color:var(--text-muted);">Tanpa batas waktu. Jawab soal untuk membuka kotak <strong>📖 Materi &amp; Bahan Catatan Buku</strong>.</small>
+        </div>
+        <div id="studyActionsDesktop" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="stat-box" style="padding:5px 11px;"><span class="label">Belajar: </span><strong id="studyStopwatch">00:00:00</strong></span>
+          <button class="btn btn-sm" id="studyPauseBtn" onclick="app.toggleStudyTimer()">⏸️ Jeda</button>
+          <button class="btn btn-warning btn-sm" onclick="app.resetStudyProgress(true)">🔄 Reset Progres</button>
+          <button class="btn btn-primary btn-sm" id="btnGenExtra" onclick="app.generateExtraQuestions()">⚡ +5 Soal Baru</button>
+          <span class="v13-gen-group" id="studyV13GenGroup">
+            <button type="button" class="btn btn-success btn-sm" onclick="app.v13GenerateBatch('study', 'visual')">🖼️ +3 Soal Bergambar</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="app.v13GenerateBatch('study', 'text')">📝 +3 Soal Teks</button>
+            <button type="button" class="btn btn-sm" onclick="app.v13GenerateBatch('study', 'mixed')">🎲 +3 Soal Campuran</button>
+          </span>
+          <button class="btn btn-danger btn-sm" id="btnMistakeMode" onclick="app.toggleMistakeBankFilter()">📕 Latihan Soal Salah (<span id="mistakeCountBadge">0</span>)</button>
+          <button class="btn btn-sm" id="btnGenAI" onclick="app.generateAIQuestions()" title="Gunakan Gemini API (otomatis fallback ke generator offline jika API key kosong/limit)">✨ +3 Soal AI</button>
+        </div>
+      </div>
+
+      <!-- v13: Panel Atur Sesi Belajar (STAN & SNBT) -->
+      <div id="studySessionPanel" class="v13-session-panel no-print">
+        <div class="v13-panel-head">
+          <strong>🎛️ Atur Sesi Belajar</strong>
+          <small style="color:var(--text-muted);" id="studySessionPrefBadge">Aktif: 20 soal &bull; Campuran</small>
+        </div>
+        <div class="v13-panel-grid">
+          <div>
+            <span class="v13-sublabel">Jumlah Soal per Putaran</span>
+            <div class="v13-chip-row" id="studyCountPresets">
+              <button type="button" class="v13-chip" data-count="5" onclick="app.v13PickPreset('study', 5)">5</button>
+              <button type="button" class="v13-chip" data-count="10" onclick="app.v13PickPreset('study', 10)">10</button>
+              <button type="button" class="v13-chip" data-count="15" onclick="app.v13PickPreset('study', 15)">15</button>
+              <button type="button" class="v13-chip active" data-count="20" onclick="app.v13PickPreset('study', 20)">20</button>
+              <button type="button" class="v13-chip" data-count="30" onclick="app.v13PickPreset('study', 30)">30</button>
+              <button type="button" class="v13-chip" data-count="50" onclick="app.v13PickPreset('study', 50)">50</button>
+            </div>
+            <div class="v13-custom-wrap">
+              <label for="studyCustomCount" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Kustom (1–200):</label>
+              <input type="number" id="studyCustomCount" min="1" max="200" value="20" oninput="app.v13OnCustomCountInput('study', this)" />
+            </div>
+            <div id="studyCountHint" class="v13-count-hint" role="status" aria-live="polite"></div>
+          </div>
+          <div>
+            <span class="v13-sublabel">Format Soal</span>
+            <div class="v13-chip-row" id="studyFormatPills">
+              <button type="button" class="v13-chip active" data-format="mixed" onclick="app.v13PickFormat('study', 'mixed')">🎲 Campuran</button>
+              <button type="button" class="v13-chip" data-format="visual" onclick="app.v13PickFormat('study', 'visual')">🖼️ Khusus Gambar</button>
+              <button type="button" class="v13-chip" data-format="text" onclick="app.v13PickFormat('study', 'text')">📝 Khusus Teks</button>
+            </div>
+          </div>
+          <div>
+            <span class="v13-sublabel">Tingkat Kesulitan (v14 DOK)</span>
+            <div class="v13-chip-row" id="studyDiffPills">
+              <button type="button" class="v13-chip" data-diff="EASY" onclick="app.v14PickStudyDiff('EASY')">🟢 Dasar (DOK 2)</button>
+              <button type="button" class="v13-chip active" data-diff="MEDIUM" onclick="app.v14PickStudyDiff('MEDIUM')">🟡 Standar (DOK 2–3)</button>
+              <button type="button" class="v13-chip" data-diff="HARD" onclick="app.v14PickStudyDiff('HARD')">🔴 HOTS+ (DOK 3–4)</button>
+            </div>
+          </div>
+        </div>
+        <div class="v13-panel-actions">
+          <small style="color:var(--text-muted);">Preferensi otomatis tersimpan per mode (STAN / SNBT).</small>
+          <button type="button" class="btn btn-primary btn-sm" onclick="app.v13ApplyAndStartSession('study')">🚀 Terapkan &amp; Mulai Set Baru</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Auto-Reset -->
+      <div class="abb-print-ui-chrome" style="background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:0.87rem;">
+          <div>
+            <strong>Progres Set Aktif:</strong> <span id="studyProgressText">0 / 0 soal selesai (0%)</span>
+            <span style="color:var(--text-muted); margin-left:6px;">(<strong>Auto-Reset</strong> ke 0 saat set selesai)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:600; font-size:0.83rem; color:var(--text-muted);">Ukuran Set:</label>
+            <select id="studySetSize" style="width:auto; padding:4px 8px; font-size:0.83rem;" onchange="app.applyStudyFilters()">
+              <option value="10">Mini-Set 10 Soal</option>
+              <option value="20">Set 20 Soal</option>
+              <option value="ALL" selected>Semua Soal Sesuai Filter</option>
+            </select>
+          </div>
+        </div>
+        <div class="bar-track" style="margin-top:8px;">
+          <div id="studyProgressBar" class="bar-fill" style="width:0%; background:#16a34a;"></div>
+        </div>
+      </div>
+
+      <!-- v12: Interactive Subtes Pills & Filter Tipe Aktivitas (Adaptasi Mode SD) -->
+      <div class="no-print" style="margin-bottom:12px; padding:10px 12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <span style="font-size:0.78rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px;">🎯 Pilih Cepat Subtes</span>
+          <span id="studySessionStreak" class="v12-streak-pill">⭐ 0 Bintang &bull; 🔥 Streak 0</span>
+        </div>
+        <div id="studySubtesPills" class="v12-pill-bar"></div>
+        <div style="font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Tipe Aktivitas:</div>
+        <div id="studyActivityPills" class="v12-pill-bar" style="margin-bottom:0;">
+          <button type="button" class="v12-pill v12-pill-act active" data-act="ALL" onclick="app.setStudyActivityFilter('ALL')">📚 Semua</button>
+          <button type="button" class="v12-pill v12-pill-act" data-act="VISUAL" onclick="app.setStudyActivityFilter('VISUAL')">🖼️ Visual / Bergambar SVG</button>
+          <button type="button" class="v12-pill v12-pill-act" data-act="TEXT" onclick="app.setStudyActivityFilter('TEXT')">📝 Latihan Teks</button>
+          <button type="button" class="v12-pill v12-pill-act" data-act="HOTS" onclick="app.setStudyActivityFilter('HOTS')">🔥 HOTS / Sulit</button>
+          <button type="button" class="v12-pill v12-pill-act" data-act="ARCHIVE" onclick="app.setStudyActivityFilter('ARCHIVE')">🏛️ Pola Klasik</button>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="grid-3 abb-print-ui-chrome" style="margin-bottom:14px;">
+        <div>
+          <label class="field-label">Cari Kata Kunci (Live Search)</label>
+          <input type="text" id="studySearch" placeholder="Cari topik, pasal, rumus, EYD..." oninput="app.applyStudyFilters()" />
+        </div>
+        <div>
+          <label class="field-label">Filter Subtes</label>
+          <select id="studySubtes" onchange="app.applyStudyFilters()"></select>
+        </div>
+        <div>
+          <label class="field-label">Tingkat Kesulitan</label>
+          <select id="studyDiff" onchange="app.applyStudyFilters()">
+            <option value="ALL">Semua Level</option>
+            <option value="Mudah">Mudah</option>
+            <option value="Sedang">Sedang</option>
+            <option value="Sulit">Sulit / HOTS</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="study-toggle-row no-print">
+        <label title="Campur acak urutan subtes &amp; topik untuk melatih daya transfer saat ujian asli (Bjork &amp; Bjork, 2011)">
+          <input type="checkbox" id="interleavingToggle" onchange="app.toggleInterleaving(this.checked)" />
+          <span>🔀 Mode Campur Acak (<em>Interleaving</em>)</span>
+        </label>
+        <label title="Pilih tingkat keyakinan sebelum menjawab untuk mendeteksi Miskonsepsi Kritis (Butterfield &amp; Metcalfe, 2001)">
+          <input type="checkbox" id="confidenceToggle" checked onchange="app.toggleConfidenceMode(this.checked)" />
+          <span>🎯 Kalibrasi Keyakinan (Yakin/Ragu/Tebak)</span>
+        </label>
+      </div>
+
+      <div id="studyContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: PERPUSTAKAAN MATERI, LKS & VIDEO (DINAMIS PER MODE) ==================== -->
+  <section id="view-materi" class="view-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="libraryModeTitle">📚 Perpustakaan Materi, LKS Interaktif &amp; Video Belajar</h2>
+          <small style="color:var(--text-muted);" id="libraryModeDesc">Materi mendalam pengganti buku teks &amp; LKS.</small>
+        </div>
+        <button class="btn btn-primary btn-sm no-print" onclick="app.togglePrintFocus()">🖨️ Mode Ramah Cetak</button>
+      </div>
+
+      <!-- Konten Perpustakaan Khusus PKN STAN -->
+      <div id="libraryStanWrap">
+        <div class="subnav-pills no-print">
+          <button class="subnav-pill active" onclick="app.jumpTo('stan-lks', this)">📝 LKS Interaktif SKD</button>
+          <button class="subnav-pill" onclick="app.jumpTo('stan-pasal', this)">⚖️ Bedah Pasal UUD 1945</button>
+          <button class="subnav-pill" onclick="app.jumpTo('stan-video', this)">🎬 Video YouTube SKD</button>
+          <button class="subnav-pill" onclick="app.jumpTo('stan-modul', this)">📘 10 Modul Lengkap</button>
+        </div>
+
+        <div id="stan-lks" class="card" style="background:var(--surface-alt);">
+          <div class="card-header">
+            <h3 class="card-title">📝 LKS Interaktif SPMB PKN STAN (TWK, TIU, TKP)</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-warning btn-sm" onclick="app.bookmarkLibraryMaterial('STAN-LKS', 'Ringkasan LKS & Bedah Pasal UUD 1945 (PKN STAN)')">🔖 Simpan ke Catatan</button>
+              <button class="btn btn-sm" onclick="app.renderStanLibrary()">🔄 Reset LKS</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0;">LKS 1 (TWK): Cocokkan Pasal Krusial UUD 1945</h4>
+            <div id="lks1Container"></div>
+            <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-primary btn-sm" onclick="app.checkLks1()">✅ Cek Jawaban</button>
+              <strong id="lks1Result"></strong>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0;">LKS 2 (TIU): Deret Angka Bertahap (Mudah &rarr; HOTS)</h4>
+            <div id="lks2Container"></div>
+            <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-primary btn-sm" onclick="app.checkLks2()">✅ Cek Jawaban</button>
+              <strong id="lks2Result"></strong>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <h4 style="margin-top:0;">LKS 3 (TKP): Studi Kasus Skor 5 vs Jebakan</h4>
+            <div id="lks3Container"></div>
+          </div>
+        </div>
+
+        <div id="stan-pasal" class="card" style="background:var(--surface-alt);">
+          <div class="card-header"><h3 class="card-title">⚖️ Bedah Pasal &amp; Konstitusi UUD NRI 1945</h3></div>
+          <div id="bedahPasalContainer"></div>
+        </div>
+
+        <div id="stan-video" class="card" style="background:var(--surface-alt);">
+          <div class="card-header"><h3 class="card-title">🎬 Ruang Video Belajar Gratis — SPMB PKN STAN (SKD)</h3></div>
+          <div class="card" style="margin-bottom:14px;">
+            <div style="font-weight:700; margin-bottom:6px;">▶️ Pemutar Video YouTube Kustom</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="url" id="customYtStan" style="flex:1; min-width:220px;" placeholder="Tempel link YouTube di sini..." />
+              <button class="btn btn-primary btn-sm" onclick="app.loadCustomYoutube('customYtStan', 'customYtStanWrap', 'customYtStanIframe')">▶️ Putar</button>
+            </div>
+            <div id="customYtStanWrap" style="display:none; max-width:640px; margin-top:10px;">
+              <div class="video-frame-wrap" style="border-radius:10px; overflow:hidden;"><iframe id="customYtStanIframe" allowfullscreen></iframe></div>
+            </div>
+          </div>
+          <div class="grid-3" id="videoGridStan"></div>
+        </div>
+
+        <div class="card no-print" style="background:var(--surface-alt);">
+          <div class="card-header">
+            <h3 class="card-title">📚 Portal &amp; Regulasi Resmi Gratis — SPMB PKN STAN (Copyright-Safe)</h3>
+          </div>
+          <div class="grid-3">
+            <div class="sd-book-card">
+              <div><strong>🏛️ Portal Resmi SPMB PKN STAN</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Pengumuman seleksi, jadwal, dan pedoman resmi Politeknik Keuangan Negara STAN.</p></div>
+              <a class="btn btn-primary btn-sm" href="https://spmb.pknstan.ac.id" target="_blank" rel="noopener noreferrer">Buka Portal ↗</a>
+            </div>
+            <div class="sd-book-card">
+              <div><strong>💻 Portal Resmi BKN &amp; CAT</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Informasi resmi Badan Kepegawaian Negara &amp; standar sistem CAT SKD.</p></div>
+              <a class="btn btn-primary btn-sm" href="https://bkn.go.id" target="_blank" rel="noopener noreferrer">Buka Portal ↗</a>
+            </div>
+            <div class="sd-book-card">
+              <div><strong>📖 EYD V &amp; KBBI VI Daring</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Rujukan resmi Badan Bahasa Kemendikdasmen untuk subtes TWK Bahasa Negara.</p></div>
+              <a class="btn btn-primary btn-sm" href="https://ejaan.kemdikbud.go.id" target="_blank" rel="noopener noreferrer">Buka EYD V ↗</a>
+            </div>
+            <div class="sd-book-card" style="border-left-color:#16a34a;">
+              <div><strong>🎯 Portal Simulasi &amp; Bank Soal Resmi Gratis (CAT BKN)</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Simulasi online resmi Computer Assisted Test (CAT) BKN untuk latihan SKD (TWK, TIU, TKP) [191].</p></div>
+              <a class="btn btn-success btn-sm" href="https://cat.bkn.go.id/simulasi/" target="_blank" rel="noopener noreferrer">Buka Simulasi CAT BKN ↗</a>
+            </div>
+          </div>
+          <small style="display:block;margin-top:8px;color:var(--text-muted);">Tautan diarahkan langsung ke portal resmi pemerintah RI untuk keperluan edukasi non-komersial.</small>
+        </div>
+
+        <div id="stan-modul" class="card" style="background:var(--surface-alt); margin-bottom:0;">
+          <div class="card-header"><h3 class="card-title">📘 10 Modul Ringkasan Pra-Tes Super Lengkap &amp; Ilustrasi Visual</h3></div>
+          <div style="margin-bottom:14px;" class="no-print">
+            <input type="text" id="stanModulSearch" placeholder="🔍 Cari topik modul STAN (mis. APBN, akuntansi, jurnal, figural, Raven, silogisme, EYD, inversion)..." oninput="app.filterStanModules(this.value)" />
+          </div>
+          <div id="materiList">
+        <details class="materi-acc" open data-keywords="peta jalan spmb pkn stan tahapan seleksi sscasn dikdin passing grade ambang batas reguler pembibitan afirmasi lanjutan tpa tbi kesehatan kebugaran psikologi">
+          <summary>1. Peta Jalan SPMB-PM PKN STAN &amp; Nilai Ambang Batas Resmi (2026) <small style="font-weight:600;color:var(--text-muted);margin-left:auto;margin-right:8px;">Diperbarui: Des 2026</small><span>▼</span></summary>
+          <div class="materi-body">
+            <p>Berdasarkan <strong>PermenPAN-RB No. 13 Tahun 2026</strong>, <strong>KepmenPAN-RB No. 406 Tahun 2026</strong>, dan <strong>PENG-2/PP/2026</strong>, tahapan seleksi meliputi:</p>
+            <ol>
+              <li><strong>Seleksi Administrasi:</strong> Pendaftaran terintegrasi melalui portal SSCASN Dikdin BKN dan portal SPMB PKN STAN.</li>
+              <li><strong>Seleksi Kompetensi Dasar (SKD CAT BKN):</strong> Terdiri dari 110 soal (Skor maksimal 550). Durasi resmi CAT BKN adalah <strong>100 menit</strong> (aplikasi ini menyediakan mode latihan kecepatan <strong>90 menit</strong> maupun standar resmi <strong>100 menit</strong>).</li>
+              <li><strong>Seleksi Lanjutan I (TPA, TBI, dan Psikologi):</strong> Peserta yang lolos ambang batas dan masuk pemeringkatan kuota mengikuti Tes Potensi Akademik (bobot akhir 42%), Tes Bahasa Inggris (bobot akhir 28%), dan Tes Psikologi (gugur/lulus).</li>
+              <li><strong>Seleksi Lanjutan II (Kesehatan dan Kebugaran):</strong> Pemeriksaan kesehatan fisik (bobot 15%) dan tes kesamaptaan/lari &amp; kebugaran (bobot 15%).</li>
+            </ol>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jalur Pendaftaran</th>
+                    <th>TWK (30 Soal)</th>
+                    <th>TIU (35 Soal)</th>
+                    <th>TKP (45 Soal)</th>
+                    <th>Kumulatif SKD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Reguler &amp; Pembibitan</strong></td>
+                    <td>Minimal <strong>65</strong></td>
+                    <td>Minimal <strong>80</strong></td>
+                    <td>Minimal <strong>156</strong></td>
+                    <td>Wajib lolos ketiga ambang batas terpisah</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Afirmasi Kewilayahan</strong></td>
+                    <td>Tidak dipersyaratkan terpisah</td>
+                    <td>Minimal <strong>55</strong></td>
+                    <td>Tidak dipersyaratkan terpisah</td>
+                    <td>Minimal <strong>281</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0;">
+              *Catatan: Memenuhi nilai ambang batas adalah syarat minimal kelulusan SKD. Penentuan peserta yang berhak melaju ke Seleksi Lanjutan tetap didasarkan pada pemeringkatan terbaik sesuai kuota masing-masing jalur/program studi.
+            </p>
+          </div>
+        </details>
+
+        <details class="materi-acc" data-keywords="twk wawasan kebangsaan uud 1945 pasal 23 apbn keuangan negara pancasila bela negara integritas nasionalisme bahasa negara eyd kalimat efektif hierarki uu">
+          <summary>2. Ringkasan Materi Inti TWK (5 Aspek Resmi &amp; Pasal Krusial UUD 1945) <span>▼</span></summary>
+          <div class="materi-body">
+            <div class="grid-2">
+              <div>
+                <h4>5 Aspek Resmi TWK</h4>
+                <ul>
+                  <li><strong>Nasionalisme:</strong> Semangat kebangsaan, Sumpah Pemuda 1928, BPUPKI/PPKI, persatuan dalam keberagaman tanpa chauvinisme.</li>
+                  <li><strong>Integritas:</strong> Kejujuran, anti-korupsi (9 nilai integritas KPK: jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil), bebas konflik kepentingan.</li>
+                  <li><strong>Bela Negara:</strong> Pasal 27 ayat (3) &amp; Pasal 30 UUD 1945; 5 nilai dasar bela negara (cinta tanah air, sadar berbangsa &amp; bernegara, setia pada Pancasila, rela berkorban, kemampuan awal bela negara).</li>
+                  <li><strong>Pilar Negara:</strong> Pancasila (ideologi terbuka: nilai dasar, instrumental, praksis), UUD NRI 1945, NKRI (negara kesatuan desentralistik), Bhinneka Tunggal Ika.</li>
+                  <li><strong>Bahasa Negara:</strong> Pasal 36 UUD 1945, kaidah EYD Edisi V (huruf kapital, miring, tanda baca, penulisan kata serapan/gabungan), kalimat efektif (hemat, paralel, logis, tidak taksa), dan ide pokok paragraf.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Pasal Krusial UUD NRI 1945 (Fokus Keuangan &amp; Tata Negara)</h4>
+                <table>
+                  <thead>
+                    <tr><th>Pasal</th><th>Substansi Penting</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Pasal 1 (1–3)</strong></td><td>Negara kesatuan berbentuk republik; kedaulatan rakyat; negara hukum.</td></tr>
+                    <tr><td><strong>Pasal 7A–7B</strong></td><td>Pemberhentian Presiden/Wapres atas usul DPR setelah putusan MK.</td></tr>
+                    <tr><td><strong>Pasal 23 &amp; 23A–23E</strong></td><td>APBN ditetapkan tiap tahun dengan UU; Pajak &amp; pungutan memaksa diatur UU; BPK memeriksa pengelolaan keuangan negara.</td></tr>
+                    <tr><td><strong>Pasal 24–24C</strong></td><td>Kekuasaan kehakiman merdeka: MA, MK (uji UU terhadap UUD, sengketa kewenangan, pembubaran parpol, sengketa pemilu), dan KY.</td></tr>
+                    <tr><td><strong>Pasal 28A–28J</strong></td><td>Hak Asasi Manusia (hak non-derogable Pasal 28I ayat 1 &amp; pembatasan UU Pasal 28J ayat 2).</td></tr>
+                    <tr><td><strong>Pasal 33 &amp; 34</strong></td><td>Perekonomian nasional, cabang produksi penting dikuasai negara, fakir miskin &amp; jaminan sosial.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="materi-acc" data-keywords="tiu intelegensi umum rumus cepat deret angka silogisme modus ponens tollens de morgan perbandingan senilai berbalik nilai jkw figural rotasi pencerminan">
+          <summary>3. Kitab Rumus Cepat &amp; Pola Logika TIU (Verbal, Numerik, Figural) <span>▼</span></summary>
+          <div class="materi-body">
+            <div class="grid-2">
+              <div>
+                <h4>A. Logika Penarikan Kesimpulan (Silogisme)</h4>
+                <table>
+                  <thead><tr><th>Hukum / Aturan</th><th>Premis &amp; Kesimpulan Sah</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Modus Ponens</strong></td><td>Premis 1: p ⇒ q | Premis 2: p ∴ <strong>q</strong></td></tr>
+                    <tr><td><strong>Modus Tollens</strong></td><td>Premis 1: p ⇒ q | Premis 2: ~q ∴ <strong>~p</strong></td></tr>
+                    <tr><td><strong>Silogisme Hipotetis</strong></td><td>Premis 1: p ⇒ q | Premis 2: q ⇒ r ∴ <strong>p ⇒ r</strong></td></tr>
+                    <tr><td><strong>Ekuivalensi Implikasi</strong></td><td>p ⇒ q ≡ ~q ⇒ ~p ≡ ~p ∨ q</td></tr>
+                    <tr><td><strong>Negasi Kuantor</strong></td><td>Ingkaran "Semua A adalah B" ≡ "Ada/Sebagian A bukan B"</td></tr>
+                  </tbody>
+                </table>
+                <h4>B. Trik Pola Figural</h4>
+                <ul>
+                  <li>Periksa <strong>rotasi</strong> searah (45°, 90°, 135°) atau berlawanan jarum jam.</li>
+                  <li>Hitung <strong>jumlah sisi/titik/garis</strong> (bertambah +1, berkurang -1, atau genap-ganjil).</li>
+                  <li>Cek <strong>pencerminan (refleksi)</strong> horizontal/vertikal serta pergantian warna isi (hitam-putih-arsir).</li>
+                </ul>
+              </div>
+              <div>
+                <h4>C. Rumus Cepat Numerik &amp; Soal Cerita</h4>
+                <ul>
+                  <li><strong>Deret Angka:</strong> Cek selisih 1 tingkat dulu → jika acak, cek <strong>larik 2</strong> (lompat 1 suku) atau <strong>larik 3</strong> (lompat 2 suku) → cek deret bertingkat atau Fibonacci (Uₙ = Uₙ₋₁ + Uₙ₋₂).</li>
+                  <li><strong>Perbandingan Senilai:</strong> a₁ / b₁ = a₂ / b₂ (jumlah barang vs harga, jarak vs bensin).</li>
+                  <li><strong>Perbandingan Berbalik Nilai:</strong> a₁ × b₁ = a₂ × b₂ (jumlah pekerja vs waktu selesai, kecepatan vs waktu tempuh).</li>
+                  <li><strong>Waktu Berpapasan (Berangkat Sama):</strong> t_papas = S_total / (v₁ + v₂).</li>
+                  <li><strong>Waktu Menyusul:</strong> t_susul = ΔS / (v₂ - v₁) (dengan ΔS = v₁ × Δt).</li>
+                  <li><strong>Pecahan Istimewa:</strong> 1/8 = 12,5%, 3/8 = 37,5%, 5/8 = 62,5%, 1/6 ≈ 16,67%, 1/3 ≈ 33,33%.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="materi-acc" data-keywords="tkp karakteristik pribadi skor 5 pelayanan publik jejaring kerja sosial budaya tik profesionalisme anti radikalisme">
+          <summary>4. Matriks Indikator Skor 5 pada 6 Aspek Resmi TKP <span>▼</span></summary>
+          <div class="materi-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Aspek TKP</th>
+                    <th>Prinsip Jawaban Poin 5</th>
+                    <th>Jebakan Poin 3–4 (Hindari Memilih Ini)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Pelayanan Publik</strong></td>
+                    <td>Solutif, empatik, cepat sesuai SOP, proaktif membantu kelompok rentan tanpa diskriminasi &amp; tanpa pungutan.</td>
+                    <td>Melempar tanggung jawab ke loket lain atau sekadar menyuruh membaca papan pengumuman.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Jejaring Kerja</strong></td>
+                    <td>Kolaboratif lintas unit, terbuka terhadap masukan, menjaga komunikasi harmonis, membangun sinergi tim.</td>
+                    <td>Bekerja sendiri agar cepat selesai tanpa koordinasi, atau menyalahkan rekan saat terjadi kendala.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Sosial Budaya</strong></td>
+                    <td>Menghormati adat/keyakinan lokal, adaptif di lingkungan baru, inklusif, mengutamakan persatuan.</td>
+                    <td>Bersikap pasif/menghindari interaksi budaya berbeda atau memaksakan standar pribadi.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. TIK (Teknologi Informasi)</strong></td>
+                    <td>Adaptif mempelajari sistem digital baru, menjaga keamanan data/siber, mengedukasi rekan yang kesulitan.</td>
+                    <td>Menolak sistem baru dengan alasan lebih nyaman cara manual, atau membagikan kata sandi internal.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Profesionalisme</strong></td>
+                    <td>Menuntaskan target berkualitas tinggi meski ada hambatan, disiplin waktu, menjaga kerahasiaan jabatan.</td>
+                    <td>Mengorbankan tugas utama demi urusan pribadi, atau menunda pekerjaan hingga tenggat terlewati.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Anti Radikalisme</strong></td>
+                    <td>Tegas menolak intoleransi/ekstremisme, melapor lewat jalur resmi, mengedepankan dialog &amp; literasi kebangsaan.</td>
+                    <td>Membiarkan paham ekstrem dengan dalih "urusan pribadi", atau main hakim sendiri tanpa prosedur.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="materi-acc" data-keywords="strategi manajemen waktu 90 menit 100 menit urutan pengerjaan tpa tbi seleksi lanjutan">
+          <summary>5. Strategi Manajemen Waktu (90 Menit vs 100 Menit) &amp; Pengenalan TPA–TBI <span>▼</span></summary>
+          <div class="materi-body">
+            <div class="grid-2">
+              <div>
+                <h4>Alokasi Waktu Ideal</h4>
+                <table>
+                  <thead><tr><th>Subtes</th><th>Mode 90 Menit</th><th>Mode 100 Menit (Resmi)</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>TKP (45 Soal)</strong></td><td>32 menit (±42 dtk/soal)</td><td>35 menit (±46 dtk/soal)</td></tr>
+                    <tr><td><strong>TWK (30 Soal)</strong></td><td>22 menit (±44 dtk/soal)</td><td>25 menit (±50 dtk/soal)</td></tr>
+                    <tr><td><strong>TIU (35 Soal)</strong></td><td>36 menit (±61 dtk/soal)</td><td>40 menit (±68 dtk/soal)</td></tr>
+                  </tbody>
+                </table>
+                <p style="font-size:0.9rem;"><strong>Urutan Disarankan:</strong> Kerjakan <strong>TKP</strong> lebih dulu saat pikiran masih segar membaca narasi panjang (dan pastikan semua 45 nomor terisi karena nilai terendah pun bernilai 1), lanjut <strong>TWK</strong>, lalu fokus penuh ke hitungan &amp; logika <strong>TIU</strong>.</p>
+              </div>
+              <div>
+                <h4>Sekilas Seleksi Lanjutan I (TPA &amp; TBI)</h4>
+                <ul>
+                  <li><strong>TPA (Bobot Akhir 42%):</strong> Mengukur kemampuan verbal (sinonim, antonim, analogi, wacana), kuantitatif (aritmatika, aljabar, geometri, deret), dan penalaran logis/spasial dengan tingkat kesulitan lebih tinggi dari TIU.</li>
+                  <li><strong>TBI (Bobot Akhir 28%):</strong> Menguji <em>Structure &amp; Written Expression</em> (tenses, conditional sentences, subjunctive, passive voice, inversion, concord, parallel structure) dan <em>Reading Comprehension</em>.</li>
+                  <li>Anda dapat berlatih 30 soal TPA &amp; TBI bawaan langsung melalui tab <strong>Mode Belajar</strong> dengan memilih filter subtes TPA atau TBI.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="materi-acc" data-keywords="arsip 2009 2017 tpa tbi toefl ibt toeic grammar inversion subjunctive conditional causative gerund error recognition paraphrasing organizing brainstorming">
+          <summary>6. Bedah Pola Arsip SPMB PKN STAN (2009–2017) &amp; Panduan Penguasaan Bahasa Inggris (TBI, TOEFL iBT, TOEIC) <span>▼</span></summary>
+          <div class="materi-body">
+            <p>Berdasarkan analisis pola kisi-kisi historis <strong>USM/SPMB PKN STAN tahun 2009–2017</strong>, modul <em>Building Skills for the TOEFL iBT</em> (Bowerman &amp; Worcester), dan <em>TOEIC Examinee Handbook</em> (ETS/ILC), berikut pola soal yang paling konsisten muncul beserta strategi penguasaannya:</p>
+            <div class="grid-2">
+              <div>
+                <h4>A. Pola Langganan TPA PKN STAN (2009–2017)</h4>
+                <ul>
+                  <li><strong>Kosakata, Sinonim, &amp; Antonim:</strong> Menguji kata serapan ilmiah, ekonomi, hukum, dan arkais (contoh: <em>trivia, tandon, lembang, abnus, vasal, sintas, primordial, didaktik, esoteris, delirium, nativisme, interinsuler, merkantilisme, aklimatisasi, tuslah, fakultatif, prudensial, koheren</em>).</li>
+                  <li><strong>Analogi 2–3 Kata:</strong> Hubungan fungsi, satuan, urutan pertumbuhan (<em>bayi : anak : remaja</em>), profesi–aksi–hasil (<em>aktor : bersandiwara : film</em>), hingga sebab–akibat.</li>
+                  <li><strong>Kuantitatif &amp; Statistika:</strong> Identitas aljabar kuadrat/akar, perbandingan kuantitatif (<em>X</em> vs <em>Y</em>), soal cerita kecepatan/diskon bertingkat/pekerjaan bersama, serta membaca grafik garis, diagram lingkaran, dan tabel data (mean, median, modus, persentase).</li>
+                  <li><strong>Penalaran &amp; Figural:</strong> Silogisme deduktif, analitis jadwal/urutan duduk/pembagian grup, deret angka-huruf larik ganda, serta rotasi &amp; analogi gambar.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>B. Pola Wajib TBI PKN STAN &amp; TOEIC (Bagi yang Lemah Bahasa Inggris)</h4>
+                <ul>
+                  <li><strong>Inversion (Pembalikan):</strong> Setelah ekspresi negatif di awal kalimat (<em>Hardly ever, No sooner... than, Never, Rarely, Not only</em>) atau keterangan tempat (<em>Across the hospital stands...</em>), gunakan pola <code>Aux + S + V</code> atau <code>V + S</code>.</li>
+                  <li><strong>Subjunctive:</strong> Setelah kata kerja <em>urge, insist, require, recommend, demand + that</em>, selalu gunakan <strong>bare infinitive (V1 murni / be)</strong> tanpa <em>-s/-ed/will</em>.</li>
+                  <li><strong>Conditional &amp; Causative:</strong> Tipe 3 (<em>Had + S + V3, S + would have + V3</em>); kausatif aktif <code>let/make + O + V1</code> vs <code>get + O + to V1</code>.</li>
+                  <li><strong>Gerund &amp; Agreement:</strong> Gunakan <code>V-ing</code> setelah <em>risk, avoid, accustomed to, look forward to, after/by</em>. Pada <em>Error Recognition</em> (TBI/TOEIC), periksa kelas kata (<em>importance</em> vs <em>important</em>, <em>accountability</em> vs <em>accountable</em>), <em>redundancy</em> (<em>return back</em>, <em>manually by hand</em>), dan kesesuaian subjek tunggal (<em>Neither of... + singular verb</em>).</li>
+                </ul>
+              </div>
+            </div>
+            <div style="margin-top:12px; padding:12px 14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px;">
+              <strong>C. Strategi Memahami Bacaan &amp; Parafrasa (Adaptasi TOEFL iBT &amp; TOEIC Reading):</strong>
+              <ul style="margin:6px 0 0 18px;">
+                <li><strong>Organizing Information:</strong> Catat gagasan utama (<em>main idea</em>) dan detail pendukung di tiap paragraf untuk menjawab soal <em>topic, inference,</em> dan <em>NOT TRUE</em> secara cepat.</li>
+                <li><strong>Paraphrasing:</strong> Jawaban benar pada <em>Reading Comprehension</em> jarang menyalin teks persis; kenali padanan sinonim/antonim, perubahan kelas kata, serta pengubahan kalimat aktif–pasif.</li>
+                <li><strong>Scanning Dokumen Praktis (TOEIC):</strong> Untuk pengumuman/memo/kartu layanan, langsung cari kata kunci pertanyaan (tenggat waktu, syarat klaim, tujuan penerima) tanpa menerjemahkan kata per kata.</li>
+              </ul>
+            </div>
+            <div style="margin-top:12px; padding:12px 14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px;">
+              <strong>D. Penguasaan Kosakata Akademik, Confusing Words &amp; Struktur Argumen (Wyatt, 2007 &amp; TWE Model Essays):</strong>
+              <ul style="margin:6px 0 0 18px;">
+                <li><strong>Confusing Words &amp; False Friends:</strong> Bedakan <em>affect</em> (kata kerja: memengaruhi) vs <em>effect</em> (kata benda: dampak); <em>advise</em> (V) vs <em>advice</em> (N); <em>infer</em> (menyimpulkan dari pendengar/pembaca) vs <em>imply</em> (menyiratkan dari pembicara/penulis); <em>complimentary</em> (gratis/pujian) vs <em>complementary</em> (saling melengkapi); <em>principal</em> (utama/kepala) vs <em>principle</em> (prinsip).</li>
+                <li><strong>Kosakata Keuangan &amp; Ekonomi (Khas PKN STAN):</strong> Kuasai istilah <em>expenditure</em> (pengeluaran), <em>exempt</em> (dibebaskan dari pajak), <em>in the red</em> (defisit/utang) vs <em>in the black</em> (surplus/saldo positif), <em>overdraft</em> (cerukan rekening), <em>exorbitant</em> (harga terlampau mahal), dan <em>insolvent/bankrupt</em>.</li>
+                <li><strong>Penghubung Wacana &amp; Struktur Esai (TWE):</strong> Gunakan penanda <em>Addition</em> (<em>Furthermore, Moreover, In addition</em>), <em>Contrast</em> (<em>However, Nevertheless, Whereas, By way of contrast</em>), dan <em>Conclusion</em> (<em>Therefore, Thus, It can be concluded that</em>) untuk memetakan alur logika bacaan panjang dengan cepat.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+        <details class="materi-acc" data-keywords="cpns garuda eduka pancasila piagam jakarta dekrit 1959 kedaulatan jean bodin kaa asean gnb sinonim antonim satuan lustrum windu gros kodi psikotes kraepelin pauli wartegg dap baum htp army alpha kesehatan kebugaran">
+          <summary>7. Ringkasan Sejarah Ketatanegaraan, Kosakata Verbal, Konversi Satuan &amp; Pengantar Psikotes Lanjutan (Tim Garuda Eduka, 2018) <span>▼</span></summary>
+          <div class="materi-body">
+            <div class="grid-2">
+              <div>
+                <h4>A. Poin Krusial TWK Sejarah &amp; Ketatanegaraan</h4>
+                <ul>
+                  <li><strong>Kronologi Konstitusi RI:</strong> UUD 1945 Periode I (18 Agt 1945–27 Des 1949) &rarr; Konstitusi RIS (27 Des 1949–17 Agt 1950, negara serikat/parlementer) &rarr; UUDS 1950 (17 Agt 1950–5 Jul 1959, kesatuan/parlementer) &rarr; UUD 1945 via <strong>Dekrit Presiden 5 Juli 1959</strong> &rarr; <strong>4 Kali Amandemen (1999–2002)</strong>.</li>
+                  <li><strong>Bhinneka Tunggal Ika:</strong> Berasal dari <em>Kakawin Sutasoma</em> pupuh 139 bait 5 karya Mpu Tantular; ditetapkan resmi melalui <strong>PP No. 66 Tahun 1951</strong> dan <strong>Pasal 36A UUD 1945</strong>. Menganut paham <em>Tantularisme</em> (konvergen, inklusif, bukan sinkretisme).</li>
+                  <li><strong>Sifat Kedaulatan (Jean Bodin):</strong> <em>Asli, Abadi, Tunggal, Tidak Terbatas</em>. Hak DPR: <em>Interpelasi</em> (meminta keterangan), <em>Angket</em> (penyelidikan kebijakan), <em>Imunitas</em>, dan <em>Budget</em>.</li>
+                  <li><strong>Diplomasi &amp; Politik Luar Negeri:</strong> KAA Bandung (18–25 April 1955, 29 negara, melahirkan <em>Dasasila Bandung</em>), Deklarasi ASEAN Bangkok (8 Agustus 1967, 5 pendiri: Adam Malik, Tun Abdul Razak, S. Rajaratnam, Narciso Ramos, Thanat Khoman), dan GNB (Deklarasi Beograd).</li>
+                </ul>
+              </div>
+              <div>
+                <h4>B. Konversi Satuan &amp; Pengantar Psikotes (Seleksi Lanjutan)</h4>
+                <ul>
+                  <li><strong>Satuan Waktu &amp; Kuantitas (Langganan TIU):</strong> 1 lustrum = 5 tahun; 1 windu = 8 tahun; 1 dasawarsa/dekade = 10 tahun; 1 gros = 12 lusin = 144 buah; 1 kodi = 20 buah; 1 rim = 500 lembar; 1 hektar = 100 are = 10.000 m&sup2;; 1 liter = 1 dm&sup3; = 1.000 cc.</li>
+                  <li><strong>Aritmetika Sosial &amp; Statistika:</strong> Bruto = Neto + Tara; Kuartil (<em>Q</em><sub>1</sub>, <em>Q</em><sub>2</sub>, <em>Q</em><sub>3</sub>) membagi data terurut menjadi 4 bagian sama besar.</li>
+                  <li><strong>Bekal Seleksi Lanjutan I &amp; II (Psikotes &amp; Kebugaran):</strong> Buku <em>All New Tes CPNS</em> juga memetakan instrumen psikotes standar instansi pemerintah: <strong>Tes Kraepelin &amp; Pauli</strong> (kecepatan, ketelitian, ketahanan kerja hitung koran), <strong>Wartegg, DAP, Baum, HTP</strong> (proyeksi kepribadian), serta <strong>Army Alpha, Ketelitian, dan Kode-Ingatan</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="materi-acc" data-keywords="12 buku referensi scholar hukum tata negara jimly asshiddiqie hukum keuangan negara riawan tjandra pendidikan pancasila kaelan logika mundiri silogisme fallacy kesesatan berpikir longman phillips azar grammar cliffs toefl tpa oto bappenas amien winartha smart plc praja edukasi">
+          <summary>8. Intisari 12 Buku Referensi Akademik &amp; Bank Soal Terverifikasi (Hukum, Logika, TPA OTO &amp; Grammar TBI) <span>▼</span></summary>
+          <div class="materi-body">
+            <p style="margin-top:0;">Bagian ini merangkum konsep inti dari <strong>12 buku referensi akademik dan bank soal ber-ISBN</strong> yang telah ditambahkan ke dalam gudang soal aplikasi (dapat difilter langsung lewat opsi <strong>📚 12 Buku Referensi Baru</strong> di Mode Belajar):</p>
+            <div class="grid-2">
+              <div>
+                <h4>A. Fondasi Akademik TWK (Hukum Tata Negara, Keuangan Negara &amp; Pancasila)</h4>
+                <ul>
+                  <li><strong>Hukum Tata Negara (Asshiddiqie, 2009/2019):</strong> Membedakan <em>checks and balances</em> antarlembaga tinggi negara, prinsip <em>supremasi konstitusi</em>, pembagian kekuasaan horizontal-vertikal, serta sifat putusan Mahkamah Konstitusi yang <em>final and binding</em> (erga omnes).</li>
+                  <li><strong>Hukum Keuangan Negara (Tjandra, 2019):</strong> Memahami 4 fungsi APBN (<em>otorisasi, perencanaan, pengawasan, alokasi, distribusi, stabilisasi</em>), asas kesatuan &amp; universalitas anggaran, pemisahan fungsi <em>otorisator, ordonatur,</em> dan <em>bendaharawan</em>, serta kekayaan negara yang dipisahkan.</li>
+                  <li><strong>Pendidikan Pancasila (Kaelan, 2016):</strong> Membedakan kedudukan Pancasila sebagai <em>Grundnorm / Staatsfundamentalnorm</em>, sifat hierarkis-piramidal kelima sila (sila 1 menjiwai sila 2–5), serta kausalitas Pancasila (<em>causa materialis, formalis, efisien, finalis</em>).</li>
+                </ul>
+                <h4>B. Logika Formal &amp; Strategi Penalaran (Mundiri, 2019; Winartha, 2026)</h4>
+                <ul>
+                  <li><strong>Hukum Silogisme &amp; Kesesatan Berpikir (<em>Fallacy</em>):</strong> Hindari <em>undistributed middle</em> (term penengah tidak pernah universal), <em>ad hominem</em> (menyerang pribadi), <em>straw man</em>, dan <em>hasty generalization</em>.</li>
+                  <li><strong>Penalaran SKD Modern:</strong> Soal TWK/TKP terbaru menekankan studi kasus implementasi nilai kebangsaan dan etika pelayanan publik, bukan sekadar hafalan teks pasal.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>C. Strategi TPA OTO Bappenas &amp; SPMB PKN STAN (Amien, 2026; Tim Smart PLC, 2020; Praja Edukasi, 2019)</h4>
+                <ul>
+                  <li><strong>Verbal &amp; Kuantitatif Tingkat Lanjut:</strong> Penguasaan silogisme kategoris 4 figur (A, E, I, O), deret dua larik campuran, perbandingan kuantitatif aljabar, serta teknik <em>plugging-in</em> dan estimasi cepat untuk soal hitungan desimal/akar panjang.</li>
+                  <li><strong>Manajemen Skor SPMB PKN STAN:</strong> Fokus memaksimalkan ketepatan di bagian verbal &amp; aritmetika cepat terlebih dahulu sebelum menghabiskan waktu di soal analitis kompleks.</li>
+                </ul>
+                <h4>D. Kaidah Grammar Akademik TBI/TOEFL (Phillips, 2003; Azar, 2002; Pyle &amp; Page, 1995)</h4>
+                <ul>
+                  <li><strong>Longman 60 Skills (Phillips, 2003):</strong> Identifikasi <em>Object of Preposition</em> &amp; <em>Appositive</em> agar tidak tertipu subjek palsu; bedakan <em>Present Participle (V-ing aktif)</em> vs <em>Past Participle (V3 pasif)</em>; kuasai <em>Reduced Adjective/Adverb Clauses</em> dan <em>Inverted Subject-Verb</em>.</li>
+                  <li><strong>Azar &amp; Cliffs TOEFL:</strong> Pahami <em>Stative Verbs</em> (tidak dipakai dalam bentuk continuous), <em>Troublesome Verbs</em> (<em>rise/raise, lie/lay, sit/set</em>), <em>Paired Conjunctions</em> (<em>both...and, not only...but also</em>), serta perbedaan <em>used to + V1</em> vs <em>be used to + V-ing</em>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- MODUL 9 (BARU v9): KEUANGAN NEGARA & AKUNTANSI DASAR PRAKTIS -->
+        <details class="materi-acc" data-keywords="apbn siklus keuangan negara uu 17 2003 uu 1 2004 uu 15 2004 akuntansi dasar persamaan aset kewajiban ekuitas jurnal saldo normal sap akrual lra lo neraca">
+          <summary>9. (BARU) Fondasi Keuangan Negara, Siklus APBN &amp; Akuntansi Dasar Praktis <span>▼</span></summary>
+          <div class="materi-body">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;" class="no-print">
+              <button class="btn btn-warning btn-sm" onclick="app.bookmarkLibraryMaterial('STAN-MOD-9', 'Modul 9 STAN: Keuangan Negara, Siklus APBN & Akuntansi Dasar')">🔖 Simpan Modul 9</button>
+            </div>
+            <p style="margin-top:0;">Modul ini mengintegrasikan <strong>Dual Coding Theory (Paivio, 1986)</strong> dan <strong>Worked-Example Effect (Sweller, 1988)</strong> untuk menguasai materi khas Kementerian Keuangan / PKN STAN.</p>
+
+            <h4>A. Diagram Siklus APBN (Inline SVG)</h4>
+            <div class="svg-box" style="max-width:680px;">
+              <svg viewBox="0 0 660 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Siklus APBN Indonesia">
+                <rect x="6" y="16" width="112" height="54" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="62" y="39" font-size="11" font-weight="800" text-anchor="middle" fill="#1e3a8a">1. Perencanaan</text>
+                <text x="62" y="55" font-size="9.5" text-anchor="middle" fill="#1e40af">Jan–Jul (RKPD/RKP)</text>
+                <text x="128" y="47" font-size="16" font-weight="800" fill="currentColor">→</text>
+                <rect x="138" y="16" width="112" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="194" y="39" font-size="11" font-weight="800" text-anchor="middle" fill="#92400e">2. Penetapan</text>
+                <text x="194" y="55" font-size="9.5" text-anchor="middle" fill="#b45309">16 Agt–Okt (UU)</text>
+                <text x="260" y="47" font-size="16" font-weight="800" fill="currentColor">→</text>
+                <rect x="270" y="16" width="112" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                <text x="326" y="39" font-size="11" font-weight="800" text-anchor="middle" fill="#166534">3. Pelaksanaan</text>
+                <text x="326" y="55" font-size="9.5" text-anchor="middle" fill="#15803d">DIPA, SPP/SPM/SP2D</text>
+                <text x="392" y="47" font-size="16" font-weight="800" fill="currentColor">→</text>
+                <rect x="402" y="16" width="112" height="54" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+                <text x="458" y="39" font-size="11" font-weight="800" text-anchor="middle" fill="#581c87">4. Pengawasan</text>
+                <text x="458" y="55" font-size="9.5" text-anchor="middle" fill="#6b21a8">Itjen, BPKP &amp; DPR</text>
+                <text x="524" y="47" font-size="16" font-weight="800" fill="currentColor">→</text>
+                <rect x="534" y="16" width="120" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                <text x="594" y="39" font-size="11" font-weight="800" text-anchor="middle" fill="#991b1b">5. Pertanggungjwbn</text>
+                <text x="594" y="55" font-size="9.5" text-anchor="middle" fill="#b91c1c">LKPP Audit BPK (6 bln)</text>
+              </svg>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <h4>B. Paket 3 UU Keuangan Negara &amp; Jenis Laporan SAP</h4>
+                <ul>
+                  <li><strong>UU No. 17 Tahun 2003:</strong> Keuangan Negara (Presiden = pemegang kekuasaan, Menkeu = <em>Chief Financial Officer</em> / pengelola fiskal).</li>
+                  <li><strong>UU No. 1 Tahun 2004:</strong> Perbendaharaan Negara (pemisahan fungsi otorisator/ordonatur dan bendaharawan).</li>
+                  <li><strong>UU No. 15 Tahun 2004:</strong> Pemeriksaan Pengelolaan &amp; Tanggung Jawab Keuangan Negara (oleh BPK).</li>
+                  <li><strong>7 Laporan Keuangan Pemerintah (PP 71/2010):</strong> LRA, LPSAL (<em>pelaksanaan anggaran</em>), Neraca, LO, LPE, LAK (<em>finansial akrual</em>), dan CaLK.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>C. Kitab Rumus &amp; Saldo Normal Akuntansi Dasar</h4>
+                <p style="margin:4px 0;"><strong>Persamaan Dasar:</strong> <code>Aset = Kewajiban + Ekuitas + (Pendapatan &minus; Beban)</code></p>
+                <table>
+                  <thead><tr><th>Kelompok Akun</th><th>Bertambah</th><th>Berkurang</th><th>Saldo Normal</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Aset (Harta)</strong></td><td>Debit</td><td>Kredit</td><td>Debit</td></tr>
+                    <tr><td><strong>Beban (Belanja)</strong></td><td>Debit</td><td>Kredit</td><td>Debit</td></tr>
+                    <tr><td><strong>Kewajiban (Utang)</strong></td><td>Kredit</td><td>Debit</td><td>Kredit</td></tr>
+                    <tr><td><strong>Ekuitas (Modal)</strong></td><td>Kredit</td><td>Debit</td><td>Kredit</td></tr>
+                    <tr><td><strong>Pendapatan</strong></td><td>Kredit</td><td>Debit</td><td>Kredit</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="worked-box">
+              <strong>📘 Contoh Soal &amp; Pembahasan (Worked Example):</strong><br/>
+              Jika RAPBN yang diusulkan Presiden tidak disetujui DPR, pemerintah menjalankan APBN tahun lalu. Batas waktu penyampaian RUU Pertanggungjawaban Pelaksanaan APBN (LKPP yang telah diaudit BPK) kepada DPR adalah...<br/>
+              <strong>Langkah Jawab:</strong> Sesuai Pasal 30 ayat (1) UU No. 17/2003, Presiden menyampaikan RUU Pertanggungjawaban Pelaksanaan APBN berupa laporan keuangan yang telah diperiksa BPK kepada DPR <strong>selambat-lambatnya 6 (enam) bulan setelah tahun anggaran berakhir</strong> (30 Juni tahun berikutnya).
+            </div>
+
+            <div class="fading-box no-print">
+              <strong>🧩 Latihan Transisi (<em>Worked-Example Fading</em> — Renkl &amp; Atkinson, 2003):</strong><br/>
+              Diketahui Aset = Rp850.000.000 dan Kewajiban = Rp320.000.000. Lengkapi langkah: <code>Ekuitas = Aset &minus; Kewajiban = Rp... juta</code>
+              <div style="display:flex; gap:8px; margin-top:6px; align-items:center; flex-wrap:wrap;">
+                <input type="number" id="fadeStan9" placeholder="Angka (juta)" style="width:140px;" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="app.checkFading('fadeStan9', 530, 'fadeStan9Fb', 'Benar! 850 − 320 = Rp530 juta.')">Cek Langkah</button>
+                <span id="fadeStan9Fb" style="font-size:0.84rem; font-weight:700;"></span>
+              </div>
+            </div>
+
+            <div class="trap-box">
+              <strong>⚠️ Kesalahan Umum (Common Traps):</strong> Tertukar antara <strong>LRA</strong> (Laporan Realisasi Anggaran — basis <em>kas</em>) dengan <strong>LO</strong> (Laporan Operasional — basis <em>akrual</em>), serta menganggap BPK menyerahkan hasil audit ke Presiden (padahal sesuai Pasal 23E ayat 2 ke <strong>DPR, DPD, dan DPRD</strong>).
+            </div>
+          </div>
+        </details>
+
+        <!-- MODUL 10 (BARU v9): BEDAH LENGKAP TIU FIGURAL & PENALARAN SPASIAL -->
+        <details class="materi-acc" data-keywords="figural spasial matriks raven 3x3 rotasi pencerminan refleksi kiralitas odd one out ketidaksamaan serial analogi gambar">
+          <summary>10. (BARU) Bedah Lengkap TIU Figural &amp; Penalaran Spasial (Matriks Raven 3×3 &amp; Kiralitas) <span>▼</span></summary>
+          <div class="materi-body">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;" class="no-print">
+              <button class="btn btn-warning btn-sm" onclick="app.bookmarkLibraryMaterial('STAN-MOD-10', 'Modul 10 STAN: Bedah Lengkap TIU Figural & Spasial')">🔖 Simpan Modul 10</button>
+            </div>
+            <p style="margin-top:0;">Soal Figural TIU mengukur <em>fluid intelligence</em> (Carpenter et al., 1990). Kunci menjawab dalam &lt;30 detik adalah <strong>memecah gambar menjadi atribut terpisah</strong>, bukan memandangi keseluruhan gambar sekaligus.</p>
+
+            <h4>A. Ilustrasi Aturan Kiralitas (Rotasi vs Pencerminan)</h4>
+            <div class="svg-box" style="max-width:480px;">
+              <svg viewBox="0 0 460 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan Rotasi dan Pencerminan">
+                <rect x="8" y="10" width="84" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M 38 24 L 38 62 L 62 62" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+                <text x="50" y="77" font-size="9.5" text-anchor="middle" fill="currentColor">Asli (Belok Kiri)</text>
+                <rect x="122" y="10" width="84" height="72" rx="8" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+                <path d="M 184 36 L 146 36 L 146 60" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+                <text x="164" y="77" font-size="9.5" text-anchor="middle" fill="#16a34a">Rotasi 90° (OK)</text>
+                <rect x="236" y="10" width="84" height="72" rx="8" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+                <path d="M 290 62 L 290 24 L 266 24" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+                <text x="278" y="77" font-size="9.5" text-anchor="middle" fill="#16a34a">Rotasi 180° (OK)</text>
+                <rect x="350" y="10" width="96" height="72" rx="8" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+                <path d="M 412 24 L 412 62 L 388 62" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+                <text x="398" y="77" font-size="9.5" font-weight="700" text-anchor="middle" fill="#dc2626">Cermin (BEDA!)</text>
+              </svg>
+            </div>
+
+            <h4>B. Checklist 5 Atribut Wajib (Metode Dekomposisi)</h4>
+            <ol>
+              <li><strong>Rotasi (Sudut):</strong> Searah (+45°, +90°, +135°) atau berlawanan jarum jam. Cek sudut secara modulo 360°.</li>
+              <li><strong>Refleksi / Kiralitas:</strong> Gunakan trik "jalan dari pangkal ke sudut" — bila 4 opsi belok kiri dan 1 opsi belok kanan, yang belok kanan adalah hasil cermin.</li>
+              <li><strong>Kuantitas / Latin Square:</strong> Pada Matriks 3×3 Hard, jumlah titik (1, 2, 3) muncul <strong>tepat satu kali</strong> di setiap baris dan kolom.</li>
+              <li><strong>Isi / Arsiran (Fill):</strong> Siklus <code>Solid &rarr; Arsir Tipis &rarr; Kosong (Outline)</code>.</li>
+              <li><strong>Overlay / XOR:</strong> Gabungan kolom 1 + kolom 2 = kolom 3 (elemen yang sama saling menghilangkan).</li>
+            </ol>
+
+            <div class="worked-box">
+              <strong>📘 Contoh Soal Matriks 3×3 (Worked Example):</strong><br/>
+              Sel (1,1) = panah 0°, 1 titik, solid. Kolom ke kanan bertambah rotasi +90°; baris ke bawah bertambah +45°. Berapa sudut panah pada sel (3,3)?<br/>
+              <strong>Rumus Cepat:</strong> <code>Sudut(r,c) = (awal + (c&minus;1)&times;stepCol + (r&minus;1)&times;stepRow) mod 360°</code><br/>
+              = (0° + 2&times;90° + 2&times;45°) mod 360° = <strong>270° (menghadap kiri)</strong>.
+            </div>
+
+            <div class="fading-box no-print">
+              <strong>🧩 Latihan Transisi (<em>Worked-Example Fading</em>):</strong><br/>
+              Jika sudut awal sel (1,1) adalah 45°, setiap pindah kolom ke kanan +90°, dan setiap pindah baris ke bawah +90°, maka sudut sel (3,3) dalam rentang 0°–359° adalah...
+              <div style="display:flex; gap:8px; margin-top:6px; align-items:center; flex-wrap:wrap;">
+                <input type="number" id="fadeStan10" placeholder="Derajat" style="width:120px;" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="app.checkFading('fadeStan10', 45, 'fadeStan10Fb', 'Tepat! (45 + 180 + 180) mod 360 = 405 mod 360 = 45°.')">Cek Langkah</button>
+                <span id="fadeStan10Fb" style="font-size:0.84rem; font-weight:700;"></span>
+              </div>
+            </div>
+
+            <div class="trap-box">
+              <strong>⚠️ Kesalahan Umum:</strong> Pada mode <strong>Hard</strong>, pengecoh dirancang sebagai <em>near-miss distractor</em> (hanya beda 1 atribut dari kunci). Jangan berhenti setelah mengecek rotasi—selalu verifikasi jumlah titik dan pola arsiran!
+            </div>
+          </div>
+        </details>
+      </div>
+        </div>
+      </div>
+
+      <!-- Konten Perpustakaan Khusus UTBK-SNBT -->
+      <div id="librarySnbtWrap" style="display:none;">
+        <div class="subnav-pills no-print">
+          <button class="subnav-pill active" onclick="app.jumpTo('snbt-lks', this)">📝 LKS Interaktif SNBT</button>
+          <button class="subnav-pill" onclick="app.jumpTo('snbt-konsep', this)">🧠 Bedah 7 Subtes Resmi</button>
+          <button class="subnav-pill" onclick="app.jumpTo('snbt-video', this)">🎬 Video YouTube SNBT</button>
+          <button class="subnav-pill" onclick="app.jumpTo('snbt-modul', this)">📘 10 Modul Lengkap</button>
+        </div>
+
+        <div id="snbt-lks" class="card" style="background:var(--surface-alt);">
+          <div class="card-header">
+            <h3 class="card-title">📝 LKS Interaktif UTBK-SNBT (PU, PBM/EYD V, &amp; PK/PM)</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-warning btn-sm" onclick="app.bookmarkLibraryMaterial('SNBT-LKS', 'Ringkasan LKS & Bedah 7 Subtes (UTBK-SNBT)')">🔖 Simpan ke Catatan</button>
+              <button class="btn btn-sm" onclick="app.renderSnbtLibrary()">🔄 Reset LKS</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0;">LKS 1 (PBM — EYD Edisi V): Pilih Bentuk Penulisan Baku</h4>
+            <div id="snbtLks1"></div>
+            <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-primary btn-sm" onclick="app.checkSnbtLks1()">✅ Cek Jawaban LKS 1</button>
+              <strong id="snbtLks1Res"></strong>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <h4 style="margin-top:0;">LKS 2 (PK &amp; PM): Pemodelan Cepat &amp; Kuantitatif</h4>
+            <div id="snbtLks2"></div>
+            <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-primary btn-sm" onclick="app.checkSnbtLks2()">✅ Cek Jawaban LKS 2</button>
+              <strong id="snbtLks2Res"></strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="snbt-konsep" class="card" style="background:var(--surface-alt);">
+          <div class="card-header">
+            <h3 class="card-title">🧠 Bedah Konsep 7 Subtes Resmi SNPMB (Siap Disalin ke Buku Catatan)</h3>
+            <button class="btn btn-sm no-print" onclick="app.copyTextById('snbtKonsepGrid')">📋 Salin Semua Ringkasan</button>
+          </div>
+          <div id="snbtKonsepGrid" class="grid-2"></div>
+        </div>
+
+        <div id="snbt-video" class="card" style="background:var(--surface-alt);">
+          <div class="card-header"><h3 class="card-title">🎬 Ruang Video Belajar Gratis — UTBK-SNBT (7 Subtes)</h3></div>
+          <div class="card" style="margin-bottom:14px;">
+            <div style="font-weight:700; margin-bottom:6px;">▶️ Pemutar Video YouTube Kustom</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="url" id="customYtSnbt" style="flex:1; min-width:220px;" placeholder="Tempel link YouTube belajar SNBT di sini..." />
+              <button class="btn btn-primary btn-sm" onclick="app.loadCustomYoutube('customYtSnbt', 'customYtSnbtWrap', 'customYtSnbtIframe')">▶️ Putar</button>
+            </div>
+            <div id="customYtSnbtWrap" style="display:none; max-width:640px; margin-top:10px;">
+              <div class="video-frame-wrap" style="border-radius:10px; overflow:hidden;"><iframe id="customYtSnbtIframe" allowfullscreen></iframe></div>
+            </div>
+          </div>
+          <div class="grid-3" id="videoGridSnbt"></div>
+        </div>
+
+        <div class="card no-print" style="background:var(--surface-alt);">
+          <div class="card-header">
+            <h3 class="card-title">📚 Buku Teks &amp; Portal Resmi Gratis — UTBK-SNBT (Copyright-Safe)</h3>
+          </div>
+          <div class="grid-3">
+            <div class="sd-book-card">
+              <div><strong>🎓 Portal Resmi SNPMB</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Kerangka asesmen &amp; contoh soal resmi 7 subtes UTBK-SNBT.</p></div>
+              <a class="btn btn-primary btn-sm" href="https://snpmb.bppp.kemdikbud.go.id" target="_blank" rel="noopener noreferrer">Buka SNPMB ↗</a>
+            </div>
+            <div class="sd-book-card">
+              <div><strong>📚 SIBI — Buku SMA/MA Gratis</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Baca/unduh gratis Buku Teks Utama Matematika, B. Indonesia &amp; B. Inggris.</p></div>
+              <a class="btn btn-primary btn-sm" href="https://buku.kemendikdasmen.go.id/" target="_blank" rel="noopener noreferrer">Buka SIBI ↗</a>
+            </div>
+            <div class="sd-book-card">
+              <div><strong>🔎 KBBI VI &amp; EYD V Daring</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Kamus &amp; pedoman ejaan resmi untuk PPU, PBM, dan LBI.</p></div>
+              <a class="btn btn-primary btn-sm" href="https://kbbi.kemdikbud.go.id" target="_blank" rel="noopener noreferrer">Buka KBBI VI ↗</a>
+            </div>
+            <div class="sd-book-card" style="border-left-color:#16a34a;">
+              <div><strong>🎯 Portal Simulasi &amp; Bank Soal Resmi Gratis (UTBK-SNBT)</strong><p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Portal simulasi tes resmi BPPP / SNPMB untuk 7 subtes (PU, PPU, PBM, PK, LBI, LBE, PM) [189].</p></div>
+              <a class="btn btn-success btn-sm" href="https://simulasi-tes.bppp.kemdikbud.go.id/" target="_blank" rel="noopener noreferrer">Buka Simulasi SNBT ↗</a>
+            </div>
+          </div>
+          <small style="display:block;margin-top:8px;color:var(--text-muted);">Tautan diarahkan langsung ke portal resmi pemerintah RI untuk keperluan edukasi non-komersial.</small>
+        </div>
+
+        <div id="snbt-modul" class="card" style="background:var(--surface-alt); margin-bottom:0;">
+          <div class="card-header">
+            <h3 class="card-title">📘 10 Modul Ringkasan Pra-Tes Super Lengkap — UTBK-SNBT</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-warning btn-sm" onclick="app.bookmarkLibraryMaterial('SNBT-MODUL', 'Ringkasan 10 Modul Pra-Tes & Referensi UTBK-SNBT')">🔖 Simpan ke Catatan</button>
+              <button class="btn btn-sm" onclick="app.copyTextById('snbtMateriList')">📋 Salin Semua</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;" class="no-print">
+            <input type="text" id="snbtModulSearch" placeholder="🔍 Cari topik modul SNBT (mis. IRT, silogisme, EYD, Data Sufficiency, BEP, parabola, tone)..." oninput="app.filterSnbtModules(this.value)" />
+          </div>
+
+          <div id="snbtMateriList">
+            <!-- MODUL 1 -->
+            <details class="materi-acc" open data-keywords="peta jalan utbk snbt snpmb 7 subtes tps literasi irt item response theory blocking time manajemen waktu strategi penilaian">
+              <summary>1. Peta Jalan UTBK-SNBT Resmi SNPMB, 7 Subtes &amp; Sistem Penilaian IRT <small style="font-weight:600;color:var(--text-muted);margin-left:auto;margin-right:8px;">Diperbarui: Des 2026</small><span>▼</span></summary>
+              <div class="materi-body">
+                <p>Berdasarkan <strong>Kerangka Asesmen SNPMB (BPPP Kemendikbudristek)</strong>, UTBK-SNBT mengukur kemampuan kognitif, literasi, dan penalaran tingkat tinggi (<em>HOTS</em> C4–C6) tanpa ujian hafalan mata pelajaran terpisah (TKA Saintek/Soshum lama). Ujian menggunakan sistem <strong><em>blocking time</em></strong> (waktu terkunci per subtes) dan <strong>tidak ada pengurangan nilai (minus)</strong> untuk jawaban salah.</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Kelompok Tes</th>
+                        <th>Subtes Resmi</th>
+                        <th>Fokus Utama yang Diuji</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td rowspan="4"><strong>Tes Potensi Skolastik (TPS)</strong></td>
+                        <td><strong>1. Penalaran Umum (PU)</strong></td>
+                        <td>Penalaran induktif, penalaran deduktif, dan penalaran kuantitatif dasar.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Pengetahuan &amp; Pemahaman Umum (PPU)</strong></td>
+                        <td>Kedalaman kosakata, semantik, morfologi, frasa, kohesi, dan sikap penulis.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Pemahaman Bacaan &amp; Menulis (PBM)</strong></td>
+                        <td>Kaidah EYD Edisi V, ejaan baku KBBI VI, tanda baca, kalimat efektif, dan inti kalimat.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4. Pengetahuan Kuantitatif (PK)</strong></td>
+                        <td>Aljabar, bilangan, geometri, matriks, peluang, <em>Data Sufficiency</em>, dan perbandingan P vs Q.</td>
+                      </tr>
+                      <tr>
+                        <td rowspan="3"><strong>Tes Literasi</strong></td>
+                        <td><strong>5. Literasi dalam Bahasa Indonesia (LBI)</strong></td>
+                        <td>Pemahaman mendalam teks informasi &amp; sastra, fakta vs opini, inferensi, dan evaluasi klaim.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>6. Literasi dalam Bahasa Inggris (LBE)</strong></td>
+                        <td><em>Academic Reading</em>: <em>main idea, vocabulary in context, inference, reference, tone, detail</em>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>7. Penalaran Matematika (PM)</strong></td>
+                        <td>Pemodelan matematika kontekstual kehidupan nyata berbasis kerangka <strong>OECD PISA</strong>.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="margin-top:12px; padding:12px 14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px;">
+                  <strong>Cara Kerja Sistem Penilaian IRT (<em>Item Response Theory</em> — Embretson &amp; Reise, 2000):</strong>
+                  <ul style="margin:6px 0 0 18px;">
+                    <li>Bobot tiap soal <strong>tidak sama rata</strong>. Setelah ujian selesai, karakteristik tingkat kesulitan setiap soal dihitung berdasarkan pola jawaban seluruh peserta nasional.</li>
+                    <li>Soal yang dijawab benar oleh sedikit peserta memiliki bobot lebih tinggi, namun <strong>menjawab asal/menebak pola</strong> berisiko menurunkan estimasi kemampuan jika konsistensi jawaban pada soal mudah rendah.</li>
+                    <li><strong>Strategi Emas:</strong> Amankan 100% soal mudah &amp; sedang terlebih dahulu, tandai soal sulit untuk dikerjakan terakhir, dan <strong>jangan pernah membiarkan satu nomor pun kosong</strong> di detik-detik akhir karena tidak ada sistem minus.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 2 -->
+            <details class="materi-acc" data-keywords="pu penalaran umum deduktif induktif modus ponens tollens silogisme hipotetis de morgan ekuivalensi memperlemah memperkuat argumen confounding simpulan deret">
+              <summary>2. Penalaran Umum (PU): Logika Deduktif, Induktif &amp; Penalaran Kuantitatif <span>▼</span></summary>
+              <div class="materi-body">
+                <div class="grid-2">
+                  <div>
+                    <h4>A. Hukum Logika Deduktif Wajib Hafal</h4>
+                    <table>
+                      <thead><tr><th>Aturan Logika</th><th>Premis &amp; Simpulan Sah</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>Modus Ponens</strong></td><td>p &rArr; q ; p &nbsp;&there4; <strong>q</strong></td></tr>
+                        <tr><td><strong>Modus Tollens</strong></td><td>p &rArr; q ; ~q &nbsp;&there4; <strong>~p</strong></td></tr>
+                        <tr><td><strong>Silogisme Hipotetis</strong></td><td>p &rArr; q ; q &rArr; r &nbsp;&there4; <strong>p &rArr; r</strong></td></tr>
+                        <tr><td><strong>Silogisme Disjungtif</strong></td><td>p &or; q ; ~p &nbsp;&there4; <strong>q</strong></td></tr>
+                        <tr><td><strong>Ekuivalensi Implikasi</strong></td><td>p &rArr; q &equiv; ~q &rArr; ~p &equiv; ~p &or; q</td></tr>
+                        <tr><td><strong>Hukum De Morgan</strong></td><td>~(p &and; q) &equiv; ~p &or; ~q<br/>~(p &or; q) &equiv; ~p &and; ~q</td></tr>
+                        <tr><td><strong>Negasi Kuantor</strong></td><td>~(Semua A adalah B) &equiv; Ada/Beberapa A bukan B</td></tr>
+                      </tbody>
+                    </table>
+                    <p style="font-size:0.87rem; color:var(--text-muted); margin-top:6px;">
+                      <strong>Waspada Jebakan "Hanya jika":</strong> Kalimat <em>"A hanya jika B"</em> diterjemahkan menjadi <strong>A &rArr; B</strong> (B adalah syarat perlu), sehingga jika ~B maka pasti ~A.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>B. Penalaran Induktif &amp; Evaluasi Argumen</h4>
+                    <ul>
+                      <li><strong>Memperkuat Argumen:</strong> Cari opsi yang memberikan bukti pendukung tambahan, memperluas cakupan data, atau menyingkirkan penyebab alternatif.</li>
+                      <li><strong>Memperlemah Argumen:</strong> Cari <em>confounding variable</em> (faktor penyebab lain yang tidak diperhitungkan), sampel bias, atau contoh penyangkal (<em>counterexample</em>).</li>
+                      <li><strong>Pasti Benar vs Mungkin Benar:</strong> Persentase kenaikan yang lebih besar <strong>tidak otomatis</strong> berarti jumlah absolutnya lebih besar (jika basis awalnya tidak diketahui).</li>
+                      <li><strong>Kesesatan Umum (<em>Fallacy</em>):</strong> <em>Ad hominem</em> (menyerang pribadi), <em>hasty generalization</em> (generalisasi terburu-buru), dan <em>false cause</em> (korelasi dianggap kausalitas).</li>
+                    </ul>
+                    <h4>C. Penalaran Kuantitatif Dasar</h4>
+                    <ul>
+                      <li><strong>Deret Angka:</strong> Uji selisih tingkat 1 &rarr; selisih tingkat 2 &rarr; pola larik ganda (lompat 1/2 suku) &rarr; pola kombinasi (&times;2+1, &times;2&minus;1) &rarr; Fibonacci.</li>
+                      <li><strong>Diskon &amp; Persentase:</strong> Jika harga setelah diskon 25% adalah Rp150.000, berarti 75% = &frac34; &rarr; harga awal = (4/3) &times; 150.000 = Rp200.000.</li>
+                      <li><strong>Proporsi Cepat:</strong> Samakan satuan lebih dulu; cek apakah senilai (a₁/b₁ = a₂/b₂) atau berbalik nilai (a₁&times;b₁ = a₂&times;b₂).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 3 -->
+            <details class="materi-acc" data-keywords="ppu pengetahuan pemahaman umum semantik makna kata kontekstual konotasi denotasi hipernim hiponim meronim imbuhan konfiks frasa dm md sikap penulis tone kohesi">
+              <summary>3. Pengetahuan &amp; Pemahaman Umum (PPU): Semantik, Morfologi &amp; Frasa <span>▼</span></summary>
+              <div class="materi-body">
+                <div class="grid-2">
+                  <div>
+                    <h4>A. Relasi Makna &amp; Semantik</h4>
+                    <ul>
+                      <li><strong>Denotasi vs Konotasi:</strong> Denotasi = makna lugas/kamus; Konotasi = makna bernilai rasa (halus/kasar/netral). Contoh paling netral: <em>meninggal</em> (vs <em>gugur, mangkat, tewas, mati</em>).</li>
+                      <li><strong>Hipernim &ndash; Hiponim (Umum &ndash; Khusus):</strong> <em>Bunga : Anggrek</em>, <em>Kendaraan : Kereta</em>.</li>
+                      <li><strong>Holonim &ndash; Meronim (Keseluruhan &ndash; Bagian):</strong> <em>Mobil : Roda</em>, <em>Buku : Halaman</em>.</li>
+                      <li><strong>Polisemi vs Homonim:</strong> Polisemi = satu kata banyak makna yang masih berkaitan (<em>kepala sekolah, kepala surat</em>); Homonim = lafal/ejaan sama tetapi makna tidak berkaitan (<em>bisa = racun / mampu</em>).</li>
+                      <li><strong>Makna Kontekstual:</strong> Ganti kata yang ditanyakan dengan setiap opsi ke dalam kalimat asli untuk menguji kelogisan konteks.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>B. Morfologi (Makna Imbuhan) &amp; Pola Frasa</h4>
+                    <ul>
+                      <li><strong>Konfiks <code>ke-...-an</code>:</strong>
+                        <ul>
+                          <li><em>Mengalami/terkena (tidak sengaja):</em> kehujanan, kedinginan, kepanasan.</li>
+                          <li><em>Hal/keadaan abstrak:</em> keadilan, kebersihan, keberhasilan.</li>
+                          <li><em>Tempat/wilayah:</em> kerajaan, kementerian, kedutaan.</li>
+                        </ul>
+                      </li>
+                      <li><strong>Pola Frasa DM (Diterangkan &ndash; Menerangkan):</strong> Inti nomina berada di depan (<em>rumah sakit jiwa</em> &equiv; <em>kantor pos pusat</em>).</li>
+                      <li><strong>Kohesi Antarkalimat:</strong> Sebab-akibat (<em>Akibatnya, Oleh karena itu</em>), pertentangan (<em>Sebaliknya, Meskipun demikian, Namun</em>), penambahan (<em>Selain itu, Bahkan</em>).</li>
+                      <li><strong>Sikap/Nada Penulis:</strong> Kenali kata kunci konsesif seperti <em>"Meski menjanjikan..., tetap berisiko..."</em> yang menandakan sikap <strong>kritis dan berhati-hati</strong>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 4 -->
+            <details class="materi-acc" data-keywords="pbm pemahaman bacaan menulis eyd v ejaan bentuk terikat partikel pun huruf kapital miring tanda baca koma titik dua bilangan kalimat efektif inti kalimat spok">
+              <summary>4. Pemahaman Bacaan &amp; Menulis (PBM): Kitab Ringkas EYD Edisi V &amp; Kalimat Efektif <span>▼</span></summary>
+              <div class="materi-body">
+                <div class="grid-2">
+                  <div>
+                    <h4>A. Kaidah EYD Edisi V Paling Sering Keluar</h4>
+                    <table>
+                      <thead><tr><th>Aturan</th><th>Baku (Benar)</th><th>Tidak Baku (Salah)</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>Bentuk Terikat</strong></td><td>pascasarjana, nonformal, antarkota, subbab, tunanetra</td><td>pasca sarjana, non formal, antar kota</td></tr>
+                        <tr><td><strong>Partikel <code>pun</code></strong></td><td>apa pun, siapa pun, satu kali pun (<em>kecuali konjungsi padu:</em> walaupun, meskipun, bagaimanapun)</td><td>apapun, siapapun, satu kalipun</td></tr>
+                        <tr><td><strong>Kata Depan vs Imbuhan</strong></td><td>di sekolah, ke pasar, dari rumah; ditulis, keluar</td><td>disekolah, kepasar, di tulis</td></tr>
+                        <tr><td><strong>Bilangan &amp; Mata Uang</strong></td><td>Sebanyak 15 peserta...; ketiga kalinya; Rp75.000,00</td><td>15 peserta... (awal kalimat); ke tiga; Rp. 75.000,-</td></tr>
+                        <tr><td><strong>Huruf Miring</strong></td><td>Judul buku/koran, istilah asing/daerah belum diserap, penegasan kata</td><td>Nama lembaga resmi negara (<em>harus tegak kapital</em>)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div>
+                    <h4>B. Tanda Baca &amp; Kalimat Efektif</h4>
+                    <ul>
+                      <li><strong>Tanda Koma (,):</strong> Wajib dipakai memisahkan anak kalimat di awal kalimat (<em>"Meskipun hujan, ..."</em>) dan sebelum <em>melainkan, sedangkan, tetapi</em>. <strong>Dilarang</strong> dipakai antara Subjek &ndash; Predikat atau sebelum kata <em>bahwa</em>.</li>
+                      <li><strong>Tanda Titik Dua (:):</strong> Dipakai di akhir <strong>pernyataan lengkap</strong> yang diikuti pemerincian (<em>"Ibu membeli bahan pokok: beras, gula, dan minyak."</em>). <strong>Salah</strong> jika langsung setelah predikat transitif (<em>"Ibu membeli: beras..."</em>).</li>
+                      <li><strong>Jebakan Pleonasme &amp; Tidak Logis:</strong>
+                        <ul>
+                          <li><em>Salah:</em> "Untuk mempersingkat waktu..." &rarr; <em>Benar:</em> "Demi menghemat waktu..."</li>
+                          <li><em>Salah:</em> "Para hadirin sekalian..." &rarr; <em>Benar:</em> "Hadirin..."</li>
+                          <li><em>Salah:</em> "Banyak siswa-siswa..." &rarr; <em>Benar:</em> "Banyak siswa..."</li>
+                        </ul>
+                      </li>
+                      <li><strong>Trik Inti Kalimat Panjang:</strong> Coret sementara anak kalimat perluasan yang diawali <em>"yang..."</em> serta keterangan tempat/waktu (<em>di, pada, dalam</em>) untuk langsung melihat pola <strong>S &ndash; P (&ndash; O)</strong> utama.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 5 -->
+            <details class="materi-acc" data-keywords="pk pengetahuan kuantitatif data sufficiency kecukupan data perbandingan p q fungsi komposisi garis lurus kartesius parabola matriks determinan pythagoras sudut peluang modulo">
+              <summary>5. Pengetahuan Kuantitatif (PK): Rumus Cepat &amp; Strategi <em>Data Sufficiency</em> <span>▼</span></summary>
+              <div class="materi-body">
+                <div class="grid-2">
+                  <div>
+                    <h4>A. Alur Wajib Soal Kecukupan Data (<em>Data Sufficiency</em>)</h4>
+                    <ol>
+                      <li><strong>Uji (1) SAJA</strong> (tutup/lupakan pernyataan 2 sementara). Apakah menghasilkan <strong>satu nilai/jawaban pasti</strong>?</li>
+                      <li><strong>Uji (2) SAJA</strong> (tutup/lupakan pernyataan 1).</li>
+                      <li>Cocokkan hasilnya:
+                        <ul>
+                          <li>(1) Cukup, (2) Tidak &rarr; <strong>Opsi A</strong></li>
+                          <li>(2) Cukup, (1) Tidak &rarr; <strong>Opsi B</strong></li>
+                          <li>(1) Cukup &amp; (2) Cukup sendiri-sendiri &rarr; <strong>Opsi D</strong></li>
+                          <li>Keduanya gagal sendiri &rarr; <strong>Gabungkan (1) + (2)</strong>. Jika cukup &rarr; <strong>Opsi C</strong>; jika tetap tidak cukup &rarr; <strong>Opsi E</strong>.</li>
+                        </ul>
+                      </li>
+                    </ol>
+                    <h4>B. Trik Aljabar, Fungsi &amp; Bilangan</h4>
+                    <ul>
+                      <li><strong>Persamaan Garis Cepat:</strong> Garis memotong sumbu Y di (0, <em>a</em>) dan sumbu X di (<em>b</em>, 0) &rArr; <strong><em>ax</em> + <em>by</em> = <em>a&middot;b</em></strong>.</li>
+                      <li><strong>Fungsi Kuadrat / Parabola:</strong> Memotong sumbu X di (x₁, 0) dan (x₂, 0) &rArr; <strong>f(x) = a(x &minus; x₁)(x &minus; x₂)</strong>.</li>
+                      <li><strong>Komposisi Fungsi:</strong> (f &#8728; g)(x) = f(g(x)) &rarr; kerjakan dari dalam ke luar.</li>
+                      <li><strong>Sifat Keterbagian (Trik Substitusi):</strong> Jika <em>n</em> dibagi 5 bersisa 3, langsung pilih <strong>n = 3</strong> lalu masukkan ke ekspresi soal.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>C. Geometri, Matriks &amp; Kombinatorika</h4>
+                    <ul>
+                      <li><strong>Tripel Pythagoras Langganan:</strong> (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), serta kelipatannya (6, 8, 10; 9, 12, 15).</li>
+                      <li><strong>Sudut Garis Sejajar &amp; Segitiga:</strong> Jumlah sudut segitiga = 180&deg;; sudut berpelurus = 180&deg;; dua sudut dalam sepihak = 180&deg;.</li>
+                      <li><strong>Luas Bangun Datar:</strong> Trapesium = &frac12;(a + b)&times;t; Juring lingkaran = (&theta;/360&deg;)&times;&pi;r&sup2;.</li>
+                      <li><strong>Matriks 2&times;2:</strong> Jika A = [[a, b], [c, d]], maka <strong>det(A) = ad &minus; bc</strong>. Syarat matriks singular (tidak punya invers): det(A) = 0.</li>
+                      <li><strong>Pencacahan &amp; Peluang:</strong>
+                        <ul>
+                          <li>Urutan diperhatikan &rarr; <strong>Permutasi:</strong> P(n,r) = n! / (n&minus;r)!</li>
+                          <li>Urutan tidak diperhatikan &rarr; <strong>Kombinasi:</strong> C(n,r) = n! / [r!(n&minus;r)!]</li>
+                          <li>Komplemen peluang: <strong>P(bukan A) = 1 &minus; P(A)</strong>.</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 6 -->
+            <details class="materi-acc" data-keywords="lbi literasi bahasa indonesia teks informasi sastra gagasan utama fakta opini inferensi skimming scanning tujuan penulis amanat">
+              <summary>6. Literasi dalam Bahasa Indonesia (LBI): Bedah Teks Informasi &amp; Sastra <span>▼</span></summary>
+              <div class="materi-body">
+                <div class="grid-2">
+                  <div>
+                    <h4>A. Teknik Membaca Efisien untuk Teks Panjang</h4>
+                    <ol>
+                      <li><strong>Baca pertanyaan terlebih dahulu</strong> sebelum membaca seluruh wacana agar otak langsung memburu kata kunci relevan.</li>
+                      <li><strong><em>Skimming</em> (baca cepat)</strong> kalimat pertama dan terakhir tiap paragraf untuk memetakan gagasan utama dan struktur alur teks.</li>
+                      <li><strong><em>Scanning</em> (pindai)</strong> angka, tahun, nama tokoh, persentase, atau istilah ilmiah saat menjawab soal detail.</li>
+                    </ol>
+                    <h4>B. Fakta Objektif vs Opini Subjektif</h4>
+                    <ul>
+                      <li><strong>Fakta:</strong> Dapat diverifikasi kebenarannya, memuat data/angka/waktu/lokasi jelas, dan bebas kata sifat subjektif.</li>
+                      <li><strong>Opini:</strong> Berisi penilaian, saran, atau prediksi; ditandai kata <em>sebaiknya, seharusnya, paling indah, lebih menyenangkan, dirasa, diperkirakan</em>.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>C. Jenis Soal &amp; Cara Menghindari Jebakan</h4>
+                    <ul>
+                      <li><strong>Gagasan Utama:</strong> Harus mencakup seluruh isi paragraf (tidak terlalu sempit hanya 1 contoh, tidak terlalu luas di luar topik teks).</li>
+                      <li><strong>Inferensi / Simpulan Logis:</strong> Tidak selalu tertulis persis kata per kata, tetapi <strong>harus didukung bukti premis di dalam teks</strong> tanpa asumsi berlebihan.</li>
+                      <li><strong>Jebakan Kata Ekstrem:</strong> Waspadai opsi yang memakai kata mutlak seperti <em>selalu, tidak pernah, semua, pasti, satu-satunya, seluruhnya</em> kecuali teks secara eksplisit menyatakannya.</li>
+                      <li><strong>Teks Sastra (Cerpen/Novel):</strong> Nilai sosial, moral, budaya, dan amanat selalu digali dari <strong>tindakan nyata tokoh, dialog, dan konflik cerita</strong>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 7 -->
+            <details class="materi-acc" data-keywords="lbe literasi bahasa inggris ets academic reading main idea inference vocabulary reference tone purpose transition words however nevertheless whereas">
+              <summary>7. Literasi dalam Bahasa Inggris (LBE): <em>Academic Reading Framework</em> (ETS) <span>▼</span></summary>
+              <div class="materi-body">
+                <div class="grid-2">
+                  <div>
+                    <h4>A. 6 Tipe Soal Utama &amp; Strategi Cepat</h4>
+                    <ul>
+                      <li><strong>Main Idea / Primary Purpose:</strong> Gabungkan ide pokok kalimat awal setiap paragraf. Hindari opsi yang terlalu detail atau melenceng dari teks.</li>
+                      <li><strong>Vocabulary in Context:</strong> Jangan hanya mengandalkan arti kata pertama yang kamu ingat; baca 1 kalimat sebelum &amp; sesudahnya untuk menangkap makna kontekstual (contoh: <em>mitigating = reducing</em>; <em>indispensable = essential</em>; <em>deleterious = harmful</em>).</li>
+                      <li><strong>Reference (<em>it, they, their, this, which</em>):</strong> Mundur ke klausa/kalimat sebelumnya dan cocokkan jumlah (tunggal vs jamak) serta logika subjeknya.</li>
+                      <li><strong>Inference:</strong> Simpulkan secara proporsional; hindari kata ekstrem (<em>always, never, completely banned, solely</em>).</li>
+                      <li><strong>Detail / NOT Mentioned:</strong> Cocokkan setiap opsi satu per satu dengan teks menggunakan teknik <em>scanning</em> kata kunci.</li>
+                      <li><strong>Author's Tone / Attitude:</strong> Bedakan nada <em>objective/informative</em> (netral berbasis data), <em>cautious/critical</em> (mengkritisi risiko secara seimbang), dan <em>advocating/supportive</em> (mendorong rekomendasi).</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>B. Kata Penghubung Akademik (<em>Academic Transitions</em>)</h4>
+                    <table>
+                      <thead><tr><th>Fungsi</th><th>Penanda Wacana (Keywords)</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>Kontras / Pertentangan</strong></td><td><em>however, nevertheless, nonetheless, whereas, while, although, despite, in contrast</em></td></tr>
+                        <tr><td><strong>Sebab &ndash; Akibat</strong></td><td><em>therefore, thus, consequently, hence, as a result, due to, because of</em></td></tr>
+                        <tr><td><strong>Penambahan Ide</strong></td><td><em>furthermore, moreover, in addition, besides, likewise, similarly</em></td></tr>
+                        <tr><td><strong>Contoh / Bukti</strong></td><td><em>for instance, for example, such as, notably, specifically</em></td></tr>
+                        <tr><td><strong>Syarat / Kondisi</strong></td><td><em>provided that, on condition that, unless, otherwise</em></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 8 -->
+            <details class="materi-acc" data-keywords="pm penalaran matematika pisa oecd pemodelan kontekstual tarif parkir progresif bep titik impas skala peta debit keran diagram venn wangsit the king master edu penguin sains belajar">
+              <summary>8. Penalaran Matematika (PM) &amp; Intisari Referensi Buku + Sains Belajar (PISA, Wangsit, The King) <span>▼</span></summary>
+              <div class="materi-body">
+                <div class="grid-2">
+                  <div>
+                    <h4>A. Rumus Pemodelan Kontekstual Langganan PM</h4>
+                    <ul>
+                      <li><strong>Tarif Progresif (Parkir/Ojek/Air):</strong> Total = Tarif awal + (Jumlah satuan tambahan dibulatkan ke atas &times; tarif per satuan).</li>
+                      <li><strong>Titik Impas / BEP (<em>Break-Even Point</em>):</strong> <strong>BEP (unit) = Biaya Tetap / (Harga Jual &minus; Biaya Variabel)</strong>.</li>
+                      <li><strong>Aritmetika Sosial:</strong> Bruto = Neto + Tara; Untung/Rugi selalu dihitung terhadap <strong>Harga Beli</strong>.</li>
+                      <li><strong>Skala Peta &amp; Luas:</strong> Konversi dulu 1 cm peta ke km asli (bagi 100.000), baru kalikan panjang &times; lebar!</li>
+                      <li><strong>Pekerjaan / Pengisian Bak Bersama:</strong> <strong>1/t = 1/t₁ + 1/t₂</strong> atau cepat untuk 2 alat: <strong>t = (t₁ &times; t₂) / (t₁ + t₂)</strong>.</li>
+                      <li><strong>Barisan &amp; Deret Aritmetika:</strong> Uₙ = a + (n&minus;1)b ; Sₙ = (n/2)[2a + (n&minus;1)b].</li>
+                      <li><strong>Diagram Venn 2 Himpunan:</strong> Total (S) = (Hanya A) + (Irisan) + (Hanya B) + (Luar).</li>
+                      <li><strong>Statistika Dasar:</strong> Urutkan data lebih dulu sebelum mencari <strong>Median</strong> dan <strong>Kuartil (Q₁, Q₂, Q₃)</strong>.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>B. Intisari Buku Referensi &amp; Sains Belajar Mandiri</h4>
+                    <ul>
+                      <li><strong>Kerangka OECD PISA 2022/2023 (No. 33):</strong> Soal PM bukan sekadar menghitung cepat, melainkan 3 tahap: <em>Formulate</em> (ubah cerita jadi model matematika) &rarr; <em>Employ</em> (hitung dengan akurat) &rarr; <em>Interpret</em> (tafsirkan hasil kembali ke konteks nyata).</li>
+                      <li><strong>Wangsit, The King, Master Eduka &amp; Edu Penguin (No. 11&ndash;14):</strong> Kumpulan bank soal HOTS menekankan pola eliminasi pengecoh (<em>distractor</em>), substitusi angka sederhana untuk soal aljabar abstrak, dan disiplin baca grafik (perhatikan satuan sumbu X/Y).</li>
+                      <li><strong><em>Practice Testing</em> &amp; <em>Distributed Practice</em> (Roediger &amp; Karpicke, 2006; Dunlosky et al., 2013 &mdash; No. 36&ndash;37):</strong> Menguji diri sendiri secara aktif (latihan soal + <strong>Buku Salah Otomatis</strong>) dan belajar terjadwal singkat (<strong>Pomodoro 25/5 menit</strong>) terbukti jauh lebih efektif meningkatkan retensi memori jangka panjang dibanding sekadar membaca ulang rangkuman semalaman (<em>cramming</em>).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 9 (BARU v9): GEOMETRI, GRAFIK FUNGSI & VISUALISASI DATA -->
+            <details class="materi-acc" data-keywords="geometri grafik fungsi garis lurus pertidaksamaan daerah arsir parabola kuadrat pythagoras sudut lingkaran juring diagram venn pk pm">
+              <summary>9. (BARU) Geometri, Grafik Fungsi &amp; Visualisasi Data (PK &amp; PM + Ilustrasi SVG) <span>▼</span></summary>
+              <div class="materi-body">
+                <div style="display:flex; justify-content:flex-end; margin-bottom:8px;" class="no-print">
+                  <button class="btn btn-warning btn-sm" onclick="app.bookmarkLibraryMaterial('SNBT-MOD-9', 'Modul 9 SNBT: Geometri, Grafik Fungsi & Visualisasi Data')">🔖 Simpan Modul 9</button>
+                </div>
+                <h4>A. Visualisasi Rumus Cepat Garis &amp; Alur Data Sufficiency</h4>
+                <div class="svg-box" style="max-width:620px;">
+                  <svg viewBox="0 0 600 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rumus Cepat Garis Linear dan Parabola">
+                    <polygon points="55,105 55,30 165,105" fill="rgba(16,185,129,0.22)"/>
+                    <line x1="25" y1="105" x2="195" y2="105" stroke="currentColor" stroke-width="1.8"/>
+                    <line x1="55" y1="15" x2="55" y2="122" stroke="currentColor" stroke-width="1.8"/>
+                    <line x1="55" y1="30" x2="165" y2="105" stroke="#059669" stroke-width="3"/>
+                    <circle cx="55" cy="30" r="4" fill="#ef4444"/><circle cx="165" cy="105" r="4" fill="#ef4444"/>
+                    <text x="20" y="34" font-size="11" font-weight="700" fill="#ef4444">(0,a)</text>
+                    <text x="155" y="121" font-size="11" font-weight="700" fill="#ef4444">(b,0)</text>
+                    <text x="115" y="25" font-size="11" font-weight="800" fill="#059669">ax + by ≤ ab</text>
+                    <line x1="230" y1="12" x2="230" y2="125" stroke="currentColor" stroke-dasharray="4,4" opacity="0.35"/>
+                    <rect x="255" y="18" width="145" height="36" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+                    <text x="327" y="40" font-size="11" font-weight="800" text-anchor="middle" fill="#1e3a8a">Uji (1) SAJA (Tutup 2)</text>
+                    <rect x="430" y="18" width="150" height="36" rx="7" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+                    <text x="505" y="40" font-size="11" font-weight="800" text-anchor="middle" fill="#581c87">Uji (2) SAJA (Tutup 1)</text>
+                    <text x="415" y="41" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">&amp;</text>
+                    <text x="415" y="70" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">Jika keduanya gagal sendiri ↓</text>
+                    <rect x="295" y="80" width="240" height="38" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                    <text x="415" y="103" font-size="11" font-weight="800" text-anchor="middle" fill="#166534">Gabung (1)+(2): Cukup=C | Gagal=E</text>
+                  </svg>
+                </div>
+
+                <div class="grid-2">
+                  <div>
+                    <h4>B. Kitab Rumus Geometri &amp; Fungsi</h4>
+                    <ul>
+                      <li><strong>Persamaan Garis:</strong> Melalui (0, <em>a</em>) dan (<em>b</em>, 0) &rArr; <code>ax + by = ab</code>. Gradien <code>m = (y₂&minus;y₁)/(x₂&minus;x₁)</code>. Tegak lurus: <code>m₁&middot;m₂ = &minus;1</code>.</li>
+                      <li><strong>Parabola:</strong> Titik potong X di (x₁,0) &amp; (x₂,0) &rArr; <code>y = a(x&minus;x₁)(x&minus;x₂)</code>. Puncak: <code>xₚ = &minus;b/(2a)</code>.</li>
+                      <li><strong>Lingkaran:</strong> Luas = <code>&pi;r&sup2;</code>, Keliling = <code>2&pi;r</code>, Luas Juring = <code>(&theta;/360&deg;)&pi;r&sup2;</code>, Panjang Busur = <code>(&theta;/360&deg;)2&pi;r</code>.</li>
+                      <li><strong>Tripel Pythagoras:</strong> (3,4,5), (5,12,13), (7,24,25), (8,15,17).</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>C. Jenis Soal Langganan SNPMB</h4>
+                    <ul>
+                      <li>Menentukan pertidaksamaan daerah arsir kuadran I.</li>
+                      <li>Menentukan tanda koefisien <em>a, b, c</em> parabola dari sketsa grafik (terbuka ke atas &rArr; <em>a</em> &gt; 0; memotong Y di atas 0 &rArr; <em>c</em> &gt; 0).</li>
+                      <li>Membaca diagram lingkaran (ubah derajat ke persen: <code>&theta;/360&deg; &times; 100%</code>) &amp; selisih absolut diagram batang.</li>
+                      <li>Diagram Venn 2 himpunan: <code>S = A + B &minus; (A&cap;B) + Luar</code>.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="worked-box">
+                  <strong>📘 Contoh Soal (Worked Example):</strong><br/>
+                  Sebuah garis melewati (0, 4) dan (6, 0). Daerah yang diarsir memuat titik asal (0, 0). Tentukan pertidaksamaannya!<br/>
+                  <strong>Langkah Cepat:</strong> <code>4x + 6y = 4&times;6 = 24</code> &rarr; sederhanakan dibagi 2 menjadi <code>2x + 3y = 12</code>. Uji (0,0): <code>0 &le; 12</code> (benar), jadi <strong><code>2x + 3y &le; 12</code></strong>.
+                </div>
+
+                <div class="fading-box no-print">
+                  <strong>🧩 Latihan Transisi (<em>Worked-Example Fading</em>):</strong><br/>
+                  Jika juring lingkaran berjari-jari <em>r</em> = 14 cm memiliki sudut pusat 90&deg; (&pi; = 22/7), maka luas juring = (90/360) &times; (22/7) &times; 14 &times; 14 = ... cm&sup2;
+                  <div style="display:flex; gap:8px; margin-top:6px; align-items:center; flex-wrap:wrap;">
+                    <input type="number" id="fadeSnbt9" placeholder="Luas (cm²)" style="width:130px;" />
+                    <button type="button" class="btn btn-primary btn-sm" onclick="app.checkFading('fadeSnbt9', 154, 'fadeSnbt9Fb', 'Benar! ¼ × 616 = 154 cm².')">Cek Langkah</button>
+                    <span id="fadeSnbt9Fb" style="font-size:0.84rem; font-weight:700;"></span>
+                  </div>
+                </div>
+
+                <div class="trap-box">
+                  <strong>⚠️ Kesalahan Umum:</strong> Pada <em>Data Sufficiency</em> pertanyaan "Apakah xy &gt; 0?", jawaban pasti <strong>"TIDAK"</strong> (misal terbukti xy &lt; 0) tetap terhitung <strong>CUKUP</strong> untuk menjawab pertanyaan!
+                </div>
+              </div>
+            </details>
+
+            <!-- MODUL 10 (BARU v9): STRATEGI SAINS BELAJAR, KINTSCH READING & BLOCKING TIME -->
+            <details class="materi-acc" data-keywords="strategi belajar eliminasi distractor pengecoh kintsch reading textbase situation model blocking time jadwal plugging in estimasi">
+              <summary>10. (BARU) Strategi Sains Belajar, Eliminasi Pengecoh, Model Baca Kintsch &amp; Jadwal 4–8 Minggu <span>▼</span></summary>
+              <div class="materi-body">
+                <div style="display:flex; justify-content:flex-end; margin-bottom:8px;" class="no-print">
+                  <button class="btn btn-warning btn-sm" onclick="app.bookmarkLibraryMaterial('SNBT-MOD-10', 'Modul 10 SNBT: Strategi Sains Belajar & Blocking Time')">🔖 Simpan Modul 10</button>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <h4>A. Model Pemahaman Bacaan (Kintsch, 1998)</h4>
+                    <ul>
+                      <li><strong>Level <em>Textbase</em> (Permukaan):</strong> Fakta tersurat dalam kalimat (dipakai untuk soal <em>Detail</em> dan <em>Scanning</em>).</li>
+                      <li><strong>Level <em>Situation Model</em> (Mendalam):</strong> Integrasi antarparagraf + inferensi logis (dipakai untuk soal <em>Inference, Author's Tone,</em> dan <em>Memperlemah Argumen</em>).</li>
+                      <li><strong>5 Ciri Pengecoh (<em>Distractor</em>) Wajib Eliminasi:</strong> (1) Kata ekstrem mutlak (<em>selalu, seluruh, tidak pernah</em>), (2) Terlalu sempit/luas, (3) Menggunakan kata persis teks tetapi membalik sebab-akibat, (4) Asumsi di luar teks, (5) Kontradiksi sebagian.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>B. Trik Cepat Tanpa Sistem Minus &amp; <em>Plugging-In</em></h4>
+                    <ul>
+                      <li><strong><em>Plugging-In</em>:</strong> Pada soal aljabar abstrak atau perbandingan kuantitatif (mis. &minus;1 &lt; x &lt; 0), langsung ganti <code>x = &minus;0,5</code> dan uji juga kasus ekstrem (<code>0, 1, &minus;1</code>).</li>
+                      <li><strong>Aturan 90 Detik (<em>Anti Time-Sink</em>):</strong> Jika lewat 90 detik belum menemukan jalan keluar, tandai <strong>🟨 Ragu</strong>, pilih opsi terkuat hasil eliminasi, dan lanjut!</li>
+                      <li><strong>Siklus Belajar Mingguan Ideal:</strong> 2 hari materi + <em>worked example</em>, 2 hari latihan <strong>Mode Interleaving</strong> (campur acak), 1 hari ulas <strong>Buku Salah (Leitner)</strong>, 1 hari <strong>Try-Out</strong> + refleksi Newman Error Tag, 1 hari istirahat aktif.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="fading-box no-print">
+                  <strong>🧩 Latihan Transisi (Uji Kasus <em>Plugging-In</em>):</strong><br/>
+                  Jika <em>x</em> = &minus;2, maka nilai dari <code>x&sup2; &minus; x</code> adalah... (hati-hati tanda minus ganda!)
+                  <div style="display:flex; gap:8px; margin-top:6px; align-items:center; flex-wrap:wrap;">
+                    <input type="number" id="fadeSnbt10" placeholder="Hasil" style="width:110px;" />
+                    <button type="button" class="btn btn-primary btn-sm" onclick="app.checkFading('fadeSnbt10', 6, 'fadeSnbt10Fb', 'Tepat! (−2)² − (−2) = 4 + 2 = 6.')">Cek Langkah</button>
+                    <span id="fadeSnbt10Fb" style="font-size:0.84rem; font-weight:700;"></span>
+                  </div>
+                </div>
+
+                <div class="trap-box">
+                  <strong>⚠️ Kesalahan Umum:</strong> Terjebak <em>Time-Sink</em> pada 1 soal PK/PM sulit hingga mengorbankan 5 soal LBI/LBE mudah di akhir sesi <em>blocking time</em>. Gunakan laporan <strong>Telemetri Waktu per Soal</strong> di akhir Try-Out v9 untuk melatih disiplin ini!
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: MODE TRY-OUT (DINAMIS PER MODE) ==================== -->
+  <section id="view-tryout" class="view-panel">
+    <div id="tryoutSetup" class="card"></div>
+
+    <div id="tryoutActive" style="display:none;">
+      <div class="cat-header">
+        <div>
+          <strong id="catParticipantLabel">Peserta</strong> &bull;
+          <span id="catTrackLabel" class="badge badge-twk">Mode</span>
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">
+            Terjawab: <strong id="catAnsweredCount">0</strong>/<span id="catTotalCount">110</span> &bull; Ragu-ragu: <strong id="catDoubtCount">0</strong>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div id="catTimer" class="timer-display">01:30:00</div>
+          <button type="button" class="btn btn-sm" id="toggleTimerVisBtn" onclick="app.toggleTryOutTimerVis()" title="Sembunyikan/tampilkan timer untuk mengurangi kecemasan ujian (Zeidner, 1998)">👁️</button>
+          <button class="btn btn-danger" onclick="app.confirmFinishTryOut()">🏁 Selesai Ujian</button>
+        </div>
+      </div>
+      <div class="cat-layout">
+        <div class="card" id="catQuestionCard"></div>
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:8px;">Navigasi Nomor Soal</div>
+          <div class="num-grid" id="catNumGrid"></div>
+          <div style="margin-top:12px; font-size:0.8rem; display:flex; flex-wrap:wrap; gap:8px;">
+            <span>🟩 Dijawab</span><span>🟨 Ragu-ragu</span><span>⬜ Kosong</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tryoutResult" style="display:none;"></div>
+  </section>
+
+
+  <!-- ==================== TAB 4: ANALITIK KELEMAHAN, BUKU SALAH & CATATAN ==================== -->
+  <section id="view-analitik" class="view-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="analyticsModeTitle">📊 Dasbor Analitik Kelemahan per Subtes (Grafik SVG)</h2>
+          <small style="color:var(--text-muted);">Terhubung langsung dengan <code>localStorage</code> mode aktif. Memetakan akurasi subtes secara real-time.</small>
+        </div>
+        <button class="btn btn-sm no-print" onclick="app.renderAnalyticsDashboard()">🔄 Segarkan Grafik</button>
+      </div>
+      <div id="weakestBanner"></div>
+      <div id="analyticsSvgContainer" style="width:100%; overflow-x:auto;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">📈 Tren Skor Try-Out Historis (Grafik Garis SVG)</h2>
+          <small style="color:var(--text-muted);">Memantau pertumbuhan kompetensi antar-sesi Try-Out (<em>Self-Determination Theory</em> — Ryan &amp; Deci, 2000).</small>
+        </div>
+      </div>
+      <div id="scoreTrendSvgContainer" style="width:100%; overflow-x:auto;"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔬 Diagnosis Akar Kesalahan (Newman, 1977)</h2>
+            <small style="color:var(--text-muted);">Tandai penyebab salah 1-klik saat menjawab keliru di Mode Belajar.</small>
+          </div>
+        </div>
+        <div id="newmanErrorChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🎯 Kalibrasi Keyakinan &amp; Miskonsepsi</h2>
+            <small style="color:var(--text-muted);"><em>Hypercorrection Effect</em> (Butterfield &amp; Metcalfe, 2001) &amp; Dunlosky &amp; Rawson (2012).</small>
+          </div>
+        </div>
+        <div id="confidenceCalibrationBox"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Buku Salah Otomatis (Smart Mistake Bank) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📕 Buku Salah Otomatis (Smart Mistake Bank)</h2>
+            <small style="color:var(--text-muted);">Dijadwalkan adaptif dengan <strong>Leitner 5-Box (0 &rarr; 1 &rarr; 3 &rarr; 7 &rarr; 14 hari)</strong>.</small>
+          </div>
+          <button class="btn btn-danger btn-sm no-print" onclick="app.startMistakeDrill()">🎯 Latih Soal Salah</button>
+        </div>
+        <div id="mistakeBankList"></div>
+      </div>
+
+      <!-- Bookmark & Export Catatan Belajar -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔖 Catatan Belajar Tersimpan (Bookmark)</h2>
+            <small style="color:var(--text-muted);">Salin atau cetak untuk dipindahkan ke buku tulis fisikmu.</small>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-primary btn-sm" onclick="app.copyAllBookmarks()">📋 Salin Semua</button>
+            <button class="btn btn-sm" onclick="app.printAllBookmarks()">🖨️ Cetak</button>
+          </div>
+        </div>
+        <div id="bookmarksList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: DAFTAR PUSTAKA (28 REFERENSI TERVERIFIKASI) ==================== -->
+  <section id="view-referensi" class="view-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">📖 Daftar Pustaka &amp; Sumber Referensi Terverifikasi — Format Sitasi IEEE ([1]–[196])</h2>
+          <small style="color:var(--text-muted);">196 sumber unik terverifikasi berformat statis <strong>IEEE</strong> tanpa duplikat: [1]–[92] (v13) + [93]–[196] (v15 Modular + PWA: 96 buku resmi Kemendikdasmen &amp; asesmen SD, 2 SNBT, 2 STAN, dan 4 psikometri internasional).</small>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm no-print" onclick="app.copyAllIeeeReferences()">📋 Salin Semua IEEE</button>
+      </div>
+
+      <div class="no-print" style="margin-bottom:12px;">
+        <input type="text" id="refSearchInput" placeholder="🔍 Cari penulis, tahun, jurnal, UU, DOI, atau kata kunci (mis. Kurdi, Rohrer, Durstenfeld, 2025, SIBI)..." oninput="app.renderReferences(app.activeRefFilter || 'ALL')" />
+      </div>
+
+      <!-- Filter Tab per Kategori/Mode (Standar IEEE) -->
+      <div class="subnav-pills no-print">
+        <button class="subnav-pill active" id="refTabALL" onclick="app.renderReferences('ALL')">📚 Semua ([1]–[196])</button>
+        <button class="subnav-pill" id="refTabSD" onclick="app.renderReferences('SD')">🎒 SD &amp; Kurikulum (102)</button>
+        <button class="subnav-pill" id="refTabSNBT" onclick="app.renderReferences('SNBT')">🎓 UTBK-SNBT (17)</button>
+        <button class="subnav-pill" id="refTabSTAN" onclick="app.renderReferences('STAN')">🏛️ SPMB PKN STAN (15)</button>
+        <button class="subnav-pill" id="refTabPSY" onclick="app.renderReferences('PSY')">🧠 Psikologi &amp; Psikometri (43)</button>
+        <button class="subnav-pill" id="refTabAIG" onclick="app.renderReferences('AIG')">⚙️ AIG &amp; Algoritma (8)</button>
+        <button class="subnav-pill" id="refTabHKI" onclick="app.renderReferences('HKI')">⚖️ HKI &amp; Standar Web (11)</button>
+      </div>
+
+      <div id="referencesContainer"></div>
+
+      <!-- Kartu Tentang Aplikasi & Pembuat di Halaman Daftar Pustaka -->
+      <div class="creator-card" style="margin-top:20px;">
+        <div style="font-weight:800; font-size:1rem; margin-bottom:4px;">👤 Tentang Aplikasi &amp; Pembuat</div>
+        <div style="font-size:0.92rem;">
+          <strong>Nama Pembuat:</strong> Reynaldi Julian &bull;
+          <strong>Email:</strong> <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:600; text-decoration:underline;">reynaldijulian05@gmail.com</a>
+        </div>
+        <div style="font-size:0.86rem; margin-top:3px;">
+          <strong>GitHub Resmi:</strong> <a href="https://github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline; word-break:break-all;">github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian</a>
+        </div>
+        <div style="font-size:0.86rem; margin-top:3px;">
+          <strong>Link Resmi Sementara:</strong> <a href="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline; word-break:break-all;">https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/</a>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
+          Seluruh rujukan di atas dikurasi dari portal resmi pemerintah (SNPMB, Pusmendik, Badan Bahasa, KemenPANRB, BKN, PKN STAN), jurnal ilmiah Google Scholar, serta buku latihan standar nasional.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: PENGATURAN & PROFIL PEMBUAT ==================== -->
+  <section id="view-pengaturan" class="view-panel">
+    <div class="grid-2">
+      <!-- Kartu Tentang Aplikasi & Pembuat -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">👤 Tentang Aplikasi &amp; Pembuat</h2></div>
+        <div class="creator-card">
+          <div style="font-size:1.12rem; font-weight:800;">Reynaldi Julian</div>
+          <div style="margin-top:4px; font-size:0.93rem;">
+            Email: <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:600; text-decoration:underline;">reynaldijulian05@gmail.com</a>
+          </div>
+          <div style="margin-top:3px; font-size:0.85rem;">
+            GitHub: <a href="https://github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline; word-break:break-all;">github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian</a>
+          </div>
+          <div style="margin-top:3px; font-size:0.85rem;">
+            Link Resmi Sementara: <a href="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline; word-break:break-all;">https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/</a>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:10px 0 0;">
+            <strong>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v15 Modular + PWA)</strong> — Single-File HTML gratis dengan penyimpanan <code>localStorage</code> terisolasi penuh (<code>progress_pknstan</code>, <code>progress_snbt</code>, serta <code>progress_sd_k1</code> s.d. <code>progress_sd_k6</code>).
+          </p>
+        </div>
+        <div style="margin-top:16px;">
+          <label class="field-label">Tampilan &amp; Kenyamanan Mata</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm" onclick="app.toggleTheme()">🌙/☀️ Ganti Tema Gelap/Terang</button>
+            <button type="button" class="btn btn-sm font-btn" onclick="app.changeFont(-1)">A- Perkecil Huruf</button>
+            <button type="button" class="btn btn-sm font-btn" onclick="app.changeFont(1)">A+ Perbesar Huruf</button>
+            <button type="button" class="btn btn-sm" onclick="app.setFontSize(16, false)">🔄 Reset Teks (100%)</button>
+            <button type="button" class="btn btn-sm" onclick="app.togglePrintFocus()">🖨️ Mode Ramah Cetak</button>
+          </div>
+          <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px; padding:9px 12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600; color:var(--text-muted); margin-bottom:4px;">
+              <label for="settingsFontSlider">Skala Ukuran Teks (HP &amp; Laptop)</label>
+              <span id="settingsFontIndicator" style="color:var(--primary); font-weight:800;">16px (100%)</span>
+            </div>
+            <input type="range" id="settingsFontSlider" min="12" max="24" step="1" value="16" oninput="app.setFontSize(parseInt(this.value, 10), true)" onchange="app.setFontSize(parseInt(this.value, 10), false)" style="width:100%; accent-color:var(--primary); cursor:pointer;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Generator AI (Gemini 2.5 Flash + Auto-Fallback) -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">🤖 Generator Soal AI (Gemini API &mdash; Opsional)</h2></div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          Mendukung model <strong><code>gemini-2.5-flash</code></strong> (termasuk pembuatan soal bergambar SVG otomatis). Jika model tidak tersedia/limit atau API Key kosong, sistem <strong>otomatis fallback</strong> ke model stabil lalu ke Generator Offline tanpa error.
+        </p>
+        <div style="margin-bottom:10px;">
+          <label class="field-label">Gemini API Key (Tersimpan lokal di browser Anda)</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy... (opsional)" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="field-label">Model Pilihan Utama</label>
+          <select id="geminiModelSelect">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Utama + Auto-Fallback)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Stabil)</option>
+            <option value="gemini-1.5-flash">gemini-1.5-flash (Kompatibilitas)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary btn-sm" onclick="app.saveAiSettings()">💾 Simpan Pengaturan AI</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="app.clearAiApiKey()" title="Hapus API Key dari browser (aman untuk komputer umum/lab)">🗑️ Hapus API Key</button>
+          <span id="aiSettingsStatus" style="font-size:0.84rem; color:var(--success); font-weight:600;"></span>
+        </div>
+      </div>
+
+      <!-- Kartu Impor Bank Soal Hasil OCR PDF / Teks / JSON -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">📥 Impor Bank Soal Pribadi (Teks / JSON)</h2></div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          Punya file catatan atau bank soal latihan pribadi milik Anda sendiri (<code>.txt</code> atau <code>.json</code>)? Unggah atau tempel di sini agar otomatis masuk ke bank soal &amp; tersimpan permanen di browser.
+        </p>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label class="field-label">Target Mode</label>
+            <select id="importTargetMode">
+              <option value="SNBT">🎓 Mode UTBK-SNBT</option>
+              <option value="STAN">🏛️ Mode SPMB PKN STAN</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Subtes Default (untuk teks OCR)</label>
+            <select id="importDefaultSubtes">
+              <option value="PU">PU (Penalaran Umum)</option>
+              <option value="PPU">PPU (Pengetahuan &amp; Pemahaman Umum)</option>
+              <option value="PBM">PBM (Pemahaman Bacaan &amp; Menulis)</option>
+              <option value="PK">PK (Pengetahuan Kuantitatif)</option>
+              <option value="LBI">LBI (Literasi Bahasa Indonesia)</option>
+              <option value="LBE">LBE (Literasi Bahasa Inggris)</option>
+              <option value="PM">PM (Penalaran Matematika)</option>
+              <option value="TWK">TWK (PKN STAN)</option>
+              <option value="TIU">TIU (PKN STAN)</option>
+              <option value="TKP">TKP (PKN STAN)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="field-label">Unggah File (.txt / .json) atau Tempel Teks di Bawah</label>
+          <input type="file" id="importFileInput" accept=".txt,.json" onchange="app.handleImportFile(event)" style="font-size:0.85rem;" />
+        </div>
+        <textarea id="importTextArea" rows="4" placeholder="Contoh format teks OCR:&#10;1. Jika 2x + 3 = 11, maka nilai x adalah...&#10;A. 2&#10;B. 3&#10;C. 4&#10;D. 5&#10;E. 6&#10;Kunci: C&#10;Pembahasan: 2x = 8, maka x = 4."></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+          <button class="btn btn-success btn-sm" onclick="app.importCustomQuestions()">📥 Impor ke Bank Soal</button>
+          <button class="btn btn-danger btn-sm" onclick="app.clearImportedQuestions()">🗑️ Hapus Soal Impor</button>
+          <span id="importStatus" style="font-size:0.84rem; font-weight:600;"></span>
+        </div>
+      </div>
+
+      <!-- Kartu Efek Suara (Web Audio API — 100% Offline) -->
+      <div class="card" id="soundSettingsCard">
+        <div class="card-header"><h2 class="card-title">🔊 Efek Suara (Sound Effects)</h2></div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          Efek suara halus berbasis <strong>Web Audio API (100% offline, tanpa file MP3)</strong> untuk klik opsi, navigasi soal, tandai ragu/bookmark, umpan balik Mode Belajar &amp; LKS, bel Pomodoro, serta peringatan 5 menit terakhir Try-Out. Di Mode Try-Out, suara klik opsi bersifat <strong>netral</strong> agar tidak membocorkan kunci jawaban.
+        </p>
+        <div style="margin-bottom:14px;">
+          <label class="sound-switch">
+            <input type="checkbox" id="soundEnabledToggle" checked onchange="app.toggleSoundEnabled(this.checked)" />
+            <span id="soundEnabledLabel">Efek Suara Aktif</span>
+          </label>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; color:var(--text-muted); margin-bottom:4px;">
+            <label for="soundVolumeSlider">Volume Suara</label>
+            <span id="soundVolumeLabel">45%</span>
+          </div>
+          <input type="range" id="soundVolumeSlider" min="0" max="100" value="45" oninput="app.setSoundVolume(this.value)" style="width:100%; accent-color:var(--primary); cursor:pointer;" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="app.testSoundEffects()">🔔 Tes Suara</button>
+          <span id="soundTestStatus" style="font-size:0.82rem; color:var(--text-muted);"></span>
+        </div>
+      </div>
+
+      <!-- Kartu Pengaturan Text-to-Speech (TTS Pro v14.1 — Intonasi, Pace & Pelafalan) -->
+      <div class="card no-print" id="ttsSettingsCard">
+        <div class="card-header">
+          <h2 class="card-title">🗣️ Pengaturan Suara Baca (TTS Pro)</h2>
+          <span class="badge" style="background:#dcfce7; color:#166534;">Intonasi &amp; Pelafalan</span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          Memilih suara <strong>Natural/Neural/Google</strong> terbaik yang tersedia di perangkat Anda, menormalkan pelafalan simbol matematika, Rupiah, angka Romawi, dan singkatan (APBN, UUD, EYD V, dll.), serta membagi kalimat panjang dengan <strong>jeda &amp; intonasi alami</strong>.
+        </p>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label class="field-label" for="ttsVoiceIdSelect">Suara Bahasa Indonesia (ID)</label>
+            <select id="ttsVoiceIdSelect" onchange="AbbTTS.setVoicePref('id', this.value)">
+              <option value="AUTO">✨ Otomatis Terbaik (Disarankan)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ttsVoiceEnSelect">Suara Bahasa Inggris (EN)</label>
+            <select id="ttsVoiceEnSelect" onchange="AbbTTS.setVoicePref('en', this.value)">
+              <option value="AUTO">✨ Otomatis Terbaik (Disarankan)</option>
+            </select>
+          </div>
+        </div>
+        <div class="tts-voice-info" id="ttsActiveVoiceInfo">Mendeteksi daftar suara perangkat...</div>
+
+        <div style="margin-bottom:11px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; color:var(--text-muted); margin-bottom:4px;">
+            <label for="ttsRateSlider">Kecepatan Baca (Pace)</label>
+            <span id="ttsRateValLabel" style="color:var(--primary); font-weight:800;">0.95x</span>
+          </div>
+          <input type="range" id="ttsRateSlider" min="0.70" max="1.40" step="0.05" value="0.95" oninput="AbbTTS.setRate(parseFloat(this.value))" style="width:100%; accent-color:var(--primary); cursor:pointer;" />
+          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-muted);">
+            <span>0.70x (Lambat/Jelas)</span><span>0.95x (Normal)</span><span>1.40x (Cepat)</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:11px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; color:var(--text-muted); margin-bottom:4px;">
+            <label for="ttsPitchSlider">Nada Suara (Pitch)</label>
+            <span id="ttsPitchValLabel" style="color:var(--primary); font-weight:800;">1.00</span>
+          </div>
+          <input type="range" id="ttsPitchSlider" min="0.80" max="1.25" step="0.05" value="1.00" oninput="AbbTTS.setPitch(parseFloat(this.value))" style="width:100%; accent-color:var(--primary); cursor:pointer;" />
+          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-muted);">
+            <span>0.80 (Lebih Berat)</span><span>1.00 (Natural)</span><span>1.25 (Lebih Cerah)</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; color:var(--text-muted); margin-bottom:4px;">
+            <label for="ttsPauseSlider">Jeda Napas Antar-Kalimat</label>
+            <span id="ttsPauseValLabel" style="color:var(--primary); font-weight:800;">1.0x</span>
+          </div>
+          <input type="range" id="ttsPauseSlider" min="0.5" max="1.8" step="0.1" value="1.0" oninput="AbbTTS.setPauseScale(parseFloat(this.value))" style="width:100%; accent-color:var(--primary); cursor:pointer;" />
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px; font-size:0.86rem;">
+          <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+            <input type="checkbox" id="ttsIntonationToggle" checked onchange="AbbTTS.setIntonation(this.checked)" style="width:16px; height:16px; accent-color:var(--primary);" />
+            <span>Variasi intonasi alami (nada naik halus pada kalimat tanya &amp; seru)</span>
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+            <input type="checkbox" id="ttsReadOptsToggle" onchange="AbbTTS.setAutoReadOptions(this.checked)" style="width:16px; height:16px; accent-color:var(--primary);" />
+            <span>Otomatis lanjut membacakan pilihan jawaban (A–E) saat klik Dengarkan Soal</span>
+          </label>
+        </div>
+
+        <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="AbbTTS.testVoice('id-ID')">🔊 Tes Suara ID</button>
+          <button type="button" class="btn btn-sm" onclick="AbbTTS.testVoice('en-US')">🔊 Tes Suara EN</button>
+          <button type="button" class="btn btn-sm" onclick="AbbTTS.stop()">⏹️ Stop</button>
+          <button type="button" class="btn btn-sm" onclick="AbbTTS.refreshVoicesUI(true)">🔄 Muat Ulang Suara</button>
+          <button type="button" class="btn btn-sm" onclick="AbbTTS.resetPrefs()">↩️ Reset</button>
+        </div>
+      </div>
+
+      <!-- Kartu Backup & Restore Progres (.json) -->
+      <div class="card" id="backupSettingsCard">
+        <div class="card-header"><h2 class="card-title">💾 Backup &amp; Restore Data Lokal (.json)</h2></div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          Sangat disarankan bagi pengguna HP Android/offline agar seluruh progres, <strong>Buku Salah (Leitner)</strong>, riwayat Try-Out, <em>self-explanation</em>, tag kesalahan, dan bookmark aman saat ganti perangkat atau membersihkan cache browser.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="app.exportFullBackup()">⬇️ Unduh Backup (.json)</button>
+          <label class="btn btn-success btn-sm" style="margin:0;">
+            ⬆️ Restore Backup (.json)
+            <input type="file" id="restoreBackupInput" accept=".json" onchange="app.importFullBackup(event)" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Kartu Donasi Sukarela QRIS & Bank BCA (v11 Shield) -->
+      <div class="card no-print" id="donationSettingsCard">
+        <div class="card-header">
+          <h2 class="card-title">💛 Dukung Pembuat (Donasi Sukarela)</h2>
+          <span class="badge" style="background:#ffe4e6; color:#9f1239;">100% Sukarela</span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          <strong>ABB — Aplikasi Belajar Bersama</strong> selalu gratis tanpa iklan. Jika kamu ingin ikut mendukung pengembangan dan pembaruan bank soal, dukungan bisa dikirim melalui transfer Bank BCA atau scan/unggah QRIS resmi di bawah ini:
+        </p>
+        <div class="donate-bank-box">
+          <div class="donate-bank-left" style="display:flex; align-items:center; gap:10px;">
+            <span class="bca-pill">BCA</span>
+            <div>
+              <div class="donate-acct-num">7621507781</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">a.n. <strong>Reynaldi Julian</strong></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="app.copyBankAccount()">📋 Salin Rekening</button>
+        </div>
+        <div id="settingsQrisWrap" style="display:none; text-align:center; margin-top:10px;">
+          <div class="donate-qris-frame" onclick="app.openQrisLightbox()" title="Ketuk untuk memperbesar QRIS">
+            <img id="settingsQrisImg" class="donate-qris-img" alt="QRIS Donasi Reynaldi Julian" />
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Ketuk gambar untuk memperbesar &bull; Mendukung semua m-banking &amp; e-wallet (QRIS).</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;">
+          <button type="button" class="btn btn-donate btn-sm" id="toggleSettingsQrisBtn" onclick="app.toggleSettingsQris()">📱 Tampilkan QRIS</button>
+          <button type="button" class="btn btn-sm" onclick="app.downloadQrisImage()">⬇️ Unduh QRIS</button>
+          <button type="button" class="btn btn-sm" onclick="app.openDonationModal('direct')">✨ Mode Interaktif</button>
+          <button type="button" class="btn btn-sm" onclick="app.resetDonationPrompt()" title="Tampilkan kembali pertanyaan donasi saat buka ulang aplikasi">🔄 Reset Pop-up</button>
+        </div>
+      </div>
+
+      <!-- Kartu Lisensi Resmi, Hak Cipta & Verifikasi Integritas (v10 Shield) -->
+      <div class="card" id="licenseSettingsCard">
+        <div class="card-header">
+          <h2 class="card-title">⚖️ Lisensi Non-Komersial &amp; Hak Cipta</h2>
+          <span class="integrity-pill" id="integrityStatusBadge">✅ Asli &amp; Terverifikasi</span>
+        </div>
+        <div class="license-box">
+          <strong>1. Kode Program (HTML/CSS/JS):</strong> <em>All Rights Reserved (Non-Komersial)</em>. Gratis untuk penggunaan pribadi &amp; pendidikan non-komersial. Dilarang keras memperjualbelikan, membundel dalam produk/bimbel berbayar, atau menghapus identitas pembuat.
+        </div>
+        <div class="license-box">
+          <strong>2. Konten Modul, LKS &amp; Bank Soal Buatan:</strong> Dilindungi dengan prinsip <strong>CC BY-NC-ND 4.0</strong> (<em>Atribusi &ndash; Non-Komersial &ndash; Tanpa Turunan</em>).
+        </div>
+        <div class="license-box">
+          <strong>3. Dasar Hukum:</strong> <strong>UU Nomor 28 Tahun 2014 tentang Hak Cipta</strong> (Pasal 40 ayat 1 huruf s melindungi program komputer; Pasal 43–44 mengatur pembatasan hak cipta untuk tujuan pendidikan non-komersial &amp; pengumuman resmi pemerintah; Pasal 113 mengatur sanksi pelanggaran komersial tanpa izin).
+        </div>
+        <div class="license-box" style="margin-bottom:10px;">
+          <strong>4. Disclaimer Non-Afiliasi &amp; Merek Dagang:</strong> ABB adalah karya pendidikan independen non-komersial dan <strong>tidak berafiliasi</strong> dengan PKN STAN, Kemenkeu, BKN, KemenPAN-RB, SNPMB, Kemendikdasmen, ETS (<em>TOEFL&reg;</em> dan <em>TOEIC&reg;</em> adalah merek dagang terdaftar ETS), maupun penerbit/kanal YouTube rujukan. Tautan buku SIBI &amp; video YouTube hanya berupa <em>hyperlink</em> resmi (tidak di-<em>host</em> ulang). Objek Hak Cipta pencipta adalah <strong>kode sumber program komputer, algoritma generator, antarmuka UI/UX, dan ilustrasi SVG orisinal</strong>.
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:0.8rem; color:var(--text-muted);">
+          <span>Build Fingerprint: <code id="buildFingerprintLabel">ABB-V15-MODULAR-PWA-20261214</code></span>
+          <button type="button" class="btn btn-sm" onclick="app.openAntiResaleModal(true)">🛡️ Lihat Pemberitahuan Resmi</button>
+        </div>
+      </div>
+
+      <!-- Kontrol Reset Progres per Mode -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">🗂️ Manajemen Progres (`localStorage` Terpisah)</h2></div>
+        <div class="stat-box" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong>🏛️ Mode SPMB PKN STAN</strong>
+              <div style="font-size:0.82rem; color:var(--text-muted);">Key: <code>progress_pknstan</code> &bull; <span id="setStanStat">0 soal terjawab</span></div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="app.resetModeStorage('STAN')">Reset STAN</button>
+          </div>
+        </div>
+        <div class="stat-box" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong>🎓 Mode UTBK-SNBT</strong>
+              <div style="font-size:0.82rem; color:var(--text-muted);">Key: <code>progress_snbt</code> &bull; <span id="setSnbtStat">0 soal terjawab</span></div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="app.resetModeStorage('SNBT')">Reset SNBT</button>
+          </div>
+        </div>
+        <div id="setSdStatsList" style="margin-bottom:10px;"></div>
+        <div style="font-size:0.84rem; color:var(--text-muted);">
+          Mereset salah satu mode atau salah satu kelas SD (<code>progress_sd_k1</code>–<code>progress_sd_k6</code>) <strong>tidak akan menghapus</strong> progres mode atau kelas lainnya.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODE SD / SEKOLAH DASAR (KELAS 1–6 INTERAKTIF/VISUAL) ==================== -->
+  <section id="view-sd" class="view-panel">
+    <!-- LEVEL 2: HALAMAN PEMILIHAN KELAS (DIKELOMPOKKAN PER FASE KURIKULUM MERDEKA) -->
+    <div id="sdClassPickerView">
+      <div class="card sd-hero">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div style="max-width:740px;">
+            <span class="badge" style="background:#fef3c7; color:#92400e; margin-bottom:8px;">KURIKULUM MERDEKA &bull; RAMAH ANAK &amp; 100% OFFLINE</span>
+            <h2 style="margin:4px 0 8px; font-size:1.65rem; line-height:1.25;">🎒 Halo, Yuk Pilih Kelas SD Kamu!</h2>
+            <p style="margin:0; color:#fff7ed; font-size:0.96rem;">
+              Setiap kelas punya <strong>bank soal, mata pelajaran resmi Kemendikdasmen, LKS mini, buku salah, catatan, dan progres yang terpisah total</strong>. Tidak akan tercampur antar kelas!
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="app.openGlobalTab('referensi', 'SD')">📖 Pustaka IEEE SD</button>
+            <button type="button" class="btn btn-sm" style="background:#fff; color:#b45309; border-color:#fff;" onclick="app.goHome()">🏠 Kembali ke Beranda</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sdPhaseGroupsContainer"></div>
+
+      <!-- Perpustakaan Buku Resmi Gratis Kemendikdasmen (SIBI) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">📚 Baca / Unduh Buku Resmi Gratis (SIBI &amp; Rumah Pendidikan)</h3>
+            <small style="color:var(--text-muted);">Tautan resmi langsung Kemendikdasmen RI &bull; Lisensi edukasi non-komersial (Copyright-Safe).</small>
+          </div>
+        </div>
+        <div id="sdOfficialBooksPicker" class="grid-2"></div>
+      </div>
+    </div>
+
+    <!-- LEVEL 3: RUANG BELAJAR KHUSUS KELAS TERPILIH -->
+    <div id="sdClassWorkspaceView" style="display:none;">
+      <div class="card" id="sdClassHeaderCard" style="border-width:2px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">
+              <span class="badge" id="sdActiveFaseBadge" style="background:#fef3c7; color:#92400e;">FASE A</span>
+              <span class="badge" id="sdActiveAgeBadge" style="background:#dbeafe; color:#1e40af;">Usia 6–7 tahun</span>
+              <span class="badge" id="sdActiveKeyBadge" style="background:#f1f5f9; color:#334155;">progress_sd_k1</span>
+            </div>
+            <h2 class="card-title" id="sdClassTitle" style="font-size:1.38rem;">🎒 Kelas 1 SD</h2>
+            <small id="sdClassSubtitle" style="color:var(--text-muted);">Teks sangat singkat, gambar ceria, 3 pilihan (A–C), dan tombol dengarkan soal!</small>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;" class="no-print">
+            <span class="v12-streak-pill" id="sdStarBadge">⭐ 0 Bintang</span>
+            <button type="button" id="sdOpenTryOutHeaderBtn" class="btn btn-primary btn-sm" style="background:#0284c7; border-color:#0369a1;" onclick="app.openSdTryOut(app.sdActiveClass)">⏱️ Try-Out Kelas 1</button>
+            <button type="button" class="btn btn-sm" onclick="app.openSdMode()">⬅️ Ganti Kelas</button>
+            <button type="button" class="btn btn-warning btn-sm" onclick="app.sdResetClass(true)">🔄 Reset Kelas Ini</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:10px 14px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; flex-wrap:wrap; gap:6px;">
+            <span id="sdProgressLabel">Progres Kelas 1: 0 / 13 soal (0%)</span>
+            <span style="color:var(--text-muted);" id="sdAutoResetHint">Auto-reset saat semua selesai</span>
+          </div>
+          <div class="bar-track" style="height:13px;"><div id="sdProgressBar" class="bar-fill" style="width:0%; background:#16a34a;"></div></div>
+        </div>
+      </div>
+
+      <!-- v13: Panel Atur Sesi Belajar (SD Kelas 1–6) -->
+      <div id="sdSessionPanel" class="v13-session-panel sd-theme no-print">
+        <div class="v13-panel-head">
+          <strong>🎛️ Atur Sesi Belajar</strong>
+          <small style="color:var(--text-muted);" id="sdSessionPrefBadge">Aktif: 10 soal &bull; Campuran</small>
+        </div>
+        <div class="v13-panel-grid">
+          <div>
+            <span class="v13-sublabel">Jumlah Soal per Putaran</span>
+            <div class="v13-chip-row" id="sdCountPresets">
+              <button type="button" class="v13-chip" data-count="5" onclick="app.v13PickPreset('sd', 5)">5</button>
+              <button type="button" class="v13-chip active" data-count="10" onclick="app.v13PickPreset('sd', 10)">10</button>
+              <button type="button" class="v13-chip" data-count="15" onclick="app.v13PickPreset('sd', 15)">15</button>
+              <button type="button" class="v13-chip" data-count="20" onclick="app.v13PickPreset('sd', 20)">20</button>
+              <button type="button" class="v13-chip" data-count="30" onclick="app.v13PickPreset('sd', 30)">30</button>
+              <button type="button" class="v13-chip" data-count="50" onclick="app.v13PickPreset('sd', 50)">50</button>
+            </div>
+            <div class="v13-custom-wrap">
+              <label for="sdCustomCount" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Kustom (1–200):</label>
+              <input type="number" id="sdCustomCount" min="1" max="200" value="10" oninput="app.v13OnCustomCountInput('sd', this)" />
+            </div>
+            <div id="sdCountHint" class="v13-count-hint" role="status" aria-live="polite"></div>
+          </div>
+          <div>
+            <span class="v13-sublabel">Format Soal</span>
+            <div class="v13-chip-row" id="sdFormatPills">
+              <button type="button" class="v13-chip active" data-format="mixed" onclick="app.v13PickFormat('sd', 'mixed')">🎲 Campuran</button>
+              <button type="button" class="v13-chip" data-format="visual" onclick="app.v13PickFormat('sd', 'visual')">🖼️ Khusus Gambar</button>
+              <button type="button" class="v13-chip" data-format="text" onclick="app.v13PickFormat('sd', 'text')">📝 Khusus Teks</button>
+            </div>
+          </div>
+        </div>
+        <div class="v13-panel-actions">
+          <small style="color:var(--text-muted);">Preferensi terisolasi ketat per kelas SD.</small>
+          <button type="button" class="btn btn-primary btn-sm" style="background:#d97706; border-color:#b45309;" onclick="app.v13ApplyAndStartSession('sd')">🚀 Terapkan &amp; Mulai Set Baru</button>
+        </div>
+      </div>
+
+      <!-- Filter Mata Pelajaran Dinamis Resmi Kemendikdasmen + Mode Acak SD + Filter Aktivitas -->
+      <div class="card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <strong style="font-size:0.9rem;" id="sdMapelHeading">🎨 Pilih Mata Pelajaran (Acuan Resmi Kemendikdasmen):</strong>
+          <div class="v13-gen-group" id="sdV13GenGroup">
+            <button type="button" class="btn btn-success btn-sm" onclick="app.v13GenerateBatch('sd', 'visual')">🖼️ +3 Soal Bergambar</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="app.v13GenerateBatch('sd', 'text')">📝 +3 Soal Teks</button>
+            <button type="button" class="btn btn-sm" onclick="app.v13GenerateBatch('sd', 'mixed')">🎲 +3 Soal Campuran</button>
+          </div>
+        </div>
+        <div class="v13-sd-filter-layout">
+          <div id="sdMapelPills" class="v12-pill-bar" style="margin-bottom:0;"></div>
+          <div class="v13-order-wrap" id="sdOrderModeWrap">
+            <span class="v13-sublabel" style="width:100%; margin-bottom:2px;">🔀 Pola Urutan Soal</span>
+            <button type="button" class="v13-order-btn active" data-order="blocked" onclick="app.v13SetSdOrderMode('blocked')">📌 Fokus Per Mapel</button>
+            <button type="button" class="v13-order-btn" data-order="topic_random" onclick="app.v13SetSdOrderMode('topic_random')">🎯 Acak Topik</button>
+            <button type="button" class="v13-order-btn" data-order="cross_random" id="sdCrossRandomBtn" onclick="app.v13SetSdOrderMode('cross_random')">🌈 Mode Acak Kelas 1</button>
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Tipe Aktivitas:</div>
+        <div id="sdActivityPills" class="v12-pill-bar" style="margin-bottom:0;">
+          <button type="button" class="sd-mapel-pill sd-act-pill active" data-sdact="ALL" onclick="app.sdSetActivity('ALL')">✨ Semua</button>
+          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="visual" onclick="app.sdSetActivity('visual')">🖼️ Visual/Gambar Interaktif</button>
+          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="latihan" onclick="app.sdSetActivity('latihan')">📝 Latihan Soal</button>
+          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="lks" onclick="app.sdSetActivity('lks')">📒 LKS / Modul Mini</button>
+          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="mistakes" onclick="app.sdSetActivity('mistakes')">📕 Buku Salah (<span id="sdMistakeCount">0</span>)</button>
+          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="bookmarks" onclick="app.sdSetActivity('bookmarks')">🔖 Catatan (<span id="sdBookmarkCount">0</span>)</button>
+          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="books" onclick="app.sdSetActivity('books')">📚 Buku Resmi SIBI</button>
+        </div>
+      </div>
+
+      <!-- Area Konten Utama Kelas SD -->
+      <div id="sdStageContainer"></div>
+    </div>
+  </section>
+</main>
+</div></div><div class="abb-print-tfoot" aria-hidden="true"><div class="abb-print-tfoot-cell"></div></div></div>
+
+<!-- Modal Auto-Reset -->
+<div class="modal-backdrop" id="autoResetModal">
+  <div class="modal-card">
+    <div class="card-header">
+      <h3 class="card-title">🎉 Satu Set Latihan Selesai! (Auto-Reset)</h3>
+      <button class="btn btn-sm" onclick="app.closeAutoResetModal(false)">✕</button>
+    </div>
+    <div id="autoResetBody"></div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-top:16px;">
+      <button class="btn btn-sm" onclick="app.closeAutoResetModal(false)">🔄 Ulangi Set Ini (Acak Urutan)</button>
+      <button class="btn btn-primary btn-sm" onclick="app.closeAutoResetModal(true)">⚡ Muat Set Segar &amp; Mulai No. 1</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Evaluasi Putaran 3 Bagian (v13 — Feed Up, Feed Back, Feed Forward) -->
+<div class="modal-backdrop no-print" id="v13RoundEvalModal" role="dialog" aria-modal="true" aria-labelledby="v13EvalTitle">
+  <div class="modal-card" style="max-width:600px;">
+    <div class="card-header">
+      <h3 class="card-title" id="v13EvalTitle">🎉 Evaluasi Putaran Selesai!</h3>
+      <button type="button" class="btn btn-sm" onclick="app.v13CloseEvalModal()">✕</button>
+    </div>
+    <div id="v13EvalBody"></div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-top:16px;">
+      <button type="button" class="btn btn-sm" onclick="app.v13CloseEvalModal()">📖 Lihat Pembahasan</button>
+      <button type="button" class="btn btn-warning btn-sm" id="v13RetryWrongBtn" style="display:none;" onclick="app.v13StartWrongQuestionsRound()">🔁 Ulangi Soal Salah</button>
+      <button type="button" class="btn btn-primary btn-sm" id="v13NextRoundBtn" onclick="app.v13StartNextRound()">🚀 Mulai Putaran Berikutnya</button>
+    </div>
+  </div>
+</div>
+
+<script src="./src/js/01-engine-v13.js"></script>
+<script src="./src/js/02-data-stan.js"></script>
+<script src="./src/js/03-gen-stan.js"></script>
+<script src="./src/js/04-library-stan.js"></script>
+<script src="./src/js/05-gen-snbt.js"></script>
+<script src="./src/js/06-data-snbt.js"></script>
+<script src="./src/js/07-app-core.js"></script>
+<script src="./src/js/08-visual-engine.js"></script>
+<script src="./src/js/09-difficulty-audio.js"></script>
+<script src="./src/js/10-learning-science.js"></script>
+<script src="./src/js/11-integrity-brand.js"></script>
+<script src="./src/js/12-sd-mode-ieee.js"></script>
+<script src="./src/js/13-session-adapter.js"></script>
+<script src="./src/js/14-tryout-sd.js"></script>
+<script src="./src/js/15-difficulty-dok.js"></script>
+<script src="./src/js/16-refs-catalog.js"></script>
+<script src="./src/js/17-tts-pro.js"></script>
+<script src="./src/js/18-print-controller.js"></script>
+<script src="./src/js/19-pwa-runtime.js"></script>
+
+<!-- Modal Pemberitahuan 100% Gratis / Anti-Penipuan (v10 Shield) -->
+<div class="modal-backdrop no-print" id="antiResaleModal" role="dialog" aria-modal="true" aria-labelledby="antiResaleTitle">
+  <div class="modal-card" style="max-width:520px;">
+    <div class="card-header">
+      <h3 class="card-title" id="antiResaleTitle">🛡️ Pemberitahuan Resmi: Aplikasi 100% GRATIS</h3>
+    </div>
+    <p style="margin-top:0; font-size:0.93rem;">
+      Selamat datang di <strong>ABB — Aplikasi Belajar Bersama by Reynaldi Julian</strong> (Mode SD Kelas 1–6, UTBK-SNBT &amp; SPMB PKN STAN <strong>v15 Modular + PWA</strong>).
+    </p>
+    <div class="anti-resale-banner" style="margin:12px 0;">
+      <strong>DILARANG DIPERJUALBELIKAN!</strong><br/>Akses resmi sementara: <a href='https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/' target='_blank' rel='noopener noreferrer' style='color:var(--primary);font-weight:700;word-break:break-all;'>https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/</a><br/>
+      Jika Anda membeli file ini dari <em>marketplace</em>, media sosial, atau grup berbayar, segera <strong>ajukan pengembalian dana (<em>refund</em>)</strong> dan laporkan penjual ke <strong>reynaldijulian05@gmail.com</strong>.
+    </div>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
+      Kode program bersifat <em>All Rights Reserved (Non-Komersial)</em> &amp; konten berprinsip <strong>CC BY-NC-ND 4.0</strong> sesuai <strong>UU No. 28 Tahun 2014 tentang Hak Cipta</strong>.
+    </p>
+    <div style="display:flex; justify-content:flex-end;">
+      <button type="button" class="btn btn-primary" onclick="app.acknowledgeFreeApp()">✅ Saya Mengerti, Aplikasi Ini Gratis</button>
+    </div>
+  </div>
+</div>
+
+<!-- Watermark Otomatis Saat Cetak / Simpan PDF -->
+<div class="print-watermark-diag" aria-hidden="true">ABB GRATIS 100% &bull; REYNALDI JULIAN</div>
+<div class="print-watermark-footer" aria-hidden="true">
+  ABB — Aplikasi Belajar Bersama by Reynaldi Julian v15 Modular + PWA (100% GRATIS &bull; reynaldijulian05@gmail.com &bull; https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/) &mdash; Dilarang Diperjualbelikan
+</div>
+
+<!-- Layar Kunci Integritas Jika Identitas Pembuat Dimodifikasi -->
+<div id="tamperLockOverlay" role="alertdialog" aria-modal="true">
+  <div style="max-width:480px; background:#1e293b; border:2px solid #ef4444; border-radius:16px; padding:26px;">
+    <div style="font-size:2.4rem;">⛔</div>
+    <h2 style="margin:8px 0; color:#f87171;">Integritas Aplikasi Terdeteksi Diubah</h2>
+    <p style="font-size:0.92rem; color:#e2e8f0; line-height:1.6;">
+      Identitas pencipta resmi (<strong>Reynaldi Julian</strong>) atau label <strong>100% GRATIS</strong> telah dihapus/dimodifikasi secara tidak sah. Aplikasi ini dikunci untuk mencegah pembajakan dan penjualan ulang ilegal.
+    </p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-bottom:0;">
+      Dapatkan versi asli secara gratis atau laporkan pelanggaran ke:<br/>
+      <strong style="color:#60a5fa;">reynaldijulian05@gmail.com</strong>
+    </p>
+  </div>
+</div>
+
+
+<!-- Modal Donasi Sukarela Interaktif 2-Langkah (v11 Shield) -->
+<div class="modal-backdrop no-print" id="donationModal" role="dialog" aria-modal="true" aria-labelledby="donationModalTitle">
+  <div class="modal-card" style="max-width:490px; padding:18px 20px;">
+    <div class="donate-hero-strip">
+      <h3 id="donationModalTitle">💛 Dukung Pengembangan ABB?</h3>
+      <small>ABB — Aplikasi Belajar Bersama by Reynaldi Julian</small>
+    </div>
+
+    <!-- LANGKAH 1: Pertanyaan ramah terlebih dahulu -->
+    <div id="donateStepAsk">
+      <p style="margin:0 0 10px; font-size:0.93rem; text-align:center; line-height:1.6;">
+        Halo pejuang <strong>PKN STAN &amp; UTBK-SNBT</strong>! 👋<br/>
+        Aplikasi ini dibuat dan dibagikan <strong>100% GRATIS tanpa iklan</strong> agar semua pelajar bisa belajar mandiri dengan nyaman.
+      </p>
+      <p style="margin:0 0 12px; font-size:0.92rem; text-align:center; line-height:1.6;">
+        Jika aplikasi ini bermanfaat bagimu, <strong>apakah kamu berkenan memberikan donasi sukarela</strong> untuk mendukung Reynaldi Julian dalam menjaga dan memperbarui materi ke depannya?
+      </p>
+      <div style="background:var(--surface-alt); border:1px dashed var(--border); border-radius:10px; padding:9px 12px; font-size:0.8rem; color:var(--text-muted); text-align:center; margin-bottom:14px;">
+        Tenang saja, donasi sepenuhnya <strong>sukarela &amp; tidak wajib</strong>. Seluruh fitur aplikasi tetap terbuka 100% gratis.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-donate" style="justify-content:center; padding:11px 14px;" onclick="app.showDonationDetails()">✨ Ya, Saya Ingin Mendukung (Lihat QRIS &amp; BCA)</button>
+        <button type="button" class="btn" style="justify-content:center;" onclick="app.closeDonationModal()">Nanti Saja, Lanjut Belajar</button>
+      </div>
+      <label class="donate-dismiss-row">
+        <input type="checkbox" id="donateDontAskCheck" />
+        <span>Jangan tampilkan pertanyaan ini lagi di perangkat ini</span>
+      </label>
+    </div>
+
+    <!-- LANGKAH 2: Detail Rekening BCA, Preset Nominal Interaktif & QRIS -->
+    <div id="donateStepPay" style="display:none;">
+      <div style="font-size:0.84rem; text-align:center; color:var(--text-muted); margin-bottom:6px;">
+        Pilih nominal inspirasi (bebas sesuai keikhlasan):
+      </div>
+      <div class="donate-chips" id="donateChipsWrap">
+        <button type="button" class="donate-chip" onclick="app.selectDonationAmount('Rp5.000', this)">Rp5.000</button>
+        <button type="button" class="donate-chip active" onclick="app.selectDonationAmount('Rp10.000', this)">Rp10.000</button>
+        <button type="button" class="donate-chip" onclick="app.selectDonationAmount('Rp20.000', this)">Rp20.000</button>
+        <button type="button" class="donate-chip" onclick="app.selectDonationAmount('Rp50.000', this)">Rp50.000</button>
+        <button type="button" class="donate-chip" onclick="app.selectDonationAmount('Sukarela', this)">Sukarela</button>
+      </div>
+      <div class="donate-amount-msg" id="donateAmountMsg">☕ Traktir segelas kopi (Rp10.000) — sangat berarti untuk semangat update soal!</div>
+
+      <div class="donate-bank-box">
+        <div class="donate-bank-left" style="display:flex; align-items:center; gap:10px;">
+          <span class="bca-pill">BCA</span>
+          <div>
+            <div class="donate-acct-num">7621507781</div>
+            <div style="font-size:0.79rem; color:var(--text-muted);">a.n. <strong>Reynaldi Julian</strong></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="app.copyBankAccount()">📋 Salin Rekening</button>
+      </div>
+
+      <div class="donate-qris-frame" onclick="app.openQrisLightbox()" title="Ketuk untuk memperbesar QRIS">
+        <img id="donateModalQrisImg" class="donate-qris-img" alt="QRIS Donasi Reynaldi Julian" />
+      </div>
+      <div style="font-size:0.76rem; color:var(--text-muted); text-align:center; margin-bottom:12px;">
+        Ketuk QRIS untuk layar penuh &bull; Bisa dipindai dari semua e-wallet &amp; m-banking.
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-bottom:10px;">
+        <button type="button" class="btn btn-sm" onclick="app.openQrisLightbox()">🔍 Perbesar QRIS</button>
+        <button type="button" class="btn btn-sm" onclick="app.downloadQrisImage()">⬇️ Unduh QRIS (.jpg)</button>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" onclick="app.showDonationAsk()">← Kembali</button>
+        <div style="display:flex; gap:7px;">
+          <button type="button" class="btn btn-sm" onclick="app.closeDonationModal()">Tutup</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="app.completeDonationThanks()">🙏 Sudah Transfer / Terima Kasih</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Fullscreen QRIS -->
+<div id="qrisLightboxOverlay" class="no-print" role="dialog" aria-modal="true" aria-label="Perbesar QRIS Donasi" onclick="if (event.target === this) app.closeQrisLightbox()">
+  <img id="qrisLightboxImg" alt="QRIS Donasi Reynaldi Julian Layar Penuh" />
+  <div style="color:#e2e8f0; font-size:0.84rem; text-align:center;">
+    <strong>QRIS Resmi &bull; Reynaldi Julian</strong> &bull; BCA <code>7621507781</code>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <button type="button" class="btn btn-primary btn-sm" onclick="app.downloadQrisImage()">⬇️ Unduh QRIS (.jpg)</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="app.closeQrisLightbox()">✕ Tutup</button>
+  </div>
+</div>
+
+<div id="rjToast" class="toast-popup" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* ============================================================================
+   ABB — Aplikasi Belajar Bersama v15.0 | Service Worker (Offline-First PWA)
+   © 2026 Reynaldi Julian (reynaldijulian05@gmail.com)
+   Cache Version: abb-cache-v15-20261214
+   ============================================================================ */
+"use strict";
+
+const CACHE_NAME = "abb-cache-v15-20261214";
+const PRECACHE_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/apple-touch-icon.png",
+  "./src/css/01-base-layout.css",
+  "./src/css/02-features.css",
+  "./src/css/03-sd-mode.css",
+  "./src/css/04-v13-v14-ui.css",
+  "./src/css/05-print.css",
+  "./src/js/01-engine-v13.js",
+  "./src/js/02-data-stan.js",
+  "./src/js/03-gen-stan.js",
+  "./src/js/04-library-stan.js",
+  "./src/js/05-gen-snbt.js",
+  "./src/js/06-data-snbt.js",
+  "./src/js/07-app-core.js",
+  "./src/js/08-visual-engine.js",
+  "./src/js/09-difficulty-audio.js",
+  "./src/js/10-learning-science.js",
+  "./src/js/11-integrity-brand.js",
+  "./src/js/12-sd-mode-ieee.js",
+  "./src/js/13-session-adapter.js",
+  "./src/js/14-tryout-sd.js",
+  "./src/js/15-difficulty-dok.js",
+  "./src/js/16-refs-catalog.js",
+  "./src/js/17-tts-pro.js",
+  "./src/js/18-print-controller.js",
+  "./src/js/19-pwa-runtime.js"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Hanya cache asset dari origin yang sama; API eksternal (Gemini/YouTube) langsung ke jaringan
+  if (url.origin !== self.location.origin) return;
+
+  // Navigasi HTML: network-first agar pembaruan segera masuk, fallback ke cache saat offline
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put("./index.html", clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  // Aset statis (CSS, JS, ikon): stale-while-revalidate
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+        }
+        return res;
+      }).catch(() => cached);
+      return cached || networkFetch;
+    })
+  );
+});
