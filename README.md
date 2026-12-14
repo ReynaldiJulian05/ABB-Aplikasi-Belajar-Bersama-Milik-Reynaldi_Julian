@@ -56,42 +56,6 @@ ABB-Aplikasi-Belajar-Bersama-v15/
 │   ├── index.html              # Hasil build 1-file standalone (bisa dibuka via file://)
 │   └── checksums.sha256.txt    # Hash SHA-256 & MD5 resmi
 └── docs/screenshots/           # Dokumentasi tampilan antarmuka HD (10 halaman)
-```
-
----
-
-## Cara Menjalankan, Build & Deploy
-
-### 1. Menjalankan Secara Lokal (Mode Modular + PWA)
-```bash
-python3 -m http.server 8080
-```
-Buka `http://localhost:8080` di browser. (Atau buka langsung `dist/index.html` tanpa server.)
-
-### 2. Membangun Versi 1-File Standalone & Verifikasi
-```bash
-python3 build.py
-python3 verify.py
-```
-Atau menggunakan Node.js:
-```bash
-npm run build
-```
-
-### 3. Push ke GitHub
-```bash
-git init
-git add .
-git commit -m "Release ABB v15.0 Modular + PWA (Copyright-Safe)"
-git branch -M main
-git remote add origin https://github.com/ReynaldiJulian05/ABB-Aplikasi-Belajar-Bersama-Milik-Reynaldi_Julian.git
-git push -u origin main
-```
-
-### 4. Deploy Gratis
-- **GitHub Pages:** Buka *Settings → Pages → Deploy from a branch → `main` / `/ (root)`*.
-- **Cloudflare Pages / Workers:** Hubungkan repositori GitHub di dasbor Cloudflare, *build command* dikosongkan (atau `python3 build.py`), *output directory* `.` (root).
-
 ---
 
 ## Hak Cipta & Non-Afiliasi
