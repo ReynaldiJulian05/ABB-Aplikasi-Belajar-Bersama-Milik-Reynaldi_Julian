@@ -5,7 +5,7 @@
    ============================================================================ */
 "use strict";
 
-const CACHE_NAME = "abb-cache-v15-20261214";
+const CACHE_NAME = "abb-cache-v15-3-20261218";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -19,6 +19,8 @@ const PRECACHE_ASSETS = [
   "./src/css/03-sd-mode.css",
   "./src/css/04-v13-v14-ui.css",
   "./src/css/05-print.css",
+  "./src/css/06-v16-smp-sma-ux.css",
+  "./src/css/07-v17-labs-search-dark.css",
   "./src/js/01-engine-v13.js",
   "./src/js/02-data-stan.js",
   "./src/js/03-gen-stan.js",
@@ -37,6 +39,15 @@ const PRECACHE_ASSETS = [
   "./src/js/16-refs-catalog.js",
   "./src/js/17-tts-pro.js",
   "./src/js/18-print-controller.js",
+  "./src/js/20-smp-sma-data.js",
+  "./src/js/24-smpsma-diagrams-bank.js",
+  "./src/js/21-scratchpad.js",
+  "./src/js/22-smp-sma-controller.js",
+  "./src/js/23-ux-polish-init.js",
+  "./src/js/25-tryout-official-modes.js",
+  "./src/js/26-global-search.js",
+  "./src/js/27-smpsma-labs-lks.js",
+  "./src/js/28-tryout-pacing-remedial.js",
   "./src/js/19-pwa-runtime.js"
 ];
 

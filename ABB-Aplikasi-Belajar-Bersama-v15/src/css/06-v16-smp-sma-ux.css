@@ -1,0 +1,552 @@
+/* ABB — Aplikasi Belajar Bersama v15.1 (Modular + PWA) | by Reynaldi Julian | src/css/06-v16-smp-sma-ux.css */
+
+/* ==================== HOMEPAGE 5-TRACK GRID ==================== */
+.home-tracks-section-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 4px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-tracks-section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.mode-card-smp {
+  border-color: #6ee7b7;
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(16, 185, 129, 0.04) 100%);
+}
+.mode-card-smp:hover {
+  border-color: #059669;
+}
+.mode-card-sma {
+  border-color: #c4b5fd;
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(124, 58, 237, 0.04) 100%);
+}
+.mode-card-sma:hover {
+  border-color: #7c3aed;
+}
+
+/* ==================== COMPACT STUDY TOPBAR & COLLAPSIBLE FILTER DRAWER ==================== */
+.study-compact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.study-compact-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.study-compact-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.study-compact-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.study-compact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.study-slim-progress {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.study-slim-progress .bar-track {
+  flex: 1;
+  margin: 0;
+  height: 7px;
+}
+
+.filter-drawer-panel {
+  display: none;
+  margin-bottom: 14px;
+  padding: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  animation: fadeIn 0.18s ease;
+}
+.filter-drawer-panel.open {
+  display: block;
+}
+.filter-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ==================== QUESTION + SCRATCHPAD SPLIT LAYOUT ==================== */
+.study-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.study-workspace-grid.scratchpad-open {
+  grid-template-columns: minmax(0, 1fr) 420px;
+}
+@media (max-width: 1120px) {
+  .study-workspace-grid.scratchpad-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================== DIGITAL SCRATCHPAD (CORETAN DIGITAL) ==================== */
+.scratchpad-dock {
+  display: none;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: sticky;
+  top: 76px;
+}
+.scratchpad-dock.open {
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.18s ease;
+}
+.scratchpad-floating {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100vh - 96px);
+  z-index: 420;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.28);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.scratchpad-floating.open {
+  display: flex;
+  animation: fadeIn 0.18s ease;
+}
+.scratchpad-floating.dock-left {
+  right: auto;
+  left: 18px;
+}
+
+/* Side-by-side Split View on Desktop (>= 1100px): never covers questions or buttons */
+@media (min-width: 1100px) {
+  body.abb-scratchpad-split main {
+    max-width: calc(100vw - 452px);
+    margin-left: 16px;
+    margin-right: 436px;
+    transition: margin 0.18s ease, max-width 0.18s ease;
+  }
+  body.abb-scratchpad-split.abb-scratchpad-left main {
+    margin-left: 436px;
+    margin-right: 16px;
+  }
+  .scratchpad-floating.mode-split {
+    top: 72px;
+    bottom: 14px;
+    right: 14px;
+    width: 408px;
+    max-height: none;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  }
+  .scratchpad-floating.mode-split.dock-left {
+    right: auto;
+    left: 14px;
+  }
+  .scratchpad-floating.mode-split .sp-canvas-wrap {
+    flex: 1;
+    height: auto;
+    min-height: 260px;
+  }
+}
+
+/* Fix 6th workspace tab clipping on desktop (>= 1080px) */
+@media (min-width: 1080px) {
+  #workspaceNav .tabs-inner {
+    gap: 2px;
+    justify-content: space-between;
+  }
+  #workspaceNav .tab-btn {
+    padding: 11px 9px;
+    font-size: 0.83rem;
+  }
+}
+.scratchpad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+}
+.scratchpad-header strong {
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.scratchpad-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.sp-tool-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.sp-tool-btn:hover {
+  border-color: var(--primary);
+}
+.sp-tool-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.sp-color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.18);
+}
+.sp-color-dot.active {
+  border-color: #f59e0b;
+  transform: scale(1.14);
+}
+.sp-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  background-color: #ffffff;
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+}
+body.dark .sp-canvas-wrap {
+  background-color: #0f172a;
+}
+.sp-canvas-wrap.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.sp-canvas-wrap.bg-dots {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.35) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.sp-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sp-notes-bar {
+  border-top: 1px solid var(--border);
+  padding: 8px 10px;
+  background: var(--surface-alt);
+}
+.sp-notes-bar textarea {
+  width: 100%;
+  min-height: 58px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.sp-math-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.sp-sym-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-sym-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.btn-scratchpad-highlight {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #60a5fa;
+}
+body.dark .btn-scratchpad-highlight {
+  background: #1e3a8a;
+  color: #dbeafe;
+  border-color: #3b82f6;
+}
+
+/* ==================== SMP & SMA TRACK WORKSPACE ==================== */
+.smpsma-hero-smp {
+  background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+}
+.smpsma-hero-sma {
+  background: linear-gradient(135deg, #3b0764 0%, #6d28d9 100%);
+  color: #ffffff;
+  border: none;
+}
+.smpsma-grade-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.16s, border-color 0.16s;
+}
+.smpsma-grade-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+.smpsma-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.smpsma-subtab-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.smpsma-subtab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.smpsma-mapel-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.smpsma-mapel-chip.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* ==================== UNIFIED WELCOME MODAL ==================== */
+.welcome-support-strip {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px dashed var(--border);
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .study-compact-bar {
+    padding: 9px 10px;
+  }
+  .sp-canvas-wrap {
+    height: 240px;
+  }
+  .scratchpad-floating {
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
+    width: auto;
+  }
+}
+
+/* ==================== INTERACTIVE GEOMETRY & SCIENCE SVG DIAGRAMS ==================== */
+.smpsma-diagram-card {
+  max-width: 560px;
+  margin: 12px auto;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+.smpsma-diagram-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.smpsma-diagram-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.smpsma-diagram-caption {
+  margin-top: 8px;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+}
+
+/* ==================== OFFICIAL SKD THRESHOLD & SNBT SECTION-TIMER ==================== */
+.skd-pg-info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text);
+}
+.skd-pg-box.pg-pass {
+  border-color: var(--success);
+}
+.skd-pg-box.pg-fail {
+  border-color: var(--danger);
+}
+.cat-section-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1.5px solid #0891b2;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.cat-sec-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+.cat-sec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+}
+.cat-sec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.cat-sec-pill.active {
+  background: #0891b2;
+  border-color: #0891b2;
+  color: #ffffff;
+}
+.cat-sec-pill.locked {
+  opacity: 0.58;
+  background: var(--surface-alt);
+  text-decoration: line-through;
+}
+.num-btn.num-locked {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}

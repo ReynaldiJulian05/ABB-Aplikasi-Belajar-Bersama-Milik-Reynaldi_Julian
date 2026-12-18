@@ -7,8 +7,8 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node ABB-Aplikasi-Belajar-Bersama-v15/build.js",
-    "lint": "node --check server.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/build.js",
-    "test": "node --test server.test.js"
+    "lint": "node --check server.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/build.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/20-smp-sma-data.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/21-scratchpad.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/22-smp-sma-controller.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/23-ux-polish-init.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/24-smpsma-diagrams-bank.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/25-tryout-official-modes.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/26-global-search.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/27-smpsma-labs-lks.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/28-tryout-pacing-remedial.js",
+    "test": "node --test server.test.js abb-v16.test.js"
   },
   "dependencies": {
     "express": "^5.3.0"

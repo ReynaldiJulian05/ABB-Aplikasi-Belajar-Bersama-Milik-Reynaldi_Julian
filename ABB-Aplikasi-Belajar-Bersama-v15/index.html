@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="./src/css/03-sd-mode.css" />
   <link rel="stylesheet" href="./src/css/04-v13-v14-ui.css" />
   <link rel="stylesheet" href="./src/css/05-print.css" />
+  <link rel="stylesheet" href="./src/css/06-v16-smp-sma-ux.css" />
+  <link rel="stylesheet" href="./src/css/07-v17-labs-search-dark.css" />
 </head>
 <body>
 
@@ -158,9 +160,9 @@
     <div class="card" style="background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:#fff; border:none;">
       <div style="max-width:820px;">
         <span class="badge" style="background:#f59e0b; color:#0f172a; margin-bottom:10px;">PLATFORM BELAJAR MANDIRI 100% GRATIS</span>
-        <h2 style="margin:6px 0 10px; font-size:1.75rem; line-height:1.25;">Belajar Mandiri SD (Kelas 1–6), UTBK-SNBT &amp; SPMB PKN STAN — 100% Gratis!</h2>
-        <p style="margin:0; color:#e2e8f0; font-size:0.98rem;">
-          Pilih jalur belajarmu di bawah ini. Setiap mode dilengkapi <strong>Mode Belajar Auto-Reset + Kotak Bahan Catatan Buku</strong>, <strong>Perpustakaan Materi &amp; LKS Interaktif + Video YouTube</strong>, <strong>Simulasi Try-Out Ber-Timer</strong>, <strong>Mode SD Interaktif/Visual + Audio TTS Offline</strong>, serta <strong>196 Daftar Pustaka Format IEEE Terverifikasi</strong> dengan progres terisolasi penuh di browser.
+        <h2 style="margin:6px 0 10px; font-size:1.7rem; line-height:1.25;">Belajar Mandiri SD, SMP, SMA, UTBK-SNBT &amp; SPMB PKN STAN — 100% Gratis!</h2>
+        <p style="margin:0; color:#e2e8f0; font-size:0.96rem;">
+          Pilih jalur belajarmu di bawah ini. Setiap mode dilengkapi <strong>Mode Belajar Question-First + Coretan Digital</strong>, <strong>Perpustakaan Materi &amp; LKS Interaktif</strong>, <strong>Simulasi Try-Out Ber-Timer</strong>, <strong>Audio TTS Offline</strong>, serta <strong>196 Daftar Pustaka IEEE Terverifikasi</strong> dengan progres terisolasi penuh di browser.
         </p>
       </div>
     </div>
@@ -170,23 +172,103 @@
       🛡️ <strong>PERINGATAN 100% GRATIS — DILARANG DIPERJUALBELIKAN:</strong> <strong>ABB — Aplikasi Belajar Bersama</strong> dibuat &amp; dibagikan secara <strong>cuma-cuma</strong> oleh <strong>Reynaldi Julian</strong>. Jika Anda membayar untuk mendapatkan file ini di <em>marketplace</em>/lokapasar daring atau grup berbayar, Anda telah ditipu — segera ajukan <strong><em>refund</em></strong> dan laporkan penjual ke <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:700; text-decoration:underline;">reynaldijulian05@gmail.com</a>.
     </div>
 
-    <!-- 3 Kartu Pilihan Mode Utama (v15 Modular + PWA) -->
-    <div class="grid-3" style="margin-bottom:22px;">
+    <!-- Jalur 1: Sekolah Kurikulum Merdeka (SD, SMP, SMA) -->
+    <div class="home-tracks-section-label">📚 Jalur Sekolah — Kurikulum Merdeka (SD, SMP &amp; SMA)</div>
+    <div class="grid-3" style="margin-bottom:18px;">
+      <!-- Kartu SD -->
+      <div class="mode-card mode-card-sd">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge" style="background:#fef3c7; color:#92400e;">KURIKULUM MERDEKA</span>
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Fase A, B &amp; C &bull; Visual + Audio</span>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:1.28rem;">🎒 Mode SD (Kelas 1–6)</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+            Desain ceria &amp; ramah anak untuk <strong>Kelas 1–6</strong>. Dilengkapi ilustrasi <strong>SVG interaktif</strong>, tombol <strong>🔊 Dengarkan Soal</strong>, <code>KidsVisualEngine</code>, LKS mini, dan buku resmi SIBI.
+          </p>
+          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;">
+              <span>Total Progres SD (K1–K6)</span>
+              <span id="homeSdProgressLabel">0 / 71 soal (0 ⭐)</span>
+            </div>
+            <div class="bar-track"><div id="homeSdProgressBar" class="bar-fill" style="width:0%; background:#f59e0b;"></div></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#d97706; border-color:#d97706;" onclick="app.openSdMode()">🚀 Pilih Kelas 1–6</button>
+          <button class="btn btn-sm" onclick="app.openSdClass(1)">🧒 K1</button>
+        </div>
+      </div>
+
+      <!-- Kartu SMP (BARU) -->
+      <div class="mode-card mode-card-smp">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge" style="background:#d1fae5; color:#065f46;">KURIKULUM MERDEKA</span>
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Fase D &bull; 6 Mapel Lengkap</span>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:1.28rem;">📗 Mode SMP (Kelas 7–9)</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+            Lengkap untuk <strong>Kelas 7, 8 &amp; 9</strong>: Matematika, IPA, B. Indonesia, B. Inggris, IPS, dan Pendidikan Pancasila. Tersedia generator offline, <strong>Coretan Digital</strong>, ringkasan &amp; Try-Out.
+          </p>
+          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;">
+              <span>Total Progres SMP (K7–K9)</span>
+              <span id="homeSmpProgressLabel">0 / 32 soal (0 ⭐)</span>
+            </div>
+            <div class="bar-track"><div id="homeSmpProgressBar" class="bar-fill" style="width:0%; background:#059669;"></div></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#059669; border-color:#059669;" onclick="app.openSmpMode()">🚀 Pilih Kelas 7–9</button>
+          <button class="btn btn-sm" onclick="app.openSmpSmaGrade(8, 'tryout')">⏱️ Try-Out</button>
+        </div>
+      </div>
+
+      <!-- Kartu SMA (BARU) -->
+      <div class="mode-card mode-card-sma">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge" style="background:#ede9fe; color:#5b21b6;">KURIKULUM MERDEKA</span>
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Fase E &amp; F &bull; 11 Mapel Lengkap</span>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:1.28rem;">🎓 Mode SMA (Kelas 10–12)</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+            Lengkap IPA, IPS &amp; Bahasa (<strong>Matematika, Fisika, Kimia, Biologi, Ekonomi, Sejarah, Geografi, Sosiologi, B. Indonesia, B. Inggris, PPKn</strong>) plus generator hitung &amp; <strong>Coretan Digital</strong>.
+          </p>
+          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;">
+              <span>Total Progres SMA (K10–K12)</span>
+              <span id="homeSmaProgressLabel">0 / 36 soal (0 ⭐)</span>
+            </div>
+            <div class="bar-track"><div id="homeSmaProgressBar" class="bar-fill" style="width:0%; background:#7c3aed;"></div></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#7c3aed; border-color:#7c3aed;" onclick="app.openSmaMode()">🚀 Pilih Kelas 10–12</button>
+          <button class="btn btn-sm" onclick="app.openSmpSmaGrade(12, 'tryout')">⏱️ Try-Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jalur 2: Seleksi PTN & Sekolah Kedinasan -->
+    <div class="home-tracks-section-label">🏛️ Jalur Seleksi Perguruan Tinggi &amp; Sekolah Kedinasan</div>
+    <div class="grid-2" style="margin-bottom:22px;">
       <!-- Kartu 1: SPMB PKN STAN -->
       <div class="mode-card">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <span class="badge badge-twk">SEKOLAH KEDINASAN</span>
-            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">300+ Soal + Generator Offline</span>
+            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">350+ Soal + Generator Offline</span>
           </div>
-          <h3 style="margin:10px 0 6px; font-size:1.35rem;">🏛️ Mode SPMB PKN STAN (SKD)</h3>
-          <p style="margin:0; font-size:0.92rem; color:var(--text-muted);">
-            Fokus pada <strong>TWK, TIU, dan TKP</strong> sesuai standar CAT BKN &amp; PermenPAN-RB 13/2026 (plus bonus latihan TPA &amp; TBI). Dilengkapi Bedah Pasal UUD 1945, rumus cepat TIU, matriks skor 1–5 TKP, dan Try-Out 90/100 menit dengan evaluasi <em>Passing Grade</em>.
+          <h3 style="margin:10px 0 6px; font-size:1.32rem;">🏛️ Mode SPMB PKN STAN (SKD)</h3>
+          <p style="margin:0; font-size:0.91rem; color:var(--text-muted);">
+            Fokus pada <strong>TWK, TIU, dan TKP</strong> sesuai standar CAT BKN &amp; PermenPAN-RB 13/2026 (plus TPA &amp; TBI). Dilengkapi Bedah Pasal UUD 1945, <strong>Coretan Digital TIU</strong>, matriks skor 1–5 TKP, dan Try-Out 90/100 menit.
           </p>
-          <div style="margin-top:14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px;">
+          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:11px 12px;">
             <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
               <span>Progres Belajar PKN STAN</span>
-              <span id="homeStanProgressLabel">0 / 300 soal (0%)</span>
+              <span id="homeStanProgressLabel">0 / 354 soal (0%)</span>
             </div>
             <div class="bar-track"><div id="homeStanProgressBar" class="bar-fill" style="width:0%;"></div></div>
           </div>
@@ -204,14 +286,14 @@
             <span class="badge badge-pm">SELEKSI PTN (SNPMB)</span>
             <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">7 Subtes Resmi SNPMB</span>
           </div>
-          <h3 style="margin:10px 0 6px; font-size:1.35rem;">🎓 Mode UTBK-SNBT (7 Subtes)</h3>
-          <p style="margin:0; font-size:0.92rem; color:var(--text-muted);">
-            Mencakup lengkap <strong>TPS</strong> (PU, PPU, PBM, PK) dan <strong>Tes Literasi</strong> (LBI, LBE, Penalaran Matematika). Dilengkapi LKS Interaktif SNBT, bedah EYD V, analisis teks panjang &amp; <em>Data Sufficiency</em>, serta Try-Out per subtes maupun paket penuh.
+          <h3 style="margin:10px 0 6px; font-size:1.32rem;">🎓 Mode UTBK-SNBT (7 Subtes)</h3>
+          <p style="margin:0; font-size:0.91rem; color:var(--text-muted);">
+            Mencakup lengkap <strong>TPS</strong> (PU, PPU, PBM, PK) dan <strong>Tes Literasi</strong> (LBI, LBE, Penalaran Matematika). Dilengkapi LKS Interaktif SNBT, <strong>Coretan Digital PK/PM</strong>, bedah EYD V, dan Try-Out ber-timer.
           </p>
-          <div style="margin-top:14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px;">
+          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:11px 12px;">
             <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
               <span>Progres Belajar UTBK-SNBT</span>
-              <span id="homeSnbtProgressLabel">0 / 49 soal (0%)</span>
+              <span id="homeSnbtProgressLabel">0 / 137 soal (0%)</span>
             </div>
             <div class="bar-track"><div id="homeSnbtProgressBar" class="bar-fill" style="width:0%; background:#0891b2;"></div></div>
           </div>
@@ -219,31 +301,6 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" style="flex:1; justify-content:center; background:#0891b2; border-color:#0891b2;" onclick="app.selectMode('SNBT')">🚀 Masuk Mode UTBK-SNBT</button>
           <button class="btn btn-sm" onclick="app.selectMode('SNBT', 'tryout')">⏱️ Try-Out</button>
-        </div>
-      </div>
-
-      <!-- Kartu 3: Mode SD / Sekolah Dasar (Kelas 1–6) -->
-      <div class="mode-card mode-card-sd">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="badge" style="background:#fef3c7; color:#92400e;">KURIKULUM MERDEKA</span>
-            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">Fase A, B &amp; C &bull; Visual + Audio</span>
-          </div>
-          <h3 style="margin:10px 0 6px; font-size:1.35rem;">🎒 Mode SD / Sekolah Dasar (Kelas 1–6)</h3>
-          <p style="margin:0; font-size:0.92rem; color:var(--text-muted);">
-            Desain ceria &amp; ramah anak untuk <strong>Kelas 1–6</strong>. Dilengkapi ilustrasi <strong>SVG interaktif</strong>, tombol <strong>🔊 Dengarkan Soal</strong> (offline), generator soal <code>KidsVisualEngine</code>, LKS mini, tautan buku resmi SIBI, serta <strong>isolasi data ketat per kelas</strong>.
-          </p>
-          <div style="margin-top:14px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
-              <span>Total Progres Mode SD (K1–K6)</span>
-              <span id="homeSdProgressLabel">0 / 71 soal (0 ⭐)</span>
-            </div>
-            <div class="bar-track"><div id="homeSdProgressBar" class="bar-fill" style="width:0%; background:#f59e0b;"></div></div>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#d97706; border-color:#d97706;" onclick="app.openSdMode()">🚀 Pilih Kelas 1 – 6</button>
-          <button class="btn btn-sm" onclick="app.openSdClass(1)">🧒 Kelas 1</button>
         </div>
       </div>
     </div>
@@ -312,151 +369,155 @@
           </div>
         </div>
         <div style="font-size:0.84rem; color:var(--text-muted); max-width:440px;">
-          <strong>ABB — Aplikasi Belajar Bersama</strong> (Mode SD Kelas 1–6, UTBK-SNBT &amp; SPMB PKN STAN <strong>v15 Modular + PWA</strong>) dirancang untuk membantu pelajar belajar otodidak secara terstruktur, kredibel, dan 100% gratis.
+          <strong>ABB — Aplikasi Belajar Bersama</strong> (Mode SD, SMP, SMA, UTBK-SNBT &amp; SPMB PKN STAN <strong>v15 Modular + PWA</strong>) dirancang untuk membantu pelajar belajar otodidak secara terstruktur, kredibel, dan 100% gratis.
         </div>
       </div>
     </footer>
   </section>
 
-  <!-- ==================== TAB 1: MODE BELAJAR (DINAMIS PER MODE) ==================== -->
+  <!-- ==================== TAB 1: MODE BELAJAR (QUESTION-FIRST + FILTER DRAWER) ==================== -->
   <section id="view-belajar" class="view-panel">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title" id="studyModeTitle">💡 Mode Belajar Mandiri</h2>
-          <small style="color:var(--text-muted);">Tanpa batas waktu. Jawab soal untuk membuka kotak <strong>📖 Materi &amp; Bahan Catatan Buku</strong>.</small>
+    <div class="card" style="padding:14px 16px;">
+      <!-- Compact 1-Row Study Topbar: Question sits immediately above the fold -->
+      <div class="study-compact-bar no-print">
+        <div class="study-compact-left">
+          <h2 class="study-compact-title" id="studyModeTitle">💡 Mode Belajar Mandiri</h2>
+          <span class="study-compact-summary" id="studyCompactSummary">Semua Subtes &bull; Campuran</span>
+          <span id="studySessionStreak" class="v12-streak-pill">⭐ 0 Bintang &bull; 🔥 Streak 0</span>
         </div>
-        <div id="studyActionsDesktop" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span class="stat-box" style="padding:5px 11px;"><span class="label">Belajar: </span><strong id="studyStopwatch">00:00:00</strong></span>
-          <button class="btn btn-sm" id="studyPauseBtn" onclick="app.toggleStudyTimer()">⏸️ Jeda</button>
-          <button class="btn btn-warning btn-sm" onclick="app.resetStudyProgress(true)">🔄 Reset Progres</button>
-          <button class="btn btn-primary btn-sm" id="btnGenExtra" onclick="app.generateExtraQuestions()">⚡ +5 Soal Baru</button>
-          <span class="v13-gen-group" id="studyV13GenGroup">
-            <button type="button" class="btn btn-success btn-sm" onclick="app.v13GenerateBatch('study', 'visual')">🖼️ +3 Soal Bergambar</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="app.v13GenerateBatch('study', 'text')">📝 +3 Soal Teks</button>
-            <button type="button" class="btn btn-sm" onclick="app.v13GenerateBatch('study', 'mixed')">🎲 +3 Soal Campuran</button>
-          </span>
-          <button class="btn btn-danger btn-sm" id="btnMistakeMode" onclick="app.toggleMistakeBankFilter()">📕 Latihan Soal Salah (<span id="mistakeCountBadge">0</span>)</button>
-          <button class="btn btn-sm" id="btnGenAI" onclick="app.generateAIQuestions()" title="Gunakan Gemini API (otomatis fallback ke generator offline jika API key kosong/limit)">✨ +3 Soal AI</button>
+        <div class="study-compact-actions">
+          <span class="stat-box" style="padding:4px 9px; font-size:0.82rem;"><span class="label">⏱️ </span><strong id="studyStopwatch">00:00:00</strong></span>
+          <button type="button" class="btn btn-sm" id="studyPauseBtn" onclick="app.toggleStudyTimer()">⏸️ Jeda</button>
+          <button type="button" class="btn btn-sm" id="studyScratchpadBtn" onclick="AbbScratchpad.toggle()" title="Buka papan coretan hitung (shortcut: C)">✏️ Coretan</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnMistakeMode" onclick="app.toggleMistakeBankFilter()">📕 Salah (<span id="mistakeCountBadge">0</span>)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="studyFilterToggleBtn" aria-expanded="false" aria-controls="studyFilterDrawer" onclick="app.toggleStudyFilterDrawer()">🎛️ Filter &amp; Sesi</button>
         </div>
-      </div>
-
-      <!-- v13: Panel Atur Sesi Belajar (STAN & SNBT) -->
-      <div id="studySessionPanel" class="v13-session-panel no-print">
-        <div class="v13-panel-head">
-          <strong>🎛️ Atur Sesi Belajar</strong>
-          <small style="color:var(--text-muted);" id="studySessionPrefBadge">Aktif: 20 soal &bull; Campuran</small>
-        </div>
-        <div class="v13-panel-grid">
-          <div>
-            <span class="v13-sublabel">Jumlah Soal per Putaran</span>
-            <div class="v13-chip-row" id="studyCountPresets">
-              <button type="button" class="v13-chip" data-count="5" onclick="app.v13PickPreset('study', 5)">5</button>
-              <button type="button" class="v13-chip" data-count="10" onclick="app.v13PickPreset('study', 10)">10</button>
-              <button type="button" class="v13-chip" data-count="15" onclick="app.v13PickPreset('study', 15)">15</button>
-              <button type="button" class="v13-chip active" data-count="20" onclick="app.v13PickPreset('study', 20)">20</button>
-              <button type="button" class="v13-chip" data-count="30" onclick="app.v13PickPreset('study', 30)">30</button>
-              <button type="button" class="v13-chip" data-count="50" onclick="app.v13PickPreset('study', 50)">50</button>
-            </div>
-            <div class="v13-custom-wrap">
-              <label for="studyCustomCount" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Kustom (1–200):</label>
-              <input type="number" id="studyCustomCount" min="1" max="200" value="20" oninput="app.v13OnCustomCountInput('study', this)" />
-            </div>
-            <div id="studyCountHint" class="v13-count-hint" role="status" aria-live="polite"></div>
-          </div>
-          <div>
-            <span class="v13-sublabel">Format Soal</span>
-            <div class="v13-chip-row" id="studyFormatPills">
-              <button type="button" class="v13-chip active" data-format="mixed" onclick="app.v13PickFormat('study', 'mixed')">🎲 Campuran</button>
-              <button type="button" class="v13-chip" data-format="visual" onclick="app.v13PickFormat('study', 'visual')">🖼️ Khusus Gambar</button>
-              <button type="button" class="v13-chip" data-format="text" onclick="app.v13PickFormat('study', 'text')">📝 Khusus Teks</button>
-            </div>
-          </div>
-          <div>
-            <span class="v13-sublabel">Tingkat Kesulitan (v14 DOK)</span>
-            <div class="v13-chip-row" id="studyDiffPills">
-              <button type="button" class="v13-chip" data-diff="EASY" onclick="app.v14PickStudyDiff('EASY')">🟢 Dasar (DOK 2)</button>
-              <button type="button" class="v13-chip active" data-diff="MEDIUM" onclick="app.v14PickStudyDiff('MEDIUM')">🟡 Standar (DOK 2–3)</button>
-              <button type="button" class="v13-chip" data-diff="HARD" onclick="app.v14PickStudyDiff('HARD')">🔴 HOTS+ (DOK 3–4)</button>
-            </div>
-          </div>
-        </div>
-        <div class="v13-panel-actions">
-          <small style="color:var(--text-muted);">Preferensi otomatis tersimpan per mode (STAN / SNBT).</small>
-          <button type="button" class="btn btn-primary btn-sm" onclick="app.v13ApplyAndStartSession('study')">🚀 Terapkan &amp; Mulai Set Baru</button>
+        <div class="study-slim-progress abb-print-ui-chrome">
+          <span><strong>Progres:</strong> <span id="studyProgressText">0 / 0 soal selesai (0%)</span></span>
+          <div class="bar-track"><div id="studyProgressBar" class="bar-fill" style="width:0%; background:#16a34a;"></div></div>
         </div>
       </div>
 
-      <!-- Progress Bar & Auto-Reset -->
-      <div class="abb-print-ui-chrome" style="background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:0.87rem;">
-          <div>
-            <strong>Progres Set Aktif:</strong> <span id="studyProgressText">0 / 0 soal selesai (0%)</span>
-            <span style="color:var(--text-muted); margin-left:6px;">(<strong>Auto-Reset</strong> ke 0 saat set selesai)</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <label style="font-weight:600; font-size:0.83rem; color:var(--text-muted);">Ukuran Set:</label>
-            <select id="studySetSize" style="width:auto; padding:4px 8px; font-size:0.83rem;" onchange="app.applyStudyFilters()">
+      <!-- Collapsible Filter, Session & Generator Drawer (Closed by default!) -->
+      <div id="studyFilterDrawer" class="filter-drawer-panel no-print">
+        <div class="filter-drawer-head">
+          <strong>🎛️ Pengaturan Sesi, Subtes, Generator &amp; Filter Soal</strong>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <label for="studySetSize" style="font-weight:600; font-size:0.8rem; color:var(--text-muted);">Ukuran Set:</label>
+            <select id="studySetSize" style="width:auto; padding:3px 7px; font-size:0.8rem;" onchange="app.applyStudyFilters()">
               <option value="10">Mini-Set 10 Soal</option>
               <option value="20">Set 20 Soal</option>
               <option value="ALL" selected>Semua Soal Sesuai Filter</option>
             </select>
+            <button type="button" class="btn btn-sm" onclick="app.toggleStudyFilterDrawer(false)">✕ Tutup</button>
           </div>
         </div>
-        <div class="bar-track" style="margin-top:8px;">
-          <div id="studyProgressBar" class="bar-fill" style="width:0%; background:#16a34a;"></div>
+
+        <div id="studyActionsDesktop" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn btn-warning btn-sm" onclick="app.resetStudyProgress(true)">🔄 Reset Progres</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnGenExtra" onclick="app.generateExtraQuestions()">⚡ +5 Soal Baru</button>
+          <span class="v13-gen-group" id="studyV13GenGroup">
+            <button type="button" class="btn btn-success btn-sm" onclick="app.v13GenerateBatch('study', 'visual')">🖼️ +3 Bergambar</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="app.v13GenerateBatch('study', 'text')">📝 +3 Teks</button>
+            <button type="button" class="btn btn-sm" onclick="app.v13GenerateBatch('study', 'mixed')">🎲 +3 Campuran</button>
+          </span>
+          <button type="button" class="btn btn-sm" id="btnGenAI" onclick="app.generateAIQuestions()" title="Gunakan Gemini API (otomatis fallback ke generator offline jika API key kosong/limit)">✨ +3 Soal AI</button>
+        </div>
+
+        <!-- v13: Panel Atur Sesi Belajar (STAN & SNBT) -->
+        <div id="studySessionPanel" class="v13-session-panel">
+          <div class="v13-panel-head">
+            <strong>🎛️ Atur Sesi Belajar</strong>
+            <small style="color:var(--text-muted);" id="studySessionPrefBadge">Aktif: 20 soal &bull; Campuran</small>
+          </div>
+          <div class="v13-panel-grid">
+            <div>
+              <span class="v13-sublabel">Jumlah Soal per Putaran</span>
+              <div class="v13-chip-row" id="studyCountPresets">
+                <button type="button" class="v13-chip" data-count="5" onclick="app.v13PickPreset('study', 5)">5</button>
+                <button type="button" class="v13-chip" data-count="10" onclick="app.v13PickPreset('study', 10)">10</button>
+                <button type="button" class="v13-chip" data-count="15" onclick="app.v13PickPreset('study', 15)">15</button>
+                <button type="button" class="v13-chip active" data-count="20" onclick="app.v13PickPreset('study', 20)">20</button>
+                <button type="button" class="v13-chip" data-count="30" onclick="app.v13PickPreset('study', 30)">30</button>
+                <button type="button" class="v13-chip" data-count="50" onclick="app.v13PickPreset('study', 50)">50</button>
+              </div>
+              <div class="v13-custom-wrap">
+                <label for="studyCustomCount" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Kustom (1–200):</label>
+                <input type="number" id="studyCustomCount" min="1" max="200" value="20" oninput="app.v13OnCustomCountInput('study', this)" />
+              </div>
+              <div id="studyCountHint" class="v13-count-hint" role="status" aria-live="polite"></div>
+            </div>
+            <div>
+              <span class="v13-sublabel">Format Soal</span>
+              <div class="v13-chip-row" id="studyFormatPills">
+                <button type="button" class="v13-chip active" data-format="mixed" onclick="app.v13PickFormat('study', 'mixed')">🎲 Campuran</button>
+                <button type="button" class="v13-chip" data-format="visual" onclick="app.v13PickFormat('study', 'visual')">🖼️ Khusus Gambar</button>
+                <button type="button" class="v13-chip" data-format="text" onclick="app.v13PickFormat('study', 'text')">📝 Khusus Teks</button>
+              </div>
+            </div>
+            <div>
+              <span class="v13-sublabel">Tingkat Kesulitan (v14 DOK)</span>
+              <div class="v13-chip-row" id="studyDiffPills">
+                <button type="button" class="v13-chip" data-diff="EASY" onclick="app.v14PickStudyDiff('EASY')">🟢 Dasar (DOK 2)</button>
+                <button type="button" class="v13-chip active" data-diff="MEDIUM" onclick="app.v14PickStudyDiff('MEDIUM')">🟡 Standar (DOK 2–3)</button>
+                <button type="button" class="v13-chip" data-diff="HARD" onclick="app.v14PickStudyDiff('HARD')">🔴 HOTS+ (DOK 3–4)</button>
+              </div>
+            </div>
+          </div>
+          <div class="v13-panel-actions">
+            <small style="color:var(--text-muted);">Preferensi otomatis tersimpan per mode (STAN / SNBT).</small>
+            <button type="button" class="btn btn-primary btn-sm" onclick="app.v13ApplyAndStartSession('study'); app.toggleStudyFilterDrawer(false)">🚀 Terapkan &amp; Mulai Set Baru</button>
+          </div>
+        </div>
+
+        <!-- Pilih Cepat Subtes & Aktivitas -->
+        <div style="margin-bottom:10px; padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:10px;">
+          <div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">🎯 Pilih Cepat Subtes</div>
+          <div id="studySubtesPills" class="v12-pill-bar"></div>
+          <div style="font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Tipe Aktivitas:</div>
+          <div id="studyActivityPills" class="v12-pill-bar" style="margin-bottom:0;">
+            <button type="button" class="v12-pill v12-pill-act active" data-act="ALL" onclick="app.setStudyActivityFilter('ALL')">📚 Semua</button>
+            <button type="button" class="v12-pill v12-pill-act" data-act="VISUAL" onclick="app.setStudyActivityFilter('VISUAL')">🖼️ Visual / Bergambar SVG</button>
+            <button type="button" class="v12-pill v12-pill-act" data-act="TEXT" onclick="app.setStudyActivityFilter('TEXT')">📝 Latihan Teks</button>
+            <button type="button" class="v12-pill v12-pill-act" data-act="HOTS" onclick="app.setStudyActivityFilter('HOTS')">🔥 HOTS / Sulit</button>
+            <button type="button" class="v12-pill v12-pill-act" data-act="ARCHIVE" onclick="app.setStudyActivityFilter('ARCHIVE')">🏛️ Pola Klasik</button>
+          </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="grid-3 abb-print-ui-chrome" style="margin-bottom:10px;">
+          <div>
+            <label class="field-label" for="studySearch">Cari Kata Kunci (Live Search)</label>
+            <input type="text" id="studySearch" placeholder="Cari topik, pasal, rumus, EYD..." oninput="app.applyStudyFilters()" />
+          </div>
+          <div>
+            <label class="field-label" for="studySubtes">Filter Subtes</label>
+            <select id="studySubtes" onchange="app.applyStudyFilters()"></select>
+          </div>
+          <div>
+            <label class="field-label" for="studyDiff">Tingkat Kesulitan</label>
+            <select id="studyDiff" onchange="app.applyStudyFilters()">
+              <option value="ALL">Semua Level</option>
+              <option value="Mudah">Mudah</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Sulit">Sulit / HOTS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="study-toggle-row" style="margin-bottom:0;">
+          <label title="Campur acak urutan subtes &amp; topik untuk melatih daya transfer saat ujian asli (Bjork &amp; Bjork, 2011)">
+            <input type="checkbox" id="interleavingToggle" onchange="app.toggleInterleaving(this.checked)" />
+            <span>🔀 Mode Campur Acak (<em>Interleaving</em>)</span>
+          </label>
+          <label title="Pilih tingkat keyakinan sebelum menjawab untuk mendeteksi Miskonsepsi Kritis (Butterfield &amp; Metcalfe, 2001)">
+            <input type="checkbox" id="confidenceToggle" checked onchange="app.toggleConfidenceMode(this.checked)" />
+            <span>🎯 Kalibrasi Keyakinan (Yakin/Ragu/Tebak)</span>
+          </label>
         </div>
       </div>
 
-      <!-- v12: Interactive Subtes Pills & Filter Tipe Aktivitas (Adaptasi Mode SD) -->
-      <div class="no-print" style="margin-bottom:12px; padding:10px 12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-          <span style="font-size:0.78rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px;">🎯 Pilih Cepat Subtes</span>
-          <span id="studySessionStreak" class="v12-streak-pill">⭐ 0 Bintang &bull; 🔥 Streak 0</span>
-        </div>
-        <div id="studySubtesPills" class="v12-pill-bar"></div>
-        <div style="font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-bottom:5px;">Tipe Aktivitas:</div>
-        <div id="studyActivityPills" class="v12-pill-bar" style="margin-bottom:0;">
-          <button type="button" class="v12-pill v12-pill-act active" data-act="ALL" onclick="app.setStudyActivityFilter('ALL')">📚 Semua</button>
-          <button type="button" class="v12-pill v12-pill-act" data-act="VISUAL" onclick="app.setStudyActivityFilter('VISUAL')">🖼️ Visual / Bergambar SVG</button>
-          <button type="button" class="v12-pill v12-pill-act" data-act="TEXT" onclick="app.setStudyActivityFilter('TEXT')">📝 Latihan Teks</button>
-          <button type="button" class="v12-pill v12-pill-act" data-act="HOTS" onclick="app.setStudyActivityFilter('HOTS')">🔥 HOTS / Sulit</button>
-          <button type="button" class="v12-pill v12-pill-act" data-act="ARCHIVE" onclick="app.setStudyActivityFilter('ARCHIVE')">🏛️ Pola Klasik</button>
-        </div>
-      </div>
-
-      <!-- Filter -->
-      <div class="grid-3 abb-print-ui-chrome" style="margin-bottom:14px;">
-        <div>
-          <label class="field-label">Cari Kata Kunci (Live Search)</label>
-          <input type="text" id="studySearch" placeholder="Cari topik, pasal, rumus, EYD..." oninput="app.applyStudyFilters()" />
-        </div>
-        <div>
-          <label class="field-label">Filter Subtes</label>
-          <select id="studySubtes" onchange="app.applyStudyFilters()"></select>
-        </div>
-        <div>
-          <label class="field-label">Tingkat Kesulitan</label>
-          <select id="studyDiff" onchange="app.applyStudyFilters()">
-            <option value="ALL">Semua Level</option>
-            <option value="Mudah">Mudah</option>
-            <option value="Sedang">Sedang</option>
-            <option value="Sulit">Sulit / HOTS</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="study-toggle-row no-print">
-        <label title="Campur acak urutan subtes &amp; topik untuk melatih daya transfer saat ujian asli (Bjork &amp; Bjork, 2011)">
-          <input type="checkbox" id="interleavingToggle" onchange="app.toggleInterleaving(this.checked)" />
-          <span>🔀 Mode Campur Acak (<em>Interleaving</em>)</span>
-        </label>
-        <label title="Pilih tingkat keyakinan sebelum menjawab untuk mendeteksi Miskonsepsi Kritis (Butterfield &amp; Metcalfe, 2001)">
-          <input type="checkbox" id="confidenceToggle" checked onchange="app.toggleConfidenceMode(this.checked)" />
-          <span>🎯 Kalibrasi Keyakinan (Yakin/Ragu/Tebak)</span>
-        </label>
-      </div>
-
+      <!-- Active Question Immediately Above The Fold -->
       <div id="studyContainer"></div>
     </div>
   </section>
@@ -2045,88 +2106,93 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;" class="no-print">
             <span class="v12-streak-pill" id="sdStarBadge">⭐ 0 Bintang</span>
+            <button type="button" id="sdFilterToggleBtn" class="btn btn-sm" aria-expanded="false" aria-controls="sdFilterDrawer" onclick="app.toggleSdFilterDrawer()">🎛️ Filter Mapel &amp; Sesi</button>
+            <button type="button" class="btn btn-sm btn-scratchpad-highlight" onclick="AbbScratchpad.toggle()">✏️ Coretan</button>
             <button type="button" id="sdOpenTryOutHeaderBtn" class="btn btn-primary btn-sm" style="background:#0284c7; border-color:#0369a1;" onclick="app.openSdTryOut(app.sdActiveClass)">⏱️ Try-Out Kelas 1</button>
             <button type="button" class="btn btn-sm" onclick="app.openSdMode()">⬅️ Ganti Kelas</button>
             <button type="button" class="btn btn-warning btn-sm" onclick="app.sdResetClass(true)">🔄 Reset Kelas Ini</button>
           </div>
         </div>
 
-        <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:10px 14px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; flex-wrap:wrap; gap:6px;">
+        <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:8px 12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; flex-wrap:wrap; gap:6px;">
             <span id="sdProgressLabel">Progres Kelas 1: 0 / 13 soal (0%)</span>
             <span style="color:var(--text-muted);" id="sdAutoResetHint">Auto-reset saat semua selesai</span>
           </div>
-          <div class="bar-track" style="height:13px;"><div id="sdProgressBar" class="bar-fill" style="width:0%; background:#16a34a;"></div></div>
+          <div class="bar-track" style="height:10px;"><div id="sdProgressBar" class="bar-fill" style="width:0%; background:#16a34a;"></div></div>
         </div>
       </div>
 
-      <!-- v13: Panel Atur Sesi Belajar (SD Kelas 1–6) -->
-      <div id="sdSessionPanel" class="v13-session-panel sd-theme no-print">
-        <div class="v13-panel-head">
-          <strong>🎛️ Atur Sesi Belajar</strong>
-          <small style="color:var(--text-muted);" id="sdSessionPrefBadge">Aktif: 10 soal &bull; Campuran</small>
-        </div>
-        <div class="v13-panel-grid">
-          <div>
-            <span class="v13-sublabel">Jumlah Soal per Putaran</span>
-            <div class="v13-chip-row" id="sdCountPresets">
-              <button type="button" class="v13-chip" data-count="5" onclick="app.v13PickPreset('sd', 5)">5</button>
-              <button type="button" class="v13-chip active" data-count="10" onclick="app.v13PickPreset('sd', 10)">10</button>
-              <button type="button" class="v13-chip" data-count="15" onclick="app.v13PickPreset('sd', 15)">15</button>
-              <button type="button" class="v13-chip" data-count="20" onclick="app.v13PickPreset('sd', 20)">20</button>
-              <button type="button" class="v13-chip" data-count="30" onclick="app.v13PickPreset('sd', 30)">30</button>
-              <button type="button" class="v13-chip" data-count="50" onclick="app.v13PickPreset('sd', 50)">50</button>
-            </div>
-            <div class="v13-custom-wrap">
-              <label for="sdCustomCount" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Kustom (1–200):</label>
-              <input type="number" id="sdCustomCount" min="1" max="200" value="10" oninput="app.v13OnCustomCountInput('sd', this)" />
-            </div>
-            <div id="sdCountHint" class="v13-count-hint" role="status" aria-live="polite"></div>
+      <!-- Collapsible Drawer for SD Session & Subject Filters -->
+      <div id="sdFilterDrawer" class="filter-drawer-panel no-print">
+        <!-- v13: Panel Atur Sesi Belajar (SD Kelas 1–6) -->
+        <div id="sdSessionPanel" class="v13-session-panel sd-theme">
+          <div class="v13-panel-head">
+            <strong>🎛️ Atur Sesi Belajar</strong>
+            <small style="color:var(--text-muted);" id="sdSessionPrefBadge">Aktif: 10 soal &bull; Campuran</small>
           </div>
-          <div>
-            <span class="v13-sublabel">Format Soal</span>
-            <div class="v13-chip-row" id="sdFormatPills">
-              <button type="button" class="v13-chip active" data-format="mixed" onclick="app.v13PickFormat('sd', 'mixed')">🎲 Campuran</button>
-              <button type="button" class="v13-chip" data-format="visual" onclick="app.v13PickFormat('sd', 'visual')">🖼️ Khusus Gambar</button>
-              <button type="button" class="v13-chip" data-format="text" onclick="app.v13PickFormat('sd', 'text')">📝 Khusus Teks</button>
+          <div class="v13-panel-grid">
+            <div>
+              <span class="v13-sublabel">Jumlah Soal per Putaran</span>
+              <div class="v13-chip-row" id="sdCountPresets">
+                <button type="button" class="v13-chip" data-count="5" onclick="app.v13PickPreset('sd', 5)">5</button>
+                <button type="button" class="v13-chip active" data-count="10" onclick="app.v13PickPreset('sd', 10)">10</button>
+                <button type="button" class="v13-chip" data-count="15" onclick="app.v13PickPreset('sd', 15)">15</button>
+                <button type="button" class="v13-chip" data-count="20" onclick="app.v13PickPreset('sd', 20)">20</button>
+                <button type="button" class="v13-chip" data-count="30" onclick="app.v13PickPreset('sd', 30)">30</button>
+                <button type="button" class="v13-chip" data-count="50" onclick="app.v13PickPreset('sd', 50)">50</button>
+              </div>
+              <div class="v13-custom-wrap">
+                <label for="sdCustomCount" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Kustom (1–200):</label>
+                <input type="number" id="sdCustomCount" min="1" max="200" value="10" oninput="app.v13OnCustomCountInput('sd', this)" />
+              </div>
+              <div id="sdCountHint" class="v13-count-hint" role="status" aria-live="polite"></div>
+            </div>
+            <div>
+              <span class="v13-sublabel">Format Soal</span>
+              <div class="v13-chip-row" id="sdFormatPills">
+                <button type="button" class="v13-chip active" data-format="mixed" onclick="app.v13PickFormat('sd', 'mixed')">🎲 Campuran</button>
+                <button type="button" class="v13-chip" data-format="visual" onclick="app.v13PickFormat('sd', 'visual')">🖼️ Khusus Gambar</button>
+                <button type="button" class="v13-chip" data-format="text" onclick="app.v13PickFormat('sd', 'text')">📝 Khusus Teks</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="v13-panel-actions">
-          <small style="color:var(--text-muted);">Preferensi terisolasi ketat per kelas SD.</small>
-          <button type="button" class="btn btn-primary btn-sm" style="background:#d97706; border-color:#b45309;" onclick="app.v13ApplyAndStartSession('sd')">🚀 Terapkan &amp; Mulai Set Baru</button>
-        </div>
-      </div>
-
-      <!-- Filter Mata Pelajaran Dinamis Resmi Kemendikdasmen + Mode Acak SD + Filter Aktivitas -->
-      <div class="card no-print">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <strong style="font-size:0.9rem;" id="sdMapelHeading">🎨 Pilih Mata Pelajaran (Acuan Resmi Kemendikdasmen):</strong>
-          <div class="v13-gen-group" id="sdV13GenGroup">
-            <button type="button" class="btn btn-success btn-sm" onclick="app.v13GenerateBatch('sd', 'visual')">🖼️ +3 Soal Bergambar</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="app.v13GenerateBatch('sd', 'text')">📝 +3 Soal Teks</button>
-            <button type="button" class="btn btn-sm" onclick="app.v13GenerateBatch('sd', 'mixed')">🎲 +3 Soal Campuran</button>
-          </div>
-        </div>
-        <div class="v13-sd-filter-layout">
-          <div id="sdMapelPills" class="v12-pill-bar" style="margin-bottom:0;"></div>
-          <div class="v13-order-wrap" id="sdOrderModeWrap">
-            <span class="v13-sublabel" style="width:100%; margin-bottom:2px;">🔀 Pola Urutan Soal</span>
-            <button type="button" class="v13-order-btn active" data-order="blocked" onclick="app.v13SetSdOrderMode('blocked')">📌 Fokus Per Mapel</button>
-            <button type="button" class="v13-order-btn" data-order="topic_random" onclick="app.v13SetSdOrderMode('topic_random')">🎯 Acak Topik</button>
-            <button type="button" class="v13-order-btn" data-order="cross_random" id="sdCrossRandomBtn" onclick="app.v13SetSdOrderMode('cross_random')">🌈 Mode Acak Kelas 1</button>
+          <div class="v13-panel-actions">
+            <small style="color:var(--text-muted);">Preferensi terisolasi ketat per kelas SD.</small>
+            <button type="button" class="btn btn-primary btn-sm" style="background:#d97706; border-color:#b45309;" onclick="app.v13ApplyAndStartSession('sd'); app.toggleSdFilterDrawer(false)">🚀 Terapkan &amp; Mulai Set Baru</button>
           </div>
         </div>
 
-        <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Tipe Aktivitas:</div>
-        <div id="sdActivityPills" class="v12-pill-bar" style="margin-bottom:0;">
-          <button type="button" class="sd-mapel-pill sd-act-pill active" data-sdact="ALL" onclick="app.sdSetActivity('ALL')">✨ Semua</button>
-          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="visual" onclick="app.sdSetActivity('visual')">🖼️ Visual/Gambar Interaktif</button>
-          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="latihan" onclick="app.sdSetActivity('latihan')">📝 Latihan Soal</button>
-          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="lks" onclick="app.sdSetActivity('lks')">📒 LKS / Modul Mini</button>
-          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="mistakes" onclick="app.sdSetActivity('mistakes')">📕 Buku Salah (<span id="sdMistakeCount">0</span>)</button>
-          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="bookmarks" onclick="app.sdSetActivity('bookmarks')">🔖 Catatan (<span id="sdBookmarkCount">0</span>)</button>
-          <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="books" onclick="app.sdSetActivity('books')">📚 Buku Resmi SIBI</button>
+        <!-- Filter Mata Pelajaran Dinamis Resmi Kemendikdasmen + Mode Acak SD + Filter Aktivitas -->
+        <div class="card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <strong style="font-size:0.9rem;" id="sdMapelHeading">🎨 Pilih Mata Pelajaran (Acuan Resmi Kemendikdasmen):</strong>
+            <div class="v13-gen-group" id="sdV13GenGroup">
+              <button type="button" class="btn btn-success btn-sm" onclick="app.v13GenerateBatch('sd', 'visual')">🖼️ +3 Soal Bergambar</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="app.v13GenerateBatch('sd', 'text')">📝 +3 Soal Teks</button>
+              <button type="button" class="btn btn-sm" onclick="app.v13GenerateBatch('sd', 'mixed')">🎲 +3 Soal Campuran</button>
+            </div>
+          </div>
+          <div class="v13-sd-filter-layout">
+            <div id="sdMapelPills" class="v12-pill-bar" style="margin-bottom:0;"></div>
+            <div class="v13-order-wrap" id="sdOrderModeWrap">
+              <span class="v13-sublabel" style="width:100%; margin-bottom:2px;">🔀 Pola Urutan Soal</span>
+              <button type="button" class="v13-order-btn active" data-order="blocked" onclick="app.v13SetSdOrderMode('blocked')">📌 Fokus Per Mapel</button>
+              <button type="button" class="v13-order-btn" data-order="topic_random" onclick="app.v13SetSdOrderMode('topic_random')">🎯 Acak Topik</button>
+              <button type="button" class="v13-order-btn" data-order="cross_random" id="sdCrossRandomBtn" onclick="app.v13SetSdOrderMode('cross_random')">🌈 Mode Acak Kelas 1</button>
+            </div>
+          </div>
+
+          <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Tipe Aktivitas:</div>
+          <div id="sdActivityPills" class="v12-pill-bar" style="margin-bottom:0;">
+            <button type="button" class="sd-mapel-pill sd-act-pill active" data-sdact="ALL" onclick="app.sdSetActivity('ALL')">✨ Semua</button>
+            <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="visual" onclick="app.sdSetActivity('visual')">🖼️ Visual/Gambar Interaktif</button>
+            <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="latihan" onclick="app.sdSetActivity('latihan')">📝 Latihan Soal</button>
+            <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="lks" onclick="app.sdSetActivity('lks')">📒 LKS / Modul Mini</button>
+            <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="mistakes" onclick="app.sdSetActivity('mistakes')">📕 Buku Salah (<span id="sdMistakeCount">0</span>)</button>
+            <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="bookmarks" onclick="app.sdSetActivity('bookmarks')">🔖 Catatan (<span id="sdBookmarkCount">0</span>)</button>
+            <button type="button" class="sd-mapel-pill sd-act-pill" data-sdact="books" onclick="app.sdSetActivity('books')">📚 Buku Resmi SIBI</button>
+          </div>
         </div>
       </div>
 
@@ -2186,26 +2252,39 @@
 <script src="./src/js/16-refs-catalog.js"></script>
 <script src="./src/js/17-tts-pro.js"></script>
 <script src="./src/js/18-print-controller.js"></script>
+<script src="./src/js/20-smp-sma-data.js"></script>
+<script src="./src/js/24-smpsma-diagrams-bank.js"></script>
+<script src="./src/js/21-scratchpad.js"></script>
+<script src="./src/js/22-smp-sma-controller.js"></script>
+<script src="./src/js/23-ux-polish-init.js"></script>
+<script src="./src/js/25-tryout-official-modes.js"></script>
+<script src="./src/js/26-global-search.js"></script>
+<script src="./src/js/27-smpsma-labs-lks.js"></script>
+<script src="./src/js/28-tryout-pacing-remedial.js"></script>
 <script src="./src/js/19-pwa-runtime.js"></script>
 
-<!-- Modal Pemberitahuan 100% Gratis / Anti-Penipuan (v10 Shield) -->
+<!-- Modal Pemberitahuan 100% Gratis & Dukungan Opsional Terpadu (Single Welcome Modal) -->
 <div class="modal-backdrop no-print" id="antiResaleModal" role="dialog" aria-modal="true" aria-labelledby="antiResaleTitle">
-  <div class="modal-card" style="max-width:520px;">
+  <div class="modal-card" style="max-width:540px;">
     <div class="card-header">
-      <h3 class="card-title" id="antiResaleTitle">🛡️ Pemberitahuan Resmi: Aplikasi 100% GRATIS</h3>
+      <h3 class="card-title" id="antiResaleTitle">🛡️ Selamat Datang di ABB — 100% GRATIS</h3>
     </div>
     <p style="margin-top:0; font-size:0.93rem;">
-      Selamat datang di <strong>ABB — Aplikasi Belajar Bersama by Reynaldi Julian</strong> (Mode SD Kelas 1–6, UTBK-SNBT &amp; SPMB PKN STAN <strong>v15 Modular + PWA</strong>).
+      Selamat datang di <strong>ABB — Aplikasi Belajar Bersama by Reynaldi Julian</strong> (Mode SD, SMP, SMA, UTBK-SNBT &amp; SPMB PKN STAN <strong>v15 Modular + PWA</strong>).
     </p>
-    <div class="anti-resale-banner" style="margin:12px 0;">
+    <div class="anti-resale-banner" style="margin:10px 0;">
       <strong>DILARANG DIPERJUALBELIKAN!</strong><br/>Akses resmi sementara: <a href='https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/' target='_blank' rel='noopener noreferrer' style='color:var(--primary);font-weight:700;word-break:break-all;'>https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/</a><br/>
-      Jika Anda membeli file ini dari <em>marketplace</em>, media sosial, atau grup berbayar, segera <strong>ajukan pengembalian dana (<em>refund</em>)</strong> dan laporkan penjual ke <strong>reynaldijulian05@gmail.com</strong>.
+      Jika Anda membeli file ini dari <em>marketplace</em> atau grup berbayar, segera <strong>ajukan pengembalian dana (<em>refund</em>)</strong> dan laporkan ke <strong>reynaldijulian05@gmail.com</strong>.
     </div>
-    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
+    <div class="welcome-support-strip">
+      <span>💛 <strong>100% Gratis tanpa iklan.</strong> Ingin mendukung pengembangan bank soal secara sukarela?</span>
+      <button type="button" class="btn btn-sm" onclick="app.openSupportFromWelcome()">💛 Lihat QRIS &amp; BCA</button>
+    </div>
+    <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 14px;">
       Kode program bersifat <em>All Rights Reserved (Non-Komersial)</em> &amp; konten berprinsip <strong>CC BY-NC-ND 4.0</strong> sesuai <strong>UU No. 28 Tahun 2014 tentang Hak Cipta</strong>.
     </p>
     <div style="display:flex; justify-content:flex-end;">
-      <button type="button" class="btn btn-primary" onclick="app.acknowledgeFreeApp()">✅ Saya Mengerti, Aplikasi Ini Gratis</button>
+      <button type="button" class="btn btn-primary" onclick="app.acknowledgeFreeApp()">✅ Saya Mengerti, Mulai Belajar</button>
     </div>
   </div>
 </div>
