@@ -1,0 +1,16 @@
+{
+  "name": "abb-aplikasi-belajar-bersama",
+  "version": "15.0.0",
+  "description": "ABB — Aplikasi Belajar Bersama by Reynaldi Julian (100% Gratis, Offline-First Modular + PWA untuk SD Kelas 1-6, UTBK-SNBT & SPMB PKN STAN)",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node ABB-Aplikasi-Belajar-Bersama-v15/build.js",
+    "lint": "node --check server.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/build.js",
+    "test": "node --test server.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
