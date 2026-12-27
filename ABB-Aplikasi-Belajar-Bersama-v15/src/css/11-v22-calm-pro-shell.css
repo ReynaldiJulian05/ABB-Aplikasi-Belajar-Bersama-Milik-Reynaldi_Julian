@@ -1,0 +1,579 @@
+/* ============================================================================
+   ABB — Aplikasi Belajar Bersama v22.0 | 11-v22-calm-pro-shell.css
+   "ABB Calm Pro" Unified EdTech App Shell (100% Offline, Zero CDN)
+   Inspired by Khan Academy, Brilliant.org, Coursera & BelajarBro:
+   - Single persistent global sidebar (outside .abb-print-sheet -> print-safe)
+   - Horizontal sub-tabs inside CPNS & 8 Kedinasan dashboards (NO double sidebar)
+   - Slim 1-row frosted light/dark topbar (fixes legacy .brand/.toolbar mismatch)
+   - Clean calm surfaces, restrained #1d4ed8 accent, airy spacing, max-72ch reading
+   - Slide-over drawer + 4-tab bottom nav on mobile/iPad
+   ============================================================================ */
+
+:root {
+  --abb-sidebar-w: 248px;
+  --abb-sidebar-mini-w: 68px;
+  --abb-topbar-h: 58px;
+  --abb-calm-bg: #f8fafc;
+  --abb-calm-surface: #ffffff;
+  --abb-calm-subtle: #f1f5f9;
+  --abb-calm-border: #e2e8f0;
+  --abb-calm-text: #0f172a;
+  --abb-calm-muted: #475569;
+  --abb-calm-accent: #1d4ed8;
+  --abb-calm-accent-soft: #eff6ff;
+  --abb-calm-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+body.dark {
+  --abb-calm-bg: #0b1120;
+  --abb-calm-surface: #111827;
+  --abb-calm-subtle: #1e293b;
+  --abb-calm-border: rgba(148, 163, 184, 0.18);
+  --abb-calm-text: #f1f5f9;
+  --abb-calm-muted: #94a3b8;
+  --abb-calm-accent: #3b82f6;
+  --abb-calm-accent-soft: rgba(59, 130, 246, 0.14);
+  --abb-calm-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background: var(--abb-calm-bg) !important;
+  color: var(--abb-calm-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 1. SLIM 1-ROW FROSTED TOPBAR (Fixes .brand / .toolbar mismatch) --- */
+header.no-print {
+  height: var(--abb-topbar-h);
+  min-height: var(--abb-topbar-h);
+  padding: 0 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--abb-calm-text) !important;
+  border-bottom: 1px solid var(--abb-calm-border) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 260;
+}
+body.dark header.no-print {
+  background: rgba(17, 24, 39, 0.92) !important;
+  color: var(--abb-calm-text) !important;
+  border-bottom-color: var(--abb-calm-border) !important;
+}
+
+header.no-print .header-inner {
+  height: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-inline: 16px !important;
+  max-width: 100% !important;
+}
+
+header.no-print .brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  cursor: pointer;
+}
+header.no-print .brand > div {
+  min-width: 0;
+  overflow: hidden;
+}
+header.no-print .brand h1 {
+  margin: 0 !important;
+  font-size: 0.96rem !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.02em;
+  color: var(--abb-calm-text) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header.no-print .brand .brand-by {
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--abb-calm-muted) !important;
+}
+header.no-print .brand small {
+  display: none !important;
+}
+header.no-print .brand-logo-svg {
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+header.no-print .brand-badge {
+  font-size: 0.69rem !important;
+  padding: 2px 8px !important;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* Clean restrained toolbar buttons in light/dark topbar */
+header.no-print .toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex: 0 0 auto;
+  overflow: visible !important;
+}
+header.no-print .toolbar .btn-ghost {
+  background: var(--abb-calm-subtle) !important;
+  color: var(--abb-calm-text) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  backdrop-filter: none !important;
+  font-size: 0.8rem !important;
+  padding: 5px 10px !important;
+  min-height: 34px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+header.no-print .toolbar .btn-ghost:hover {
+  background: var(--abb-calm-accent-soft) !important;
+  border-color: rgba(29, 78, 216, 0.35) !important;
+  color: var(--abb-calm-accent) !important;
+}
+header.no-print .toolbar .btn-warning {
+  background: var(--abb-calm-accent-soft) !important;
+  color: var(--abb-calm-accent) !important;
+  border: 1px solid rgba(29, 78, 216, 0.25) !important;
+  font-weight: 700 !important;
+}
+header.no-print .font-ctrl-group {
+  background: var(--abb-calm-subtle) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+}
+header.no-print .font-ctrl-group .btn-ghost {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Sidebar Toggle Button inside header */
+.abb-v22-menu-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--abb-calm-border);
+  background: var(--abb-calm-surface);
+  color: var(--abb-calm-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 34px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.abb-v22-menu-btn:hover {
+  background: var(--abb-calm-subtle);
+  border-color: rgba(29, 78, 216, 0.35);
+}
+
+/* Header Utility Popover (holds Font Scale, Print Mode, Donation, PWA Install) */
+.abb-v22-util-wrap {
+  position: relative;
+}
+.abb-v22-util-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 228px;
+  background: var(--abb-calm-surface);
+  border: 1px solid var(--abb-calm-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  padding: 8px;
+  z-index: 500;
+  flex-direction: column;
+  gap: 4px;
+}
+.abb-v22-util-menu.open {
+  display: flex;
+}
+.abb-v22-util-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--abb-calm-text);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.abb-v22-util-item:hover {
+  background: var(--abb-calm-subtle);
+}
+
+/* --- 2. SINGLE PERSISTENT GLOBAL SIDEBAR (OUTSIDE .abb-print-sheet) --- */
+#abbGlobalSidebar {
+  position: fixed;
+  top: var(--abb-topbar-h);
+  left: 0;
+  bottom: 0;
+  width: var(--abb-sidebar-w);
+  background: var(--abb-calm-surface);
+  border-right: 1px solid var(--abb-calm-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 10px 24px;
+  z-index: 220;
+  transition: width 0.2s ease, transform 0.22s ease;
+  scrollbar-width: thin;
+}
+#abbGlobalSidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 215;
+}
+
+.abb-sb-group-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--abb-calm-muted);
+  padding: 12px 10px 5px;
+  white-space: nowrap;
+}
+.abb-sb-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--abb-calm-text);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.abb-sb-item:hover {
+  background: var(--abb-calm-subtle);
+}
+.abb-sb-item.is-active {
+  background: var(--abb-calm-accent-soft);
+  color: var(--abb-calm-accent);
+  font-weight: 700;
+}
+.abb-sb-ico {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--abb-calm-muted);
+}
+.abb-sb-item.is-active .abb-sb-ico {
+  color: var(--abb-calm-accent);
+}
+.abb-sb-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Desktop Sidebar Offset (applied cleanly to content wrappers outside sidebar) */
+@media (min-width: 1024px) {
+  body.abb-sb-ready nav.tabs,
+  body.abb-sb-ready #globalBreadcrumb,
+  body.abb-sb-ready .abb-print-sheet,
+  body.abb-sb-ready #abbWorkspaceOverlay,
+  body.abb-sb-ready #abbKedinasanOverlay {
+    margin-left: var(--abb-sidebar-w) !important;
+    width: calc(100% - var(--abb-sidebar-w)) !important;
+    transition: margin-left 0.2s ease, width 0.2s ease;
+  }
+  body.abb-sb-collapsed #abbGlobalSidebar {
+    width: var(--abb-sidebar-mini-w);
+    padding-inline: 8px;
+  }
+  body.abb-sb-collapsed .abb-sb-group-title,
+  body.abb-sb-collapsed .abb-sb-label {
+    display: none;
+  }
+  body.abb-sb-collapsed .abb-sb-item {
+    justify-content: center;
+    padding: 9px 0;
+  }
+  body.abb-sb-ready.abb-sb-collapsed nav.tabs,
+  body.abb-sb-ready.abb-sb-collapsed #globalBreadcrumb,
+  body.abb-sb-ready.abb-sb-collapsed .abb-print-sheet,
+  body.abb-sb-ready.abb-sb-collapsed #abbWorkspaceOverlay,
+  body.abb-sb-ready.abb-sb-collapsed #abbKedinasanOverlay {
+    margin-left: var(--abb-sidebar-mini-w) !important;
+    width: calc(100% - var(--abb-sidebar-mini-w)) !important;
+  }
+
+  /* Exam Focus Mode automatically hides sidebar for distraction-free Try-Out */
+  body.abb-exam-focus #abbGlobalSidebar {
+    transform: translateX(-100%);
+  }
+  body.abb-sb-ready.abb-exam-focus nav.tabs,
+  body.abb-sb-ready.abb-exam-focus #globalBreadcrumb,
+  body.abb-sb-ready.abb-exam-focus .abb-print-sheet {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  /* --- CRITICAL ANTI-DOUBLE-SIDEBAR FIX ---
+     Turn ALL CPNS & 8 Kedinasan internal .abb-ws-sidebar into clean horizontal sub-tabs! */
+  .abb-ws-shell,
+  #abbWorkspaceOverlay .abb-ws-shell,
+  #abbKedinasanOverlay .abb-ws-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+    padding: 4px 0 36px !important;
+    grid-template-columns: none !important;
+  }
+  .abb-ws-sidebar,
+  #abbWorkspaceOverlay .abb-ws-sidebar,
+  #abbKedinasanOverlay .abb-ws-sidebar {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    padding: 8px 10px !important;
+    background: var(--abb-calm-surface) !important;
+    border: 1px solid var(--abb-calm-border) !important;
+    border-top-width: 1px !important;
+    border-radius: 12px !important;
+    box-shadow: var(--abb-calm-shadow) !important;
+    scrollbar-width: thin;
+  }
+  .abb-ws-sidebar > *,
+  #abbWorkspaceOverlay .abb-ws-sidebar > *,
+  #abbKedinasanOverlay .abb-ws-sidebar > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+  .abb-ws-sidebar hr,
+  .abb-ws-sidebar .abb-ws-side-divider,
+  #abbWorkspaceOverlay .abb-ws-sidebar hr,
+  #abbKedinasanOverlay .abb-ws-sidebar hr {
+    display: none !important;
+  }
+  .abb-ws-sidebar button,
+  .abb-ws-sidebar .abb-ws-nav-btn,
+  #abbWorkspaceOverlay .abb-ws-sidebar .abb-ws-nav-btn,
+  #abbKedinasanOverlay .abb-ws-sidebar .abb-ws-nav-btn {
+    padding: 7px 12px !important;
+    font-size: 0.82rem !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  /* Constrain overly wide centered reading canvas for calm desktop proportions */
+  main {
+    max-width: 1360px !important;
+    margin: 0 auto !important;
+    padding: 20px 28px 44px !important;
+  }
+}
+
+/* --- 3. CALM PRO HOMEPAGE & CARD DE-NOISING --- */
+.hero-card-v19 {
+  background: var(--abb-calm-surface) !important;
+  color: var(--abb-calm-text) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  box-shadow: var(--abb-calm-shadow) !important;
+  border-radius: 16px !important;
+  padding: 22px 26px !important;
+}
+.hero-card-v19::after {
+  display: none !important;
+}
+.hero-card-v19 h2 {
+  color: var(--abb-calm-text) !important;
+  letter-spacing: -0.025em !important;
+  font-size: clamp(1.3rem, 2.2vw, 1.72rem) !important;
+  line-height: 1.25 !important;
+}
+.hero-card-v19 p {
+  color: var(--abb-calm-muted) !important;
+  max-width: 68ch;
+}
+.hero-stat-chip {
+  background: var(--abb-calm-subtle) !important;
+  color: var(--abb-calm-text) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+}
+
+.anti-resale-banner {
+  background: var(--abb-calm-subtle) !important;
+  color: var(--abb-calm-muted) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  border-left: 3px solid var(--abb-calm-accent) !important;
+  font-size: 0.81rem !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+}
+
+/* Strip garish rainbow top borders & flatten nested mode cards */
+.mode-card {
+  background: var(--abb-calm-surface) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  border-top-width: 1px !important;
+  border-top-color: var(--abb-calm-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--abb-calm-shadow) !important;
+  padding: 18px !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+}
+.mode-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.35) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+}
+.mode-card > div > div[style*="border:1px solid var(--border)"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 8px 0 0 !important;
+}
+.card {
+  background: var(--abb-calm-surface);
+  border: 1px solid var(--abb-calm-border);
+  border-radius: 14px;
+  box-shadow: var(--abb-calm-shadow);
+}
+
+/* Comfortable reading measure for question stems & explanations */
+.q-text,
+.explanation-box,
+.abb-exp5-layer {
+  max-width: 78ch;
+  line-height: 1.65;
+}
+
+/* --- 4. MOBILE & IPAD (< 1024px) DRAWER + BOTTOM NAV --- */
+#abbMobileBottomNav {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  #abbGlobalSidebar {
+    transform: translateX(-100%);
+    width: min(286px, 84vw);
+    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.25);
+  }
+  body.abb-drawer-open #abbGlobalSidebar {
+    transform: translateX(0);
+  }
+  body.abb-drawer-open #abbGlobalSidebarBackdrop {
+    display: block;
+  }
+  header.no-print .header-inner {
+    flex-direction: row !important;
+    padding-inline: 10px !important;
+    gap: 8px !important;
+  }
+  header.no-print .brand .brand-by,
+  header.no-print .brand-badge {
+    display: none !important;
+  }
+  header.no-print .brand h1 {
+    font-size: 0.88rem !important;
+  }
+  /* Hide secondary toolbar items on mobile; they live in the Utilitas menu */
+  header.no-print .toolbar .abb-hide-mobile {
+    display: none !important;
+  }
+  main {
+    padding: 12px 12px 76px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #abbMobileBottomNav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 250;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--abb-calm-border);
+    backdrop-filter: blur(10px);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  body.dark #abbMobileBottomNav {
+    background: rgba(17, 24, 39, 0.96);
+  }
+  .abb-bnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: var(--abb-calm-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .abb-bnav-btn.is-active {
+    color: var(--abb-calm-accent);
+  }
+  body.abb-exam-focus #abbMobileBottomNav {
+    display: none !important;
+  }
+}
+
+/* --- 5. PRINT PROTECTION (0% REGRESSION ON AbbPrint / A4 CHEAT SHEET) --- */
+@media print {
+  #abbGlobalSidebar,
+  #abbGlobalSidebarBackdrop,
+  #abbMobileBottomNav,
+  .abb-v22-menu-btn,
+  .abb-v22-util-wrap {
+    display: none !important;
+  }
+  body.abb-sb-ready nav.tabs,
+  body.abb-sb-ready #globalBreadcrumb,
+  body.abb-sb-ready .abb-print-sheet {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}

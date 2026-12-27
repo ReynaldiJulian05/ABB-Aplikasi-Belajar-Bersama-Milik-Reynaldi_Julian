@@ -255,7 +255,7 @@ const app = {
       document.getElementById("libraryStanWrap").style.display = "none";
       document.getElementById("librarySnbtWrap").style.display = "none";
       const genBtn = document.getElementById("btnGenExtra");
-      if (genBtn) genBtn.style.display = "none";
+      if (genBtn) genBtn.style.display = "inline-flex";
       const subLabelMap = {
         KPAM: "KPAM — Kepamongprajaan & Etika Pemerintahan",
         PEMDA: "PEMDA — Pemerintahan Daerah & Adminduk",
@@ -369,12 +369,31 @@ const app = {
       this.cpnsPool.unshift(...batch);
       if (targetSub !== "BARU_2026") document.getElementById("studySubtes").value = targetSub;
       this.applyStudyFilters();
+    } else if (this.activeMode === "PPPK") {
+      if (typeof window !== "undefined" && window.KedinasanParametricGen) {
+        const batch = window.KedinasanParametricGen.generateByMode("PPPK", sub, 5);
+        this.pppkPool = this.pppkPool || [];
+        this.pppkPool.unshift(...batch);
+        this.applyStudyFilters();
+      }
     } else if (this.activeMode === "STAN") {
       const targetSub = ["TWK", "TIU", "TKP", "TPA", "TBI"].includes(sub) ? sub : "TIU";
       const batch = QuestionGenerator.generateBySubtes(targetSub, 5, "STAN").map(q => this.shuffleQuestionOptions(q));
       this.stanPool.unshift(...batch);
       document.getElementById("studySubtes").value = targetSub;
       this.applyStudyFilters();
+    } else if (String(this.activeMode || "").startsWith("KED_")) {
+      const pool = this.getCurrentPool();
+      let batch = [];
+      if (["TWK", "TIU", "TKP"].includes(sub) && typeof QuestionGenerator !== "undefined") {
+        batch = QuestionGenerator.generateBySubtes(sub, 5, "STAN").map(q => this.shuffleQuestionOptions(q));
+      } else if (typeof window !== "undefined" && window.KedinasanParametricGen) {
+        batch = window.KedinasanParametricGen.generateByMode(this.activeMode, sub, 5);
+      }
+      if (batch.length && Array.isArray(pool)) {
+        pool.unshift(...batch);
+        this.applyStudyFilters();
+      }
     } else if (this.activeMode === "SNBT") {
       const targetSub = ["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"].includes(sub) ? sub : "ALL";
       const batch = SnbtQuestionGenerator.generateBySubtes(targetSub, 5).map(q => this.shuffleQuestionOptions(q));
@@ -402,6 +421,23 @@ const app = {
       }
       return true;
     });
+
+    // Smart Non-Repeating Queue: prioritaskan soal belum dijawab -> pernah salah -> sisanya
+    if (prog && prog.answers && list.length > 1) {
+      const unanswered = [];
+      const wrongPrev = [];
+      const mastered = [];
+      for (const q of list) {
+        const a = prog.answers[q.id];
+        if (a === undefined) unanswered.push(q);
+        else {
+          const isOk = (q.subtes === "TKP" && Array.isArray(q.skorOpsi)) ? q.skorOpsi[a] === 5 : a === q.kunci;
+          if (!isOk) wrongPrev.push(q);
+          else mastered.push(q);
+        }
+      }
+      list = [...unanswered, ...wrongPrev, ...mastered];
+    }
 
     if (setSize !== "ALL") {
       const n = parseInt(setSize, 10);
@@ -566,9 +602,21 @@ const app = {
       if (loadFresh) this.cpnsPool.unshift(...QuestionGenerator.generateBySubtes("BARU_2026", 5, "CPNS").map(q => this.shuffleQuestionOptions(q)));
     } else if (this.activeMode === "PPPK") {
       this.pppkPool = this.shuffleArray(this.pppkPool).map(q => this.shuffleQuestionOptions(q));
+      if (loadFresh && typeof window !== "undefined" && window.KedinasanParametricGen) {
+        this.pppkPool.unshift(...window.KedinasanParametricGen.generateByMode("PPPK", "ALL", 5));
+      }
     } else if (this.activeMode === "STAN") {
       this.stanPool = this.shuffleArray(this.stanPool).map(q => this.shuffleQuestionOptions(q));
       if (loadFresh) this.stanPool.unshift(...QuestionGenerator.generateBatch(5).map(q => this.shuffleQuestionOptions(q)));
+    } else if (String(this.activeMode || "").startsWith("KED_")) {
+      const pool = this.getCurrentPool();
+      if (Array.isArray(pool)) {
+        const shuffled = this.shuffleArray(pool).map(q => this.shuffleQuestionOptions(q));
+        pool.splice(0, pool.length, ...shuffled);
+        if (loadFresh && typeof window !== "undefined" && window.KedinasanParametricGen) {
+          pool.unshift(...window.KedinasanParametricGen.generateByMode(this.activeMode, "ALL", 5));
+        }
+      }
     } else {
       this.snbtPool = this.shuffleArray(this.snbtPool).map(q => this.shuffleQuestionOptions(q));
       if (loadFresh) this.snbtPool.unshift(...SnbtQuestionGenerator.generateBySubtes("ALL", 7).map(q => this.shuffleQuestionOptions(q)));

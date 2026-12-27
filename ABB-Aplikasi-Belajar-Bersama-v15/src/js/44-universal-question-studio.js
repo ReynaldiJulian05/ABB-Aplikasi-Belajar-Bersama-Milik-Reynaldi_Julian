@@ -44,6 +44,14 @@
     let data = {};
     try { data = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (_) { data = {}; }
     if (typeof data !== "object" || Array.isArray(data)) data = {};
+    // Merge with IndexedDB in-memory cache if hydrated
+    if (_idbCache && typeof _idbCache === "object") {
+      Object.keys(_idbCache).forEach(mk => {
+        if (Array.isArray(_idbCache[mk]) && _idbCache[mk].length >= (data[mk]?.length || 0)) {
+          data[mk] = _idbCache[mk];
+        }
+      });
+    }
     // One-time migration from legacy custom_questions_stan / custom_questions_snbt
     let migrated = false;
     Object.keys(LEGACY_KEYS).forEach(mKey => {
@@ -70,8 +78,61 @@
     return data;
   }
 
+  // IndexedDB non-blocking storage for large personal question indexes (10.000+ Qs)
+  const IDB_NAME = "abb_question_index_db";
+  const IDB_STORE = "custom_banks";
+  let _idbCache = null;
+
+  function openIdb() {
+    return new Promise((resolve) => {
+      try {
+        if (typeof indexedDB === "undefined") return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  function persistToIdb(data) {
+    _idbCache = data;
+    openIdb().then(db => {
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(data, "store_v22");
+      } catch (_) {}
+    });
+  }
+
+  function hydrateFromIdb() {
+    return openIdb().then(db => new Promise((resolve) => {
+      if (!db) return resolve(null);
+      try {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get("store_v22");
+        req.onsuccess = () => {
+          if (req.result && typeof req.result === "object") {
+            _idbCache = req.result;
+            resolve(req.result);
+          } else resolve(null);
+        };
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    }));
+  }
+
   function saveStore(data) {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (_) {}
+    persistToIdb(data);
+    try {
+      const json = JSON.stringify(data);
+      // Mirror to localStorage only when safely below typical 5 MB quota
+      if (json.length < 2800000) localStorage.setItem(LS_KEY, json);
+    } catch (_) {}
   }
 
   function normalizeQuestion(raw, modeKey, defGrade, defSubtes) {
@@ -139,18 +200,36 @@
     const items = [];
     const warnings = [];
 
-    // 1. JSON Array or .abbpack.json object
+    // 1. JSON Array, single-mode .abbpack.json, or ALL_MODES_MERGED.abbpack.json (multi-mode)
     if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
       try {
         const parsed = JSON.parse(trimmed);
+        // Support multi-mode { modes: { CPNS: [...], STAN: [...] } }
+        if (!Array.isArray(parsed) && parsed.modes && typeof parsed.modes === "object") {
+          const byMode = {};
+          Object.keys(parsed.modes).forEach(mk => {
+            if (!TARGET_MODES.some(m => m.key === mk)) return;
+            const list = Array.isArray(parsed.modes[mk]) ? parsed.modes[mk] : [];
+            byMode[mk] = [];
+            list.forEach((r, idx) => {
+              const nq = normalizeQuestion(r, mk, defGrade, defSubtes);
+              if (nq) {
+                items.push(nq);
+                byMode[mk].push(nq);
+                validateQualityGate(nq).forEach(w => warnings.push(`[${mk}] Soal #${idx + 1}: ${w}`));
+              }
+            });
+          });
+          return { items, byMode, warnings, modeUsed: "MULTI" };
+        }
         const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.questions) ? parsed.questions : []);
         const effMode = (!Array.isArray(parsed) && parsed.targetMode && TARGET_MODES.some(m => m.key === parsed.targetMode)) ? parsed.targetMode : modeKey;
         arr.forEach((r, idx) => {
-          const nq = normalizeQuestion(r, effMode, defGrade, defSubtes);
+          const qMode = (r && r.targetMode && TARGET_MODES.some(m => m.key === r.targetMode)) ? r.targetMode : effMode;
+          const nq = normalizeQuestion(r, qMode, defGrade, defSubtes);
           if (nq) {
             items.push(nq);
-            const ws = validateQualityGate(nq);
-            ws.forEach(w => warnings.push(`Soal #${idx + 1}: ${w}`));
+            validateQualityGate(nq).forEach(w => warnings.push(`Soal #${idx + 1}: ${w}`));
           } else {
             warnings.push(`Soal #${idx + 1}: gagal diparsing (minimal butuh 'soal' & 4 'opsi').`);
           }
@@ -161,12 +240,60 @@
       }
     }
 
-    // 2. Numbered text blocks (supports BOTH 4 options A–D AND 5 options A–E!)
-    const blocks = trimmed.split(/(?:^|\n)\s*\d+[\.\)]\s+/).map(b => b.trim()).filter(Boolean);
+    // 2. ABB-INDEX v1/v2 structured .txt blocks separated by ---
+    const isAbbIndexTxt = /(?:^|\n)\s*===\s*ABB-INDEX|\[ID:\s*[^\]]+\]|(?:^|\n)\s*SOAL\s*:/i.test(trimmed);
     const letterMap = { A: 0, B: 1, C: 2, D: 3, E: 4 };
+    if (isAbbIndexTxt) {
+      const hdrM = trimmed.match(/===\s*ABB-INDEX[^|\n]*\|\s*MODE:\s*([A-Z0-9_]+)/i);
+      const effMode = (hdrM && TARGET_MODES.some(m => m.key === hdrM[1].toUpperCase())) ? hdrM[1].toUpperCase() : modeKey;
+      const chunks = trimmed.split(/\n\s*---+\s*(?:\n|$)/).map(c => c.trim()).filter(Boolean);
+      chunks.forEach((blk, idx) => {
+        const cleanBlk = blk.replace(/^===.*===\s*/gm, "").trim();
+        if (!cleanBlk) return;
+        const m5 = cleanBlk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?:\n\s*E[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:KUNCI|JAWABAN|SKOR|BOBOT|TIPS|PEMBAHASAN|\[[A-Z_]+:)\s*|$)/i);
+        const m4 = !m5 ? cleanBlk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:KUNCI|JAWABAN|SKOR|BOBOT|TIPS|PEMBAHASAN|\[[A-Z_]+:)\s*|$)/i) : null;
+        const optMatch = m5 || m4;
+        if (!optMatch) return;
+        const soalM = cleanBlk.match(/(?:^|\n)\s*SOAL\s*:\s*([\s\S]*?)(?=\n\s*A[\.\)]\s+)/i);
+        const soalPart = (soalM ? soalM[1] : cleanBlk.slice(0, optMatch.index)).trim();
+        const opsi = m5
+          ? [optMatch[1], optMatch[2], optMatch[3], optMatch[4], optMatch[5]].map(s => s.trim())
+          : [optMatch[1], optMatch[2], optMatch[3], optMatch[4]].map(s => s.trim());
+        const idM = cleanBlk.match(/\[ID:\s*([^\]]+)\]/i);
+        const subM = cleanBlk.match(/\[SUBTES:\s*([^\]]+)\]/i);
+        const topM = cleanBlk.match(/\[TOPIK:\s*([^\]]+)\]/i);
+        const lvlM = cleanBlk.match(/\[LEVEL:\s*([^\]]+)\]/i);
+        const srcM = cleanBlk.match(/\[SUMBER:\s*([^\]]+)\]/i);
+        const bobotM = cleanBlk.match(/\[(?:BOBOT|SKOR):\s*([1-5](?:\s*,\s*[1-5]){3,4})\]/i);
+        const kunciM = cleanBlk.match(/(?:KUNCI|JAWABAN)\s*:\s*([A-E])/i);
+        const pembM = cleanBlk.match(/PEMBAHASAN\s*:\s*([\s\S]*?)(?=\n\s*(?:\[[A-Z_]+:|---+)|$)/i);
+        const kunci = kunciM ? (letterMap[kunciM[1].toUpperCase()] ?? 0) : 0;
+        const skorOpsi = bobotM ? bobotM[1].split(",").map(x => Number(x.trim())) : null;
+        const nq = normalizeQuestion({
+          id: idM ? idM[1].trim() : undefined,
+          soal: soalPart,
+          opsi,
+          kunci,
+          skorOpsi,
+          subtes: subM ? subM[1].trim() : defSubtes,
+          topik: topM ? topM[1].trim() : "Indeks ABB",
+          kesulitan: lvlM ? lvlM[1].trim() : "Sedang",
+          sumberReferensi: srcM ? srcM[1].trim() : "Indeks ABB Drive",
+          pembahasan: pembM ? pembM[1].trim() : "Sesuai kunci jawaban hasil impor."
+        }, effMode, defGrade, defSubtes);
+        if (nq) {
+          items.push(nq);
+          validateQualityGate(nq).forEach(w => warnings.push(`Soal #${idx + 1}: ${w}`));
+        }
+      });
+      return { items, warnings, modeUsed: effMode };
+    }
+
+    // 3. Numbered text blocks (supports BOTH 4 options A–D AND 5 options A–E!)
+    const blocks = trimmed.split(/(?:^|\n)\s*\d+[\.\)]\s+/).map(b => b.trim()).filter(Boolean);
     blocks.forEach((blk, idx) => {
-      const m5 = blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?:\n\s*E[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|Tips|Pembahasan|Subtes|Topik)\s*:|$)/i);
-      const m4 = !m5 ? blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|Tips|Pembahasan|Subtes|Topik)\s*:|$)/i) : null;
+      const m5 = blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?:\n\s*E[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|\[BOBOT|Tips|Pembahasan|Subtes|Topik)\s*:?|$)/i);
+      const m4 = !m5 ? blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|\[BOBOT|Tips|Pembahasan|Subtes|Topik)\s*:?|$)/i) : null;
       const optMatch = m5 || m4;
       if (!optMatch) {
         if (blk.length > 10) warnings.push(`Blok #${idx + 1}: tidak ditemukan pola opsi A–D / A–E.`);
@@ -177,7 +304,7 @@
         ? [optMatch[1], optMatch[2], optMatch[3], optMatch[4], optMatch[5]].map(s => s.trim())
         : [optMatch[1], optMatch[2], optMatch[3], optMatch[4]].map(s => s.trim());
       const kunciM = blk.match(/(?:Kunci|Jawaban)\s*:\s*([A-E])/i);
-      const skorM = blk.match(/Skor\s*:\s*([1-5](?:\s*,\s*[1-5]){3,4})/i);
+      const skorM = blk.match(/(?:Skor\s*:|\[BOBOT\s*:)\s*([1-5](?:\s*,\s*[1-5]){3,4})/i);
       const subM = blk.match(/Subtes\s*:\s*([^\n]+)/i);
       const topM = blk.match(/Topik\s*:\s*([^\n]+)/i);
       const tipM = blk.match(/Tips\s*:\s*([^\n]+)/i);
@@ -618,14 +745,65 @@
         if (st) { st.style.color = "var(--danger)"; st.textContent = `❌ ${res.error || "Tidak ada soal valid terdeteksi."}`; }
         return;
       }
-      const modeTarget = res.modeUsed || ui.mode;
+      const tokenize = (t) => new Set(String(t || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length > 2));
+      const jaccard = (a, b) => {
+        if (!a.size || !b.size) return 0;
+        let inter = 0;
+        for (const w of a) if (b.has(w)) inter++;
+        return inter / (a.size + b.size - inter);
+      };
+      const mergeIntoMode = (store, modeKey, incoming) => {
+        store[modeKey] = Array.isArray(store[modeKey]) ? store[modeKey] : [];
+        let added = 0, merged = 0, conflicts = 0;
+        for (const q of incoming) {
+          const qt = tokenize(q.soal);
+          let dupIdx = -1;
+          for (let i = 0; i < store[modeKey].length; i++) {
+            const ex = store[modeKey][i];
+            if (ex && (ex.id === q.id || jaccard(qt, tokenize(ex.soal)) >= 0.88)) { dupIdx = i; break; }
+          }
+          if (dupIdx === -1) {
+            store[modeKey].unshift(q);
+            added++;
+          } else {
+            const ex = store[modeKey][dupIdx];
+            const exKey = (ex.opsi && ex.opsi[ex.kunci]) || "";
+            const inKey = (q.opsi && q.opsi[q.kunci]) || "";
+            if (String(exKey).trim().toLowerCase() === String(inKey).trim().toLowerCase()) {
+              // Merge: keep richer explanation & combine sources
+              const bestExp = (q.pembahasan || "").length > (ex.pembahasan || "").length ? q.pembahasan : ex.pembahasan;
+              const srcSet = new Set([ex.sumberReferensi, q.sumberReferensi].filter(Boolean));
+              store[modeKey][dupIdx] = Object.assign({}, ex, { pembahasan: bestExp, bahas: bestExp, sumberReferensi: Array.from(srcSet).join("; ") });
+              merged++;
+            } else {
+              // Keep newer richer entry if current explanation is placeholder
+              if ((q.pembahasan || "").length > (ex.pembahasan || "").length + 20) {
+                store[modeKey][dupIdx] = q;
+              }
+              conflicts++;
+            }
+          }
+        }
+        return { added, merged, conflicts };
+      };
+
       const store = loadStore();
-      store[modeTarget] = Array.isArray(store[modeTarget]) ? store[modeTarget] : [];
-      store[modeTarget] = [...res.items, ...store[modeTarget]];
+      let tAdded = 0, tMerged = 0, tConf = 0;
+      if (res.modeUsed === "MULTI" && res.byMode) {
+        Object.keys(res.byMode).forEach(mk => {
+          const r = mergeIntoMode(store, mk, res.byMode[mk]);
+          tAdded += r.added; tMerged += r.merged; tConf += r.conflicts;
+        });
+      } else {
+        const r = mergeIntoMode(store, res.modeUsed || ui.mode, res.items);
+        tAdded += r.added; tMerged += r.merged; tConf += r.conflicts;
+      }
       saveStore(store);
       injectAllCustomQuestions();
-      if (st) { st.style.color = "var(--success)"; st.textContent = `✅ Berhasil mengimpor ${res.items.length} soal ke ${modeTarget}!`; }
-      if (typeof app !== "undefined" && app.showToast) app.showToast(`📥 ${res.items.length} soal ditambahkan ke ${modeTarget}!`);
+      const label = res.modeUsed === "MULTI" ? "semua mode" : (res.modeUsed || ui.mode);
+      const summary = `✅ ${tAdded} baru, ${tMerged} di-merge${tConf ? `, ${tConf} konflik ditinjau` : ""} → ${label} (IndexedDB).`;
+      if (st) { st.style.color = "var(--success)"; st.textContent = summary; }
+      if (typeof app !== "undefined" && app.showToast) app.showToast(`📥 ${summary}`);
     },
     deleteOne(modeKey, id, pfx) {
       const store = loadStore();
@@ -671,14 +849,22 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
+    },
+    hydrateFromIdb,
+    exportStoreSnapshot() { return loadStore(); }
   };
 
-  // Boot: inject existing custom questions & mount inside Pengaturan when DOM ready
+  // Boot: inject existing custom questions, hydrate IndexedDB async, & mount inside Pengaturan
   if (typeof document !== "undefined") {
     const boot = () => {
       try { injectAllCustomQuestions(); } catch (_) {}
       try { global.AbbQuestionStudio.mountSettingsWidget(); } catch (_) {}
+      hydrateFromIdb().then(data => {
+        if (data) {
+          try { injectAllCustomQuestions(); } catch (_) {}
+          try { global.AbbQuestionStudio.mountSettingsWidget(); } catch (_) {}
+        }
+      });
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();

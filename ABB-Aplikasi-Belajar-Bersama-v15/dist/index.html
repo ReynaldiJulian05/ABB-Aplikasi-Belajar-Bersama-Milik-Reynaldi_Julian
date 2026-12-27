@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v21 Modular + PWA)</title>
-  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk Jalur Sekolah (SD, SMP, SMA, UTBK-SNBT) serta SSCASN & 8 Sekolah Kedinasan. Dilengkapi 596 referensi IEEE terverifikasi, 10 Cheat Sheet A4, dan Universal Question Studio (14 mode)." />
+  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v22 Calm Pro + PWA)</title>
+  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk 14 jalur belajar (SD, SMP, SMA, UTBK-SNBT, SSCASN CPNS/PPPK, & 8 Sekolah Kedinasan). Dilengkapi 596 referensi IEEE, Generator Parametrik, 10 Cheat Sheet A4, dan Studio Soal IndexedDB." />
   <meta name="author" content="Reynaldi Julian" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#1d4ed8" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v21 Modular + PWA)" />
+  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v22 Calm Pro + PWA)" />
   <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, SMP, SMA, UTBK-SNBT, SSCASN CPNS/PPPK, dan 8 Sekolah Kedinasan dengan 596 daftar pustaka IEEE terverifikasi." />
   <meta property="og:url" content="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Crect x='10' y='14' width='20' height='36' rx='3' fill='%23f59e0b'/%3E%3Crect x='34' y='14' width='20' height='36' rx='3' fill='%23ffffff'/%3E%3Ctext x='32' y='40' font-family='Segoe UI,sans-serif' font-size='15' font-weight='900' text-anchor='middle' fill='%230f172a'%3EABB%3C/text%3E%3C/svg%3E" />
@@ -4632,6 +4632,586 @@ body.dark .cheatsheet-box-v21 {
 body.dark .uqs-opt-row {
   background: rgba(15, 23, 42, 0.5);
 }
+
+/* ============================================================================
+   ABB — Aplikasi Belajar Bersama v22.0 | 11-v22-calm-pro-shell.css
+   "ABB Calm Pro" Unified EdTech App Shell (100% Offline, Zero CDN)
+   Inspired by Khan Academy, Brilliant.org, Coursera & BelajarBro:
+   - Single persistent global sidebar (outside .abb-print-sheet -> print-safe)
+   - Horizontal sub-tabs inside CPNS & 8 Kedinasan dashboards (NO double sidebar)
+   - Slim 1-row frosted light/dark topbar (fixes legacy .brand/.toolbar mismatch)
+   - Clean calm surfaces, restrained #1d4ed8 accent, airy spacing, max-72ch reading
+   - Slide-over drawer + 4-tab bottom nav on mobile/iPad
+   ============================================================================ */
+
+:root {
+  --abb-sidebar-w: 248px;
+  --abb-sidebar-mini-w: 68px;
+  --abb-topbar-h: 58px;
+  --abb-calm-bg: #f8fafc;
+  --abb-calm-surface: #ffffff;
+  --abb-calm-subtle: #f1f5f9;
+  --abb-calm-border: #e2e8f0;
+  --abb-calm-text: #0f172a;
+  --abb-calm-muted: #475569;
+  --abb-calm-accent: #1d4ed8;
+  --abb-calm-accent-soft: #eff6ff;
+  --abb-calm-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+body.dark {
+  --abb-calm-bg: #0b1120;
+  --abb-calm-surface: #111827;
+  --abb-calm-subtle: #1e293b;
+  --abb-calm-border: rgba(148, 163, 184, 0.18);
+  --abb-calm-text: #f1f5f9;
+  --abb-calm-muted: #94a3b8;
+  --abb-calm-accent: #3b82f6;
+  --abb-calm-accent-soft: rgba(59, 130, 246, 0.14);
+  --abb-calm-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background: var(--abb-calm-bg) !important;
+  color: var(--abb-calm-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 1. SLIM 1-ROW FROSTED TOPBAR (Fixes .brand / .toolbar mismatch) --- */
+header.no-print {
+  height: var(--abb-topbar-h);
+  min-height: var(--abb-topbar-h);
+  padding: 0 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--abb-calm-text) !important;
+  border-bottom: 1px solid var(--abb-calm-border) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 260;
+}
+body.dark header.no-print {
+  background: rgba(17, 24, 39, 0.92) !important;
+  color: var(--abb-calm-text) !important;
+  border-bottom-color: var(--abb-calm-border) !important;
+}
+
+header.no-print .header-inner {
+  height: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-inline: 16px !important;
+  max-width: 100% !important;
+}
+
+header.no-print .brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  cursor: pointer;
+}
+header.no-print .brand > div {
+  min-width: 0;
+  overflow: hidden;
+}
+header.no-print .brand h1 {
+  margin: 0 !important;
+  font-size: 0.96rem !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.02em;
+  color: var(--abb-calm-text) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header.no-print .brand .brand-by {
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--abb-calm-muted) !important;
+}
+header.no-print .brand small {
+  display: none !important;
+}
+header.no-print .brand-logo-svg {
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+header.no-print .brand-badge {
+  font-size: 0.69rem !important;
+  padding: 2px 8px !important;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* Clean restrained toolbar buttons in light/dark topbar */
+header.no-print .toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex: 0 0 auto;
+  overflow: visible !important;
+}
+header.no-print .toolbar .btn-ghost {
+  background: var(--abb-calm-subtle) !important;
+  color: var(--abb-calm-text) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  backdrop-filter: none !important;
+  font-size: 0.8rem !important;
+  padding: 5px 10px !important;
+  min-height: 34px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+header.no-print .toolbar .btn-ghost:hover {
+  background: var(--abb-calm-accent-soft) !important;
+  border-color: rgba(29, 78, 216, 0.35) !important;
+  color: var(--abb-calm-accent) !important;
+}
+header.no-print .toolbar .btn-warning {
+  background: var(--abb-calm-accent-soft) !important;
+  color: var(--abb-calm-accent) !important;
+  border: 1px solid rgba(29, 78, 216, 0.25) !important;
+  font-weight: 700 !important;
+}
+header.no-print .font-ctrl-group {
+  background: var(--abb-calm-subtle) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+}
+header.no-print .font-ctrl-group .btn-ghost {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Sidebar Toggle Button inside header */
+.abb-v22-menu-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--abb-calm-border);
+  background: var(--abb-calm-surface);
+  color: var(--abb-calm-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 34px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.abb-v22-menu-btn:hover {
+  background: var(--abb-calm-subtle);
+  border-color: rgba(29, 78, 216, 0.35);
+}
+
+/* Header Utility Popover (holds Font Scale, Print Mode, Donation, PWA Install) */
+.abb-v22-util-wrap {
+  position: relative;
+}
+.abb-v22-util-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 228px;
+  background: var(--abb-calm-surface);
+  border: 1px solid var(--abb-calm-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  padding: 8px;
+  z-index: 500;
+  flex-direction: column;
+  gap: 4px;
+}
+.abb-v22-util-menu.open {
+  display: flex;
+}
+.abb-v22-util-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--abb-calm-text);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.abb-v22-util-item:hover {
+  background: var(--abb-calm-subtle);
+}
+
+/* --- 2. SINGLE PERSISTENT GLOBAL SIDEBAR (OUTSIDE .abb-print-sheet) --- */
+#abbGlobalSidebar {
+  position: fixed;
+  top: var(--abb-topbar-h);
+  left: 0;
+  bottom: 0;
+  width: var(--abb-sidebar-w);
+  background: var(--abb-calm-surface);
+  border-right: 1px solid var(--abb-calm-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 10px 24px;
+  z-index: 220;
+  transition: width 0.2s ease, transform 0.22s ease;
+  scrollbar-width: thin;
+}
+#abbGlobalSidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 215;
+}
+
+.abb-sb-group-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--abb-calm-muted);
+  padding: 12px 10px 5px;
+  white-space: nowrap;
+}
+.abb-sb-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--abb-calm-text);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.abb-sb-item:hover {
+  background: var(--abb-calm-subtle);
+}
+.abb-sb-item.is-active {
+  background: var(--abb-calm-accent-soft);
+  color: var(--abb-calm-accent);
+  font-weight: 700;
+}
+.abb-sb-ico {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--abb-calm-muted);
+}
+.abb-sb-item.is-active .abb-sb-ico {
+  color: var(--abb-calm-accent);
+}
+.abb-sb-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Desktop Sidebar Offset (applied cleanly to content wrappers outside sidebar) */
+@media (min-width: 1024px) {
+  body.abb-sb-ready nav.tabs,
+  body.abb-sb-ready #globalBreadcrumb,
+  body.abb-sb-ready .abb-print-sheet,
+  body.abb-sb-ready #abbWorkspaceOverlay,
+  body.abb-sb-ready #abbKedinasanOverlay {
+    margin-left: var(--abb-sidebar-w) !important;
+    width: calc(100% - var(--abb-sidebar-w)) !important;
+    transition: margin-left 0.2s ease, width 0.2s ease;
+  }
+  body.abb-sb-collapsed #abbGlobalSidebar {
+    width: var(--abb-sidebar-mini-w);
+    padding-inline: 8px;
+  }
+  body.abb-sb-collapsed .abb-sb-group-title,
+  body.abb-sb-collapsed .abb-sb-label {
+    display: none;
+  }
+  body.abb-sb-collapsed .abb-sb-item {
+    justify-content: center;
+    padding: 9px 0;
+  }
+  body.abb-sb-ready.abb-sb-collapsed nav.tabs,
+  body.abb-sb-ready.abb-sb-collapsed #globalBreadcrumb,
+  body.abb-sb-ready.abb-sb-collapsed .abb-print-sheet,
+  body.abb-sb-ready.abb-sb-collapsed #abbWorkspaceOverlay,
+  body.abb-sb-ready.abb-sb-collapsed #abbKedinasanOverlay {
+    margin-left: var(--abb-sidebar-mini-w) !important;
+    width: calc(100% - var(--abb-sidebar-mini-w)) !important;
+  }
+
+  /* Exam Focus Mode automatically hides sidebar for distraction-free Try-Out */
+  body.abb-exam-focus #abbGlobalSidebar {
+    transform: translateX(-100%);
+  }
+  body.abb-sb-ready.abb-exam-focus nav.tabs,
+  body.abb-sb-ready.abb-exam-focus #globalBreadcrumb,
+  body.abb-sb-ready.abb-exam-focus .abb-print-sheet {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  /* --- CRITICAL ANTI-DOUBLE-SIDEBAR FIX ---
+     Turn ALL CPNS & 8 Kedinasan internal .abb-ws-sidebar into clean horizontal sub-tabs! */
+  .abb-ws-shell,
+  #abbWorkspaceOverlay .abb-ws-shell,
+  #abbKedinasanOverlay .abb-ws-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+    padding: 4px 0 36px !important;
+    grid-template-columns: none !important;
+  }
+  .abb-ws-sidebar,
+  #abbWorkspaceOverlay .abb-ws-sidebar,
+  #abbKedinasanOverlay .abb-ws-sidebar {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    padding: 8px 10px !important;
+    background: var(--abb-calm-surface) !important;
+    border: 1px solid var(--abb-calm-border) !important;
+    border-top-width: 1px !important;
+    border-radius: 12px !important;
+    box-shadow: var(--abb-calm-shadow) !important;
+    scrollbar-width: thin;
+  }
+  .abb-ws-sidebar > *,
+  #abbWorkspaceOverlay .abb-ws-sidebar > *,
+  #abbKedinasanOverlay .abb-ws-sidebar > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+  .abb-ws-sidebar hr,
+  .abb-ws-sidebar .abb-ws-side-divider,
+  #abbWorkspaceOverlay .abb-ws-sidebar hr,
+  #abbKedinasanOverlay .abb-ws-sidebar hr {
+    display: none !important;
+  }
+  .abb-ws-sidebar button,
+  .abb-ws-sidebar .abb-ws-nav-btn,
+  #abbWorkspaceOverlay .abb-ws-sidebar .abb-ws-nav-btn,
+  #abbKedinasanOverlay .abb-ws-sidebar .abb-ws-nav-btn {
+    padding: 7px 12px !important;
+    font-size: 0.82rem !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  /* Constrain overly wide centered reading canvas for calm desktop proportions */
+  main {
+    max-width: 1360px !important;
+    margin: 0 auto !important;
+    padding: 20px 28px 44px !important;
+  }
+}
+
+/* --- 3. CALM PRO HOMEPAGE & CARD DE-NOISING --- */
+.hero-card-v19 {
+  background: var(--abb-calm-surface) !important;
+  color: var(--abb-calm-text) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  box-shadow: var(--abb-calm-shadow) !important;
+  border-radius: 16px !important;
+  padding: 22px 26px !important;
+}
+.hero-card-v19::after {
+  display: none !important;
+}
+.hero-card-v19 h2 {
+  color: var(--abb-calm-text) !important;
+  letter-spacing: -0.025em !important;
+  font-size: clamp(1.3rem, 2.2vw, 1.72rem) !important;
+  line-height: 1.25 !important;
+}
+.hero-card-v19 p {
+  color: var(--abb-calm-muted) !important;
+  max-width: 68ch;
+}
+.hero-stat-chip {
+  background: var(--abb-calm-subtle) !important;
+  color: var(--abb-calm-text) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+}
+
+.anti-resale-banner {
+  background: var(--abb-calm-subtle) !important;
+  color: var(--abb-calm-muted) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  border-left: 3px solid var(--abb-calm-accent) !important;
+  font-size: 0.81rem !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+}
+
+/* Strip garish rainbow top borders & flatten nested mode cards */
+.mode-card {
+  background: var(--abb-calm-surface) !important;
+  border: 1px solid var(--abb-calm-border) !important;
+  border-top-width: 1px !important;
+  border-top-color: var(--abb-calm-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--abb-calm-shadow) !important;
+  padding: 18px !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+}
+.mode-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.35) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+}
+.mode-card > div > div[style*="border:1px solid var(--border)"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 8px 0 0 !important;
+}
+.card {
+  background: var(--abb-calm-surface);
+  border: 1px solid var(--abb-calm-border);
+  border-radius: 14px;
+  box-shadow: var(--abb-calm-shadow);
+}
+
+/* Comfortable reading measure for question stems & explanations */
+.q-text,
+.explanation-box,
+.abb-exp5-layer {
+  max-width: 78ch;
+  line-height: 1.65;
+}
+
+/* --- 4. MOBILE & IPAD (< 1024px) DRAWER + BOTTOM NAV --- */
+#abbMobileBottomNav {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  #abbGlobalSidebar {
+    transform: translateX(-100%);
+    width: min(286px, 84vw);
+    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.25);
+  }
+  body.abb-drawer-open #abbGlobalSidebar {
+    transform: translateX(0);
+  }
+  body.abb-drawer-open #abbGlobalSidebarBackdrop {
+    display: block;
+  }
+  header.no-print .header-inner {
+    flex-direction: row !important;
+    padding-inline: 10px !important;
+    gap: 8px !important;
+  }
+  header.no-print .brand .brand-by,
+  header.no-print .brand-badge {
+    display: none !important;
+  }
+  header.no-print .brand h1 {
+    font-size: 0.88rem !important;
+  }
+  /* Hide secondary toolbar items on mobile; they live in the Utilitas menu */
+  header.no-print .toolbar .abb-hide-mobile {
+    display: none !important;
+  }
+  main {
+    padding: 12px 12px 76px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #abbMobileBottomNav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 250;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--abb-calm-border);
+    backdrop-filter: blur(10px);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  body.dark #abbMobileBottomNav {
+    background: rgba(17, 24, 39, 0.96);
+  }
+  .abb-bnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: var(--abb-calm-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .abb-bnav-btn.is-active {
+    color: var(--abb-calm-accent);
+  }
+  body.abb-exam-focus #abbMobileBottomNav {
+    display: none !important;
+  }
+}
+
+/* --- 5. PRINT PROTECTION (0% REGRESSION ON AbbPrint / A4 CHEAT SHEET) --- */
+@media print {
+  #abbGlobalSidebar,
+  #abbGlobalSidebarBackdrop,
+  #abbMobileBottomNav,
+  .abb-v22-menu-btn,
+  .abb-v22-util-wrap {
+    display: none !important;
+  }
+  body.abb-sb-ready nav.tabs,
+  body.abb-sb-ready #globalBreadcrumb,
+  body.abb-sb-ready .abb-print-sheet {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
   </style>
 </head>
 <body>
@@ -4777,7 +5357,7 @@ body.dark .uqs-opt-row {
     <!-- Hero 2 Kolom Modern + Ilustrasi SVG Orisinal (100% Offline) -->
     <div class="hero-card-v19">
       <div style="position:relative;z-index:1;">
-        <span class="badge" style="background:#f59e0b; color:#0f172a; margin-bottom:8px;">PLATFORM BELAJAR MANDIRI 100% GRATIS &amp; OFFLINE &bull; v20</span>
+        <span class="badge" style="background:#dbeafe; color:#1e40af; margin-bottom:8px;">PLATFORM BELAJAR MANDIRI 100% GRATIS &amp; OFFLINE &bull; v22 CALM PRO</span>
         <h2>Belajar Mandiri SD, SMP, SMA, UTBK-SNBT, SSCASN &amp; 8 Kedinasan</h2>
         <p>
           Semua jalur belajar tertata dalam <strong>1 beranda terpadu</strong> — lengkap <strong>Mode Belajar Question-First + Coretan Digital</strong>, <strong>64 Modul Materi Kedinasan</strong>, <strong>Try-Out CAT Ber-Timer</strong>, <strong>Flashcard &amp; Cheat Sheet A4</strong>, serta <strong>596 Daftar Pustaka IEEE Terverifikasi</strong>.
@@ -13510,7 +14090,7 @@ const app = {
       document.getElementById("libraryStanWrap").style.display = "none";
       document.getElementById("librarySnbtWrap").style.display = "none";
       const genBtn = document.getElementById("btnGenExtra");
-      if (genBtn) genBtn.style.display = "none";
+      if (genBtn) genBtn.style.display = "inline-flex";
       const subLabelMap = {
         KPAM: "KPAM — Kepamongprajaan & Etika Pemerintahan",
         PEMDA: "PEMDA — Pemerintahan Daerah & Adminduk",
@@ -13624,12 +14204,31 @@ const app = {
       this.cpnsPool.unshift(...batch);
       if (targetSub !== "BARU_2026") document.getElementById("studySubtes").value = targetSub;
       this.applyStudyFilters();
+    } else if (this.activeMode === "PPPK") {
+      if (typeof window !== "undefined" && window.KedinasanParametricGen) {
+        const batch = window.KedinasanParametricGen.generateByMode("PPPK", sub, 5);
+        this.pppkPool = this.pppkPool || [];
+        this.pppkPool.unshift(...batch);
+        this.applyStudyFilters();
+      }
     } else if (this.activeMode === "STAN") {
       const targetSub = ["TWK", "TIU", "TKP", "TPA", "TBI"].includes(sub) ? sub : "TIU";
       const batch = QuestionGenerator.generateBySubtes(targetSub, 5, "STAN").map(q => this.shuffleQuestionOptions(q));
       this.stanPool.unshift(...batch);
       document.getElementById("studySubtes").value = targetSub;
       this.applyStudyFilters();
+    } else if (String(this.activeMode || "").startsWith("KED_")) {
+      const pool = this.getCurrentPool();
+      let batch = [];
+      if (["TWK", "TIU", "TKP"].includes(sub) && typeof QuestionGenerator !== "undefined") {
+        batch = QuestionGenerator.generateBySubtes(sub, 5, "STAN").map(q => this.shuffleQuestionOptions(q));
+      } else if (typeof window !== "undefined" && window.KedinasanParametricGen) {
+        batch = window.KedinasanParametricGen.generateByMode(this.activeMode, sub, 5);
+      }
+      if (batch.length && Array.isArray(pool)) {
+        pool.unshift(...batch);
+        this.applyStudyFilters();
+      }
     } else if (this.activeMode === "SNBT") {
       const targetSub = ["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"].includes(sub) ? sub : "ALL";
       const batch = SnbtQuestionGenerator.generateBySubtes(targetSub, 5).map(q => this.shuffleQuestionOptions(q));
@@ -13657,6 +14256,23 @@ const app = {
       }
       return true;
     });
+
+    // Smart Non-Repeating Queue: prioritaskan soal belum dijawab -> pernah salah -> sisanya
+    if (prog && prog.answers && list.length > 1) {
+      const unanswered = [];
+      const wrongPrev = [];
+      const mastered = [];
+      for (const q of list) {
+        const a = prog.answers[q.id];
+        if (a === undefined) unanswered.push(q);
+        else {
+          const isOk = (q.subtes === "TKP" && Array.isArray(q.skorOpsi)) ? q.skorOpsi[a] === 5 : a === q.kunci;
+          if (!isOk) wrongPrev.push(q);
+          else mastered.push(q);
+        }
+      }
+      list = [...unanswered, ...wrongPrev, ...mastered];
+    }
 
     if (setSize !== "ALL") {
       const n = parseInt(setSize, 10);
@@ -13821,9 +14437,21 @@ const app = {
       if (loadFresh) this.cpnsPool.unshift(...QuestionGenerator.generateBySubtes("BARU_2026", 5, "CPNS").map(q => this.shuffleQuestionOptions(q)));
     } else if (this.activeMode === "PPPK") {
       this.pppkPool = this.shuffleArray(this.pppkPool).map(q => this.shuffleQuestionOptions(q));
+      if (loadFresh && typeof window !== "undefined" && window.KedinasanParametricGen) {
+        this.pppkPool.unshift(...window.KedinasanParametricGen.generateByMode("PPPK", "ALL", 5));
+      }
     } else if (this.activeMode === "STAN") {
       this.stanPool = this.shuffleArray(this.stanPool).map(q => this.shuffleQuestionOptions(q));
       if (loadFresh) this.stanPool.unshift(...QuestionGenerator.generateBatch(5).map(q => this.shuffleQuestionOptions(q)));
+    } else if (String(this.activeMode || "").startsWith("KED_")) {
+      const pool = this.getCurrentPool();
+      if (Array.isArray(pool)) {
+        const shuffled = this.shuffleArray(pool).map(q => this.shuffleQuestionOptions(q));
+        pool.splice(0, pool.length, ...shuffled);
+        if (loadFresh && typeof window !== "undefined" && window.KedinasanParametricGen) {
+          pool.unshift(...window.KedinasanParametricGen.generateByMode(this.activeMode, "ALL", 5));
+        }
+      }
     } else {
       this.snbtPool = this.shuffleArray(this.snbtPool).map(q => this.shuffleQuestionOptions(q));
       if (loadFresh) this.snbtPool.unshift(...SnbtQuestionGenerator.generateBySubtes("ALL", 7).map(q => this.shuffleQuestionOptions(q)));
@@ -36584,6 +37212,14 @@ Simpulan yang PASTI BENAR adalah...`,
     let data = {};
     try { data = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (_) { data = {}; }
     if (typeof data !== "object" || Array.isArray(data)) data = {};
+    // Merge with IndexedDB in-memory cache if hydrated
+    if (_idbCache && typeof _idbCache === "object") {
+      Object.keys(_idbCache).forEach(mk => {
+        if (Array.isArray(_idbCache[mk]) && _idbCache[mk].length >= (data[mk]?.length || 0)) {
+          data[mk] = _idbCache[mk];
+        }
+      });
+    }
     // One-time migration from legacy custom_questions_stan / custom_questions_snbt
     let migrated = false;
     Object.keys(LEGACY_KEYS).forEach(mKey => {
@@ -36610,8 +37246,61 @@ Simpulan yang PASTI BENAR adalah...`,
     return data;
   }
 
+  // IndexedDB non-blocking storage for large personal question indexes (10.000+ Qs)
+  const IDB_NAME = "abb_question_index_db";
+  const IDB_STORE = "custom_banks";
+  let _idbCache = null;
+
+  function openIdb() {
+    return new Promise((resolve) => {
+      try {
+        if (typeof indexedDB === "undefined") return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  function persistToIdb(data) {
+    _idbCache = data;
+    openIdb().then(db => {
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(data, "store_v22");
+      } catch (_) {}
+    });
+  }
+
+  function hydrateFromIdb() {
+    return openIdb().then(db => new Promise((resolve) => {
+      if (!db) return resolve(null);
+      try {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get("store_v22");
+        req.onsuccess = () => {
+          if (req.result && typeof req.result === "object") {
+            _idbCache = req.result;
+            resolve(req.result);
+          } else resolve(null);
+        };
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    }));
+  }
+
   function saveStore(data) {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (_) {}
+    persistToIdb(data);
+    try {
+      const json = JSON.stringify(data);
+      // Mirror to localStorage only when safely below typical 5 MB quota
+      if (json.length < 2800000) localStorage.setItem(LS_KEY, json);
+    } catch (_) {}
   }
 
   function normalizeQuestion(raw, modeKey, defGrade, defSubtes) {
@@ -36679,18 +37368,36 @@ Simpulan yang PASTI BENAR adalah...`,
     const items = [];
     const warnings = [];
 
-    // 1. JSON Array or .abbpack.json object
+    // 1. JSON Array, single-mode .abbpack.json, or ALL_MODES_MERGED.abbpack.json (multi-mode)
     if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
       try {
         const parsed = JSON.parse(trimmed);
+        // Support multi-mode { modes: { CPNS: [...], STAN: [...] } }
+        if (!Array.isArray(parsed) && parsed.modes && typeof parsed.modes === "object") {
+          const byMode = {};
+          Object.keys(parsed.modes).forEach(mk => {
+            if (!TARGET_MODES.some(m => m.key === mk)) return;
+            const list = Array.isArray(parsed.modes[mk]) ? parsed.modes[mk] : [];
+            byMode[mk] = [];
+            list.forEach((r, idx) => {
+              const nq = normalizeQuestion(r, mk, defGrade, defSubtes);
+              if (nq) {
+                items.push(nq);
+                byMode[mk].push(nq);
+                validateQualityGate(nq).forEach(w => warnings.push(`[${mk}] Soal #${idx + 1}: ${w}`));
+              }
+            });
+          });
+          return { items, byMode, warnings, modeUsed: "MULTI" };
+        }
         const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.questions) ? parsed.questions : []);
         const effMode = (!Array.isArray(parsed) && parsed.targetMode && TARGET_MODES.some(m => m.key === parsed.targetMode)) ? parsed.targetMode : modeKey;
         arr.forEach((r, idx) => {
-          const nq = normalizeQuestion(r, effMode, defGrade, defSubtes);
+          const qMode = (r && r.targetMode && TARGET_MODES.some(m => m.key === r.targetMode)) ? r.targetMode : effMode;
+          const nq = normalizeQuestion(r, qMode, defGrade, defSubtes);
           if (nq) {
             items.push(nq);
-            const ws = validateQualityGate(nq);
-            ws.forEach(w => warnings.push(`Soal #${idx + 1}: ${w}`));
+            validateQualityGate(nq).forEach(w => warnings.push(`Soal #${idx + 1}: ${w}`));
           } else {
             warnings.push(`Soal #${idx + 1}: gagal diparsing (minimal butuh 'soal' & 4 'opsi').`);
           }
@@ -36701,12 +37408,60 @@ Simpulan yang PASTI BENAR adalah...`,
       }
     }
 
-    // 2. Numbered text blocks (supports BOTH 4 options A–D AND 5 options A–E!)
-    const blocks = trimmed.split(/(?:^|\n)\s*\d+[\.\)]\s+/).map(b => b.trim()).filter(Boolean);
+    // 2. ABB-INDEX v1/v2 structured .txt blocks separated by ---
+    const isAbbIndexTxt = /(?:^|\n)\s*===\s*ABB-INDEX|\[ID:\s*[^\]]+\]|(?:^|\n)\s*SOAL\s*:/i.test(trimmed);
     const letterMap = { A: 0, B: 1, C: 2, D: 3, E: 4 };
+    if (isAbbIndexTxt) {
+      const hdrM = trimmed.match(/===\s*ABB-INDEX[^|\n]*\|\s*MODE:\s*([A-Z0-9_]+)/i);
+      const effMode = (hdrM && TARGET_MODES.some(m => m.key === hdrM[1].toUpperCase())) ? hdrM[1].toUpperCase() : modeKey;
+      const chunks = trimmed.split(/\n\s*---+\s*(?:\n|$)/).map(c => c.trim()).filter(Boolean);
+      chunks.forEach((blk, idx) => {
+        const cleanBlk = blk.replace(/^===.*===\s*/gm, "").trim();
+        if (!cleanBlk) return;
+        const m5 = cleanBlk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?:\n\s*E[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:KUNCI|JAWABAN|SKOR|BOBOT|TIPS|PEMBAHASAN|\[[A-Z_]+:)\s*|$)/i);
+        const m4 = !m5 ? cleanBlk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:KUNCI|JAWABAN|SKOR|BOBOT|TIPS|PEMBAHASAN|\[[A-Z_]+:)\s*|$)/i) : null;
+        const optMatch = m5 || m4;
+        if (!optMatch) return;
+        const soalM = cleanBlk.match(/(?:^|\n)\s*SOAL\s*:\s*([\s\S]*?)(?=\n\s*A[\.\)]\s+)/i);
+        const soalPart = (soalM ? soalM[1] : cleanBlk.slice(0, optMatch.index)).trim();
+        const opsi = m5
+          ? [optMatch[1], optMatch[2], optMatch[3], optMatch[4], optMatch[5]].map(s => s.trim())
+          : [optMatch[1], optMatch[2], optMatch[3], optMatch[4]].map(s => s.trim());
+        const idM = cleanBlk.match(/\[ID:\s*([^\]]+)\]/i);
+        const subM = cleanBlk.match(/\[SUBTES:\s*([^\]]+)\]/i);
+        const topM = cleanBlk.match(/\[TOPIK:\s*([^\]]+)\]/i);
+        const lvlM = cleanBlk.match(/\[LEVEL:\s*([^\]]+)\]/i);
+        const srcM = cleanBlk.match(/\[SUMBER:\s*([^\]]+)\]/i);
+        const bobotM = cleanBlk.match(/\[(?:BOBOT|SKOR):\s*([1-5](?:\s*,\s*[1-5]){3,4})\]/i);
+        const kunciM = cleanBlk.match(/(?:KUNCI|JAWABAN)\s*:\s*([A-E])/i);
+        const pembM = cleanBlk.match(/PEMBAHASAN\s*:\s*([\s\S]*?)(?=\n\s*(?:\[[A-Z_]+:|---+)|$)/i);
+        const kunci = kunciM ? (letterMap[kunciM[1].toUpperCase()] ?? 0) : 0;
+        const skorOpsi = bobotM ? bobotM[1].split(",").map(x => Number(x.trim())) : null;
+        const nq = normalizeQuestion({
+          id: idM ? idM[1].trim() : undefined,
+          soal: soalPart,
+          opsi,
+          kunci,
+          skorOpsi,
+          subtes: subM ? subM[1].trim() : defSubtes,
+          topik: topM ? topM[1].trim() : "Indeks ABB",
+          kesulitan: lvlM ? lvlM[1].trim() : "Sedang",
+          sumberReferensi: srcM ? srcM[1].trim() : "Indeks ABB Drive",
+          pembahasan: pembM ? pembM[1].trim() : "Sesuai kunci jawaban hasil impor."
+        }, effMode, defGrade, defSubtes);
+        if (nq) {
+          items.push(nq);
+          validateQualityGate(nq).forEach(w => warnings.push(`Soal #${idx + 1}: ${w}`));
+        }
+      });
+      return { items, warnings, modeUsed: effMode };
+    }
+
+    // 3. Numbered text blocks (supports BOTH 4 options A–D AND 5 options A–E!)
+    const blocks = trimmed.split(/(?:^|\n)\s*\d+[\.\)]\s+/).map(b => b.trim()).filter(Boolean);
     blocks.forEach((blk, idx) => {
-      const m5 = blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?:\n\s*E[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|Tips|Pembahasan|Subtes|Topik)\s*:|$)/i);
-      const m4 = !m5 ? blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|Tips|Pembahasan|Subtes|Topik)\s*:|$)/i) : null;
+      const m5 = blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?:\n\s*E[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|\[BOBOT|Tips|Pembahasan|Subtes|Topik)\s*:?|$)/i);
+      const m4 = !m5 ? blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|\[BOBOT|Tips|Pembahasan|Subtes|Topik)\s*:?|$)/i) : null;
       const optMatch = m5 || m4;
       if (!optMatch) {
         if (blk.length > 10) warnings.push(`Blok #${idx + 1}: tidak ditemukan pola opsi A–D / A–E.`);
@@ -36717,7 +37472,7 @@ Simpulan yang PASTI BENAR adalah...`,
         ? [optMatch[1], optMatch[2], optMatch[3], optMatch[4], optMatch[5]].map(s => s.trim())
         : [optMatch[1], optMatch[2], optMatch[3], optMatch[4]].map(s => s.trim());
       const kunciM = blk.match(/(?:Kunci|Jawaban)\s*:\s*([A-E])/i);
-      const skorM = blk.match(/Skor\s*:\s*([1-5](?:\s*,\s*[1-5]){3,4})/i);
+      const skorM = blk.match(/(?:Skor\s*:|\[BOBOT\s*:)\s*([1-5](?:\s*,\s*[1-5]){3,4})/i);
       const subM = blk.match(/Subtes\s*:\s*([^\n]+)/i);
       const topM = blk.match(/Topik\s*:\s*([^\n]+)/i);
       const tipM = blk.match(/Tips\s*:\s*([^\n]+)/i);
@@ -37158,14 +37913,65 @@ Simpulan yang PASTI BENAR adalah...`,
         if (st) { st.style.color = "var(--danger)"; st.textContent = `❌ ${res.error || "Tidak ada soal valid terdeteksi."}`; }
         return;
       }
-      const modeTarget = res.modeUsed || ui.mode;
+      const tokenize = (t) => new Set(String(t || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length > 2));
+      const jaccard = (a, b) => {
+        if (!a.size || !b.size) return 0;
+        let inter = 0;
+        for (const w of a) if (b.has(w)) inter++;
+        return inter / (a.size + b.size - inter);
+      };
+      const mergeIntoMode = (store, modeKey, incoming) => {
+        store[modeKey] = Array.isArray(store[modeKey]) ? store[modeKey] : [];
+        let added = 0, merged = 0, conflicts = 0;
+        for (const q of incoming) {
+          const qt = tokenize(q.soal);
+          let dupIdx = -1;
+          for (let i = 0; i < store[modeKey].length; i++) {
+            const ex = store[modeKey][i];
+            if (ex && (ex.id === q.id || jaccard(qt, tokenize(ex.soal)) >= 0.88)) { dupIdx = i; break; }
+          }
+          if (dupIdx === -1) {
+            store[modeKey].unshift(q);
+            added++;
+          } else {
+            const ex = store[modeKey][dupIdx];
+            const exKey = (ex.opsi && ex.opsi[ex.kunci]) || "";
+            const inKey = (q.opsi && q.opsi[q.kunci]) || "";
+            if (String(exKey).trim().toLowerCase() === String(inKey).trim().toLowerCase()) {
+              // Merge: keep richer explanation & combine sources
+              const bestExp = (q.pembahasan || "").length > (ex.pembahasan || "").length ? q.pembahasan : ex.pembahasan;
+              const srcSet = new Set([ex.sumberReferensi, q.sumberReferensi].filter(Boolean));
+              store[modeKey][dupIdx] = Object.assign({}, ex, { pembahasan: bestExp, bahas: bestExp, sumberReferensi: Array.from(srcSet).join("; ") });
+              merged++;
+            } else {
+              // Keep newer richer entry if current explanation is placeholder
+              if ((q.pembahasan || "").length > (ex.pembahasan || "").length + 20) {
+                store[modeKey][dupIdx] = q;
+              }
+              conflicts++;
+            }
+          }
+        }
+        return { added, merged, conflicts };
+      };
+
       const store = loadStore();
-      store[modeTarget] = Array.isArray(store[modeTarget]) ? store[modeTarget] : [];
-      store[modeTarget] = [...res.items, ...store[modeTarget]];
+      let tAdded = 0, tMerged = 0, tConf = 0;
+      if (res.modeUsed === "MULTI" && res.byMode) {
+        Object.keys(res.byMode).forEach(mk => {
+          const r = mergeIntoMode(store, mk, res.byMode[mk]);
+          tAdded += r.added; tMerged += r.merged; tConf += r.conflicts;
+        });
+      } else {
+        const r = mergeIntoMode(store, res.modeUsed || ui.mode, res.items);
+        tAdded += r.added; tMerged += r.merged; tConf += r.conflicts;
+      }
       saveStore(store);
       injectAllCustomQuestions();
-      if (st) { st.style.color = "var(--success)"; st.textContent = `✅ Berhasil mengimpor ${res.items.length} soal ke ${modeTarget}!`; }
-      if (typeof app !== "undefined" && app.showToast) app.showToast(`📥 ${res.items.length} soal ditambahkan ke ${modeTarget}!`);
+      const label = res.modeUsed === "MULTI" ? "semua mode" : (res.modeUsed || ui.mode);
+      const summary = `✅ ${tAdded} baru, ${tMerged} di-merge${tConf ? `, ${tConf} konflik ditinjau` : ""} → ${label} (IndexedDB).`;
+      if (st) { st.style.color = "var(--success)"; st.textContent = summary; }
+      if (typeof app !== "undefined" && app.showToast) app.showToast(`📥 ${summary}`);
     },
     deleteOne(modeKey, id, pfx) {
       const store = loadStore();
@@ -37211,17 +38017,1448 @@ Simpulan yang PASTI BENAR adalah...`,
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
+    },
+    hydrateFromIdb,
+    exportStoreSnapshot() { return loadStore(); }
   };
 
-  // Boot: inject existing custom questions & mount inside Pengaturan when DOM ready
+  // Boot: inject existing custom questions, hydrate IndexedDB async, & mount inside Pengaturan
   if (typeof document !== "undefined") {
     const boot = () => {
       try { injectAllCustomQuestions(); } catch (_) {}
       try { global.AbbQuestionStudio.mountSettingsWidget(); } catch (_) {}
+      hydrateFromIdb().then(data => {
+        if (data) {
+          try { injectAllCustomQuestions(); } catch (_) {}
+          try { global.AbbQuestionStudio.mountSettingsWidget(); } catch (_) {}
+        }
+      });
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ABB — Aplikasi Belajar Bersama v22.0 | by Reynaldi Julian | src/js/45-kedinasan-parametric-gen.js */
+/* ============================================================================
+   MESIN GENERATOR SOAL PARAMETRIK — 7 SEKOLAH KEDINASAN & PPPK (100% OFFLINE)
+   - Menghasilkan soal dinamis dengan angka, parameter, & variasi kasus baru
+     setiap kali tombol "+5 Soal Baru" diklik atau putaran di-reset.
+   - Seluruh pembahasan bebas menyebut huruf opsi A-E (tahan-acak SE BKN 08/2023).
+   - Mendukung bobot skor 4-3-2-1 untuk PPPK.
+   ============================================================================ */
+(function initKedinasanParametricGen(global) {
+  "use strict";
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function uid(prefix) {
+    return `${prefix}-${Date.now()}-${randInt(1000, 99999)}`;
+  }
+
+  function gcd(a, b) {
+    let x = Math.abs(a), y = Math.abs(b);
+    while (y) { const t = y; y = x % y; x = t; }
+    return x;
+  }
+
+  function buildNumericOptions(correct, stepCandidates, formatter = (v) => String(v)) {
+    const correctStr = formatter(correct);
+    const set = new Set([correctStr]);
+    const shuffledSteps = shuffle(stepCandidates);
+    for (const s of shuffledSteps) {
+      if (set.size >= 5) break;
+      const cand = formatter(correct + s);
+      if (cand !== correctStr) set.add(cand);
+    }
+    let k = 1;
+    while (set.size < 5) {
+      const cand = formatter(correct + k * (stepCandidates[0] || 2));
+      if (cand !== correctStr) set.add(cand);
+      k++;
+    }
+    const opsi = shuffle(Array.from(set));
+    return { opsi, kunci: opsi.indexOf(correctStr) };
+  }
+
+  function buildMcqFromFacts(correctItem, pool, makeQuestionText, getOptionText, meta) {
+    const others = shuffle(pool.filter(x => getOptionText(x) !== getOptionText(correctItem))).slice(0, 4);
+    const rawOpts = shuffle([correctItem, ...others]).map(getOptionText);
+    const kunci = rawOpts.indexOf(getOptionText(correctItem));
+    return {
+      id: uid(meta.prefix),
+      tracks: [meta.modeKey],
+      subtes: meta.subtes,
+      aspek: meta.aspek,
+      topik: meta.topik,
+      kesulitan: meta.kesulitan || "Sedang",
+      soal: makeQuestionText(correctItem),
+      opsi: rawOpts,
+      kunci,
+      tips: meta.tips || "Pahami konsep inti regulasi atau rumus sebelum memilih jawaban.",
+      pembahasan: meta.makeExp(correctItem),
+      sumberReferensi: meta.ref,
+      isParametric: true
+    };
+  }
+
+  /* ===================== 1. POLSTAT STIS (KED_STIS) ===================== */
+  function genStis() {
+    const kind = randInt(1, 5);
+    if (kind === 1) {
+      // Kombinatorika / Peluang pengambilan bola
+      const m = randInt(3, 6);
+      const b = randInt(2, 5);
+      const total = m + b;
+      const num = m * (m - 1);
+      const den = total * (total - 1);
+      const g = gcd(num, den);
+      const cNum = num / g;
+      const cDen = den / g;
+      const correctStr = `${cNum}/${cDen}`;
+      const distractors = [
+        `${m}/${total}`,
+        `${b * (b - 1) / gcd(b * (b - 1), den)}/${den / gcd(b * (b - 1), den)}`,
+        `${(m * b) / gcd(m * b, den / 2)}/${(den / 2) / gcd(m * b, den / 2)}`,
+        `${Math.min(cNum + 1, cDen - 1)}/${cDen}`
+      ];
+      const set = new Set([correctStr]);
+      for (const d of distractors) if (set.size < 5 && d !== correctStr) set.add(d);
+      let extra = 1;
+      while (set.size < 5) { set.add(`${cNum}/${cDen + extra}`); extra++; }
+      const opsi = shuffle(Array.from(set));
+      return {
+        id: uid("GEN-STIS-PEL"),
+        tracks: ["KED_STIS"],
+        subtes: "STAT",
+        aspek: "Teori Peluang Tanpa Pengembalian",
+        topik: "Peluang Bersyarat Pengambilan Bola",
+        kesulitan: "Sedang",
+        soal: `Sebuah kotak berisi ${m} bola merah dan ${b} bola biru. Jika diambil 2 bola secara acak berturut-turut tanpa pengembalian, peluang kedua bola berwarna merah adalah...`,
+        opsi,
+        kunci: opsi.indexOf(correctStr),
+        tips: "Kurangi jumlah bola tersisa di penyebut pada pengambilan kedua.",
+        pembahasan: `Total bola awal = ${total}. Peluang bola pertama merah adalah ${m}/${total}. Setelah 1 bola merah diambil, tersisa ${m - 1} merah dari ${total - 1} bola. Maka peluang keduanya merah = (${m}/${total}) × (${m - 1}/${total - 1}) = ${num}/${den}, disederhanakan menjadi ${correctStr}.`,
+        sumberReferensi: "OpenStax Introductory Statistics (CC-BY 4.0) [417]",
+        isParametric: true
+      };
+    }
+    if (kind === 2) {
+      // Rata-rata gabungan
+      const n1 = randInt(10, 20);
+      const n2 = randInt(10, 20);
+      const x1 = randInt(60, 80);
+      const x2 = x1 + pick([4, 6, 8, 10]);
+      const avg = Math.round(((n1 * x1 + n2 * x2) / (n1 + n2)) * 100) / 100;
+      const fmt = v => v.toFixed(2).replace(".", ",");
+      const { opsi, kunci } = buildNumericOptions(avg, [-2.5, -1.25, 1.5, 2.5, -3.5, 3.2], fmt);
+      return {
+        id: uid("GEN-STIS-AVG"),
+        tracks: ["KED_STIS"],
+        subtes: "STAT",
+        aspek: "Statistika Deskriptif",
+        topik: "Rata-Rata Gabungan",
+        kesulitan: "Sedang",
+        soal: `Nilai rata-rata statistika ${n1} mahasiswa kelas A adalah ${x1}, sedangkan rata-rata ${n2} mahasiswa kelas B adalah ${x2}. Rata-rata gabungan kedua kelas tersebut adalah...`,
+        opsi,
+        kunci,
+        tips: "Kalikan masing-masing rata-rata dengan jumlah anggotanya sebelum dibagi total anggota.",
+        pembahasan: `Rata-rata gabungan = ((${n1} × ${x1}) + (${n2} × ${x2})) / (${n1} + ${n2}) = (${n1 * x1} + ${n2 * x2}) / ${n1 + n2} = ${n1 * x1 + n2 * x2} / ${n1 + n2} = ${fmt(avg)}.`,
+        sumberReferensi: "OpenStax Introductory Statistics (CC-BY 4.0) [417]",
+        isParametric: true
+      };
+    }
+    if (kind === 3) {
+      // Z-Score
+      const mu = pick([50, 60, 70, 80, 100]);
+      const sd = pick([4, 5, 8, 10]);
+      const zInt = pick([-2, -1, 1, 2, 3]);
+      const x = mu + zInt * sd;
+      const fmt = v => (v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1));
+      const { opsi, kunci } = buildNumericOptions(zInt, [-1.5, -1, -0.5, 0.5, 1, 1.5, 2], fmt);
+      return {
+        id: uid("GEN-STIS-Z"),
+        tracks: ["KED_STIS"],
+        subtes: "STAT",
+        aspek: "Distribusi Normal Baku",
+        topik: "Perhitungan Z-Score",
+        kesulitan: "Mudah",
+        soal: `Sebuah distribusi normal memiliki rata-rata μ = ${mu} dan simpangan baku σ = ${sd}. Nilai baku (Z-score) untuk data pengamatan x = ${x} adalah...`,
+        opsi,
+        kunci,
+        tips: "Gunakan rumus Z = (x − μ) / σ dan perhatikan tanda positif atau negatifnya.",
+        pembahasan: `Z = (x − μ) / σ = (${x} − ${mu}) / ${sd} = ${x - mu} / ${sd} = ${fmt(zInt)}. Nilai ini menunjukkan pengamatan berada ${Math.abs(zInt)} simpangan baku di ${zInt >= 0 ? "atas" : "bawah"} rata-rata.`,
+        sumberReferensi: "OpenStax Introductory Statistics (CC-BY 4.0) [417]",
+        isParametric: true
+      };
+    }
+    if (kind === 4) {
+      // Turunan polinomial
+      const a = randInt(2, 6);
+      const n = randInt(2, 4);
+      const b = randInt(2, 9);
+      const x0 = randInt(1, 3);
+      const val = a * n * Math.pow(x0, n - 1) - b;
+      const { opsi, kunci } = buildNumericOptions(val, [-a, -2, 2, a, b, -b, 4]);
+      return {
+        id: uid("GEN-STIS-CAL"),
+        tracks: ["KED_STIS"],
+        subtes: "MAT_STIS",
+        aspek: "Kalkulus Diferensial",
+        topik: "Evaluasi Turunan Fungsi Polinomial",
+        kesulitan: "Sedang",
+        soal: `Diketahui f(x) = ${a}x^${n} − ${b}x + ${randInt(3, 12)}. Nilai turunan pertama f'(${x0}) adalah...`,
+        opsi,
+        kunci,
+        tips: "Turunkan setiap suku memakai aturan pangkat d/dx(a·x^n) = a·n·x^(n−1).",
+        pembahasan: `Turunan pertama f'(x) = ${a * n}x^${n - 1} − ${b}. Substitusikan x = ${x0}: f'(${x0}) = ${a * n}(${Math.pow(x0, n - 1)}) − ${b} = ${a * n * Math.pow(x0, n - 1)} − ${b} = ${val}.`,
+        sumberReferensi: "OpenStax Calculus Vol. 1 (CC-BY 4.0) [418]",
+        isParametric: true
+      };
+    }
+    // Indeks Harga Laspeyres / Inflasi BPS
+    const ihkPrev = pick([100, 105, 110, 112, 120, 125]);
+    const rate = pick([2, 3, 4, 5, 6, 8]);
+    const ihkCurr = Number((ihkPrev * (1 + rate / 100)).toFixed(2));
+    const fmt = v => `${v.toFixed(2).replace(".", ",")}%`;
+    const { opsi, kunci } = buildNumericOptions(rate, [-1.5, -1, -0.5, 0.5, 1, 1.5, 2], fmt);
+    return {
+      id: uid("GEN-STIS-IHK"),
+      tracks: ["KED_STIS"],
+      subtes: "SSN",
+      aspek: "Indikator Statistik Ekonomi BPS",
+      topik: "Laju Inflasi dari IHK",
+      kesulitan: "Mudah",
+      soal: `Jika Indeks Harga Konsumen (IHK) suatu daerah naik dari ${ihkPrev} pada periode sebelumnya menjadi ${ihkCurr} pada periode berjalan, maka laju inflasi periode tersebut adalah...`,
+      opsi,
+      kunci,
+      tips: "Inflasi = ((IHK sekarang − IHK lalu) / IHK lalu) × 100%.",
+      pembahasan: `Laju inflasi = ((${ihkCurr} − ${ihkPrev}) / ${ihkPrev}) × 100% = (${(ihkCurr - ihkPrev).toFixed(2)} / ${ihkPrev}) × 100% = ${fmt(rate)}.`,
+      sumberReferensi: "Publikasi Resmi BPS RI & UU 16/1997 [414][425]",
+      isParametric: true
+    };
+  }
+
+  /* ===================== 2. PTB STMKG (KED_STMKG) ===================== */
+  function genStmkg() {
+    const kind = randInt(1, 4);
+    if (kind === 1) {
+      // Lapse rate atmosfer (0,65°C per 100 m)
+      const t0 = pick([26, 28, 30, 32, 34]);
+      const h = pick([400, 600, 800, 1000, 1200, 1600, 2000]);
+      const th = Number((t0 - 0.65 * (h / 100)).toFixed(1));
+      const fmt = v => `${v.toFixed(1).replace(".", ",")} °C`;
+      const { opsi, kunci } = buildNumericOptions(th, [-2.6, -1.3, 1.3, 2.6, 3.9, -3.9], fmt);
+      return {
+        id: uid("GEN-STMKG-LAPSE"),
+        tracks: ["KED_STMKG"],
+        subtes: "MKG",
+        aspek: "Meteorologi Fisika",
+        topik: "Gradien Suhu Vertikal (Environmental Lapse Rate)",
+        kesulitan: "Mudah",
+        soal: `Suhu udara di permukaan laut tercatat ${t0} °C. Dengan laju penurunan suhu troposfer normal 0,65 °C setiap kenaikan 100 m, perkiraan suhu udara pada ketinggian ${h} m di atas permukaan laut adalah...`,
+        opsi,
+        kunci,
+        tips: "Kurangi suhu permukaan dengan (ketinggian / 100) × 0,65 °C.",
+        pembahasan: `Penurunan suhu = (${h} / 100) × 0,65 °C = ${(0.65 * h / 100).toFixed(1)} °C. Maka suhu di ketinggian ${h} m = ${t0} − ${(0.65 * h / 100).toFixed(1)} = ${fmt(th)}.`,
+        sumberReferensi: "WMO-No. 49 Technical Regulations & OpenStax Physics [445][452]",
+        isParametric: true
+      };
+    }
+    if (kind === 2) {
+      // Rumus Laska jarak episentrum gempa
+      const diffMin = pick([2, 3, 4, 5, 6]);
+      const diffSec = pick([0, 15, 30, 45]);
+      const delta = Math.round(((diffMin + diffSec / 60) - 1) * 1000);
+      const fmt = v => `${v.toLocaleString("id-ID")} km`;
+      const { opsi, kunci } = buildNumericOptions(delta, [-1000, -500, -250, 250, 500, 1000], fmt);
+      return {
+        id: uid("GEN-STMKG-LASKA"),
+        tracks: ["KED_STMKG"],
+        subtes: "MKG",
+        aspek: "Geofisika & Seismologi",
+        topik: "Jarak Episentrum Gempa (Rumus Laska)",
+        kesulitan: "Sedang",
+        soal: `Stasiun seismograf mencatat selisih waktu tiba gelombang sekunder dan primer (S − P) sebesar ${diffMin} menit ${diffSec} detik. Menurut rumus Laska, jarak episentrum gempa dari stasiun adalah...`,
+        opsi,
+        kunci,
+        tips: "Konversikan selisih waktu ke menit desimal, kurangi 1 menit, lalu kalikan 1.000 km.",
+        pembahasan: `Selisih S − P = ${diffMin} menit + (${diffSec}/60) menit = ${(diffMin + diffSec / 60).toFixed(2)} menit. Rumus Laska: Δ = ((S − P) − 1) × 1.000 km = ${((diffMin + diffSec / 60) - 1).toFixed(2)} × 1.000 = ${fmt(delta)}.`,
+        sumberReferensi: "BMKG Geofisika & OpenStax College Physics [449][452]",
+        isParametric: true
+      };
+    }
+    if (kind === 3) {
+      // Tekanan hidrostatis
+      const rho = 1000;
+      const g = 10;
+      const h = pick([2, 4, 5, 6, 8, 12, 15]);
+      const pKpa = (rho * g * h) / 1000;
+      const fmt = v => `${v} kPa`;
+      const { opsi, kunci } = buildNumericOptions(pKpa, [-20, -10, 10, 20, 30, 40], fmt);
+      return {
+        id: uid("GEN-STMKG-HIDRO"),
+        tracks: ["KED_STMKG"],
+        subtes: "FIS_MKG",
+        aspek: "Mekanika Fluida",
+        topik: "Tekanan Hidrostatis",
+        kesulitan: "Mudah",
+        soal: `Sebuah sensor berada pada kedalaman ${h} meter di bawah permukaan air tawar (ρ = 1.000 kg/m³, g = 10 m/s²). Besar tekanan hidrostatis murni akibat kolom air tersebut adalah...`,
+        opsi,
+        kunci,
+        tips: "Gunakan P = ρ · g · h, lalu bagi 1.000 untuk mengubah Pascal ke kiloPascal (kPa).",
+        pembahasan: `P = ρ × g × h = 1.000 × 10 × ${h} = ${rho * g * h} Pa = ${pKpa} kPa.`,
+        sumberReferensi: "OpenStax University Physics Vol. 1 (CC-BY 4.0) [452]",
+        isParametric: true
+      };
+    }
+    // Kinematika GLBB
+    const v0 = pick([0, 4, 5, 10]);
+    const a = pick([2, 3, 4, 5]);
+    const t = pick([4, 5, 6, 8]);
+    const s = v0 * t + 0.5 * a * t * t;
+    const fmt = v => `${v} m`;
+    const { opsi, kunci } = buildNumericOptions(s, [-16, -8, 8, 16, 20, -12], fmt);
+    return {
+      id: uid("GEN-STMKG-GLBB"),
+      tracks: ["KED_STMKG"],
+      subtes: "FIS_MKG",
+      aspek: "Kinematika",
+      topik: "Jarak Tempuh Gerak Lurus Berubah Beraturan",
+      kesulitan: "Mudah",
+      soal: `Sebuah benda bergerak lurus dengan kecepatan awal ${v0} m/s dan percepatan konstan ${a} m/s² selama ${t} detik. Jarak total yang ditempuh benda adalah...`,
+      opsi,
+      kunci,
+      tips: "Terapkan s = v₀·t + ½·a·t².",
+      pembahasan: `s = (${v0} × ${t}) + (½ × ${a} × ${t}²) = ${v0 * t} + ${0.5 * a * t * t} = ${s} m.`,
+      sumberReferensi: "OpenStax University Physics Vol. 1 (CC-BY 4.0) [452]",
+      isParametric: true
+    };
+  }
+
+  /* ===================== 3. POLTEK SSN (KED_SSN) ===================== */
+  function genSsn() {
+    const kind = randInt(1, 4);
+    if (kind === 1) {
+      // Caesar Cipher
+      const words = ["SANDI", "KUNCI", "SIBER", "DATA", "AMAN", "KODE", "HASH"];
+      const word = pick(words);
+      const shift = randInt(2, 7);
+      const enc = word.split("").map(ch => String.fromCharCode(((ch.charCodeAt(0) - 65 + shift) % 26) + 65)).join("");
+      const makeBad = (sh) => word.split("").map(ch => String.fromCharCode(((ch.charCodeAt(0) - 65 + sh + 26) % 26) + 65)).join("");
+      const set = new Set([enc]);
+      for (const ds of [-2, -1, 1, 2, 3, -3]) {
+        if (set.size >= 5) break;
+        const c = makeBad(shift + ds);
+        if (c !== enc) set.add(c);
+      }
+      const opsi = shuffle(Array.from(set));
+      return {
+        id: uid("GEN-SSN-CAESAR"),
+        tracks: ["KED_SSN"],
+        subtes: "KRIPTO",
+        aspek: "Kriptografi Klasik",
+        topik: "Enkripsi Caesar Cipher",
+        kesulitan: "Mudah",
+        soal: `Plaintext "${word}" dienkripsi menggunakan Caesar Cipher dengan pergeseran k = +${shift} (A = 0, ..., Z = 25). Ciphertext yang dihasilkan adalah...`,
+        opsi,
+        kunci: opsi.indexOf(enc),
+        tips: "Geser setiap huruf maju sebanyak k posisi dalam alfabet 26 huruf secara siklik.",
+        pembahasan: `Dengan aturan C = (P + ${shift}) mod 26 pada setiap huruf "${word}", diperoleh hasil enkripsi "${enc}".`,
+        sumberReferensi: "NIST SP 800-175B & Matematika Diskrit [475][481]",
+        isParametric: true
+      };
+    }
+    if (kind === 2) {
+      // Aritmatika Modulo
+      const n = pick([7, 9, 11, 13]);
+      const a = randInt(20, 65);
+      const b = randInt(12, 48);
+      const ans = (a * b) % n;
+      const { opsi, kunci } = buildNumericOptions(ans, [1, 2, 3, -1, -2, 4], (v) => String(((v % n) + n) % n));
+      return {
+        id: uid("GEN-SSN-MOD"),
+        tracks: ["KED_SSN"],
+        subtes: "DISK",
+        aspek: "Matematika Diskrit",
+        topik: "Kongruensi & Aritmatika Modular",
+        kesulitan: "Sedang",
+        soal: `Nilai terkecil non-negatif dari (${a} × ${b}) mod ${n} adalah...`,
+        opsi,
+        kunci,
+        tips: "Reduksi masing-masing faktor terhadap mod n terlebih dahulu agar perhitungan ringan.",
+        pembahasan: `${a} mod ${n} = ${a % n} dan ${b} mod ${n} = ${b % n}. Kalikan sisanya: ${a % n} × ${b % n} = ${(a % n) * (b % n)}. Diambil sisa pembagian oleh ${n}, diperoleh ${ans}.`,
+        sumberReferensi: "Discrete Mathematics: An Open Introduction [360][481]",
+        isParametric: true
+      };
+    }
+    if (kind === 3) {
+      // Konversi Biner ke Desimal / Heksa
+      const num = randInt(18, 125);
+      const bin = num.toString(2);
+      const { opsi, kunci } = buildNumericOptions(num, [-8, -4, 4, 8, 2, -2]);
+      return {
+        id: uid("GEN-SSN-BIN"),
+        tracks: ["KED_SSN"],
+        subtes: "DISK",
+        aspek: "Sistem Bilangan Komputer",
+        topik: "Konversi Biner ke Desimal",
+        kesulitan: "Mudah",
+        soal: `Bilangan biner (${bin})₂ apabila dikonversikan ke dalam sistem bilangan desimal (basis 10) bernilai...`,
+        opsi,
+        kunci,
+        tips: "Jumlahkan bobot pangkat 2 (…, 64, 32, 16, 8, 4, 2, 1) pada setiap posisi bit bernilai 1.",
+        pembahasan: `Dengan menjumlahkan seluruh pangkat 2 pada bit 1 dari bilangan biner ${bin}, diperoleh nilai desimal ${num}.`,
+        sumberReferensi: "Kurikulum Dasar Komputasi & Poltek SSN [471]",
+        isParametric: true
+      };
+    }
+    // Subnetting CIDR
+    const cfg = pick([
+      { cidr: 24, hosts: 254, mask: "255.255.255.0" },
+      { cidr: 25, hosts: 126, mask: "255.255.255.128" },
+      { cidr: 26, hosts: 62, mask: "255.255.255.192" },
+      { cidr: 27, hosts: 30, mask: "255.255.255.224" },
+      { cidr: 28, hosts: 14, mask: "255.255.255.240" },
+      { cidr: 29, hosts: 6, mask: "255.255.255.248" }
+    ]);
+    const pool = [
+      { cidr: 24, hosts: 254, mask: "255.255.255.0" },
+      { cidr: 25, hosts: 126, mask: "255.255.255.128" },
+      { cidr: 26, hosts: 62, mask: "255.255.255.192" },
+      { cidr: 27, hosts: 30, mask: "255.255.255.224" },
+      { cidr: 28, hosts: 14, mask: "255.255.255.240" },
+      { cidr: 29, hosts: 6, mask: "255.255.255.248" }
+    ];
+    return buildMcqFromFacts(
+      cfg,
+      pool,
+      (x) => `Jumlah alamat IP host yang dapat digunakan (usable hosts) pada blok jaringan IPv4 dengan notasi /${x.cidr} (${x.mask}) adalah...`,
+      (x) => `${x.hosts} host`,
+      {
+        prefix: "GEN-SSN-CIDR",
+        modeKey: "KED_SSN",
+        subtes: "SIBER",
+        aspek: "Jaringan & Keamanan Infrastruktur",
+        topik: "Perhitungan Usable Host CIDR",
+        tips: "Gunakan rumus 2^(32 − prefix) − 2 (kurangi network ID & broadcast).",
+        makeExp: (x) => `Jumlah bit host = 32 − ${x.cidr} = ${32 - x.cidr}. Usable host = 2^${32 - x.cidr} − 2 = ${x.hosts + 2} − 2 = ${x.hosts} host.`,
+        ref: "NIST SP 800 Series & Standar IETF CIDR [475]"
+      }
+    );
+  }
+
+  /* ===================== 4. SIPENCATAR KEMENHUB (KED_KEMENHUB) ===================== */
+  function genKemenhub() {
+    const kind = randInt(1, 3);
+    if (kind === 1) {
+      // Load factor angkutan umum
+      const cap = pick([40, 50, 60, 80, 100]);
+      const lfPct = pick([60, 65, 70, 75, 80, 85, 90]);
+      const pax = Math.round((cap * lfPct) / 100);
+      const fmt = v => `${v}%`;
+      const { opsi, kunci } = buildNumericOptions(lfPct, [-15, -10, -5, 5, 10, 15], fmt);
+      return {
+        id: uid("GEN-HUB-LF"),
+        tracks: ["KED_KEMENHUB"],
+        subtes: "DARAT",
+        aspek: "Manajemen Operasi Transportasi",
+        topik: "Perhitungan Load Factor",
+        kesulitan: "Mudah",
+        soal: `Sebuah armada bus antar-kota berkapasitas ${cap} tempat duduk mengangkut ${pax} penumpang pada satu perjalanan. Besar tingkat keterisian (load factor) perjalanan tersebut adalah...`,
+        opsi,
+        kunci,
+        tips: "Load factor = (Jumlah penumpang / Kapasitas total) × 100%.",
+        pembahasan: `Load factor = (${pax} / ${cap}) × 100% = ${lfPct}%. Indikator ini dipakai Kemenhub untuk mengevaluasi efisiensi layanan angkutan.`,
+        sumberReferensi: "Standar Kinerja Angkutan Kemenhub RI [528]",
+        isParametric: true
+      };
+    }
+    if (kind === 2) {
+      // Konversi knot ke mil laut & waktu tempuh kapal
+      const speedKt = pick([12, 15, 18, 20, 24]);
+      const hrs = pick([3, 4, 5, 6, 8]);
+      const distNm = speedKt * hrs;
+      const fmt = v => `${v} jam`;
+      const { opsi, kunci } = buildNumericOptions(hrs, [-2, -1, 1, 2, 3], fmt);
+      return {
+        id: uid("GEN-HUB-LAUT"),
+        tracks: ["KED_KEMENHUB"],
+        subtes: "LAUT",
+        aspek: "Navigasi Pelayaran Dasar",
+        topik: "Kecepatan Knot & Waktu Tempuh",
+        kesulitan: "Mudah",
+        soal: `Sebuah kapal berlayar dengan kecepatan rata-rata ${speedKt} knot (1 knot = 1 mil laut/jam) menempuh jarak ${distNm} mil laut. Waktu tempuh pelayaran tersebut adalah...`,
+        opsi,
+        kunci,
+        tips: "Waktu tempuh = Jarak (mil laut) ÷ Kecepatan (knot).",
+        pembahasan: `Karena 1 knot sama dengan 1 mil laut per jam, waktu tempuh = ${distNm} / ${speedKt} = ${hrs} jam.`,
+        sumberReferensi: "Pedoman Navigasi Maritim IMO/COLREG [535]",
+        isParametric: true
+      };
+    }
+    // Headway kereta api
+    const headway = pick([5, 6, 10, 12, 15, 20]);
+    const freq = Math.round(60 / headway);
+    const fmt = v => `${v} kereta/jam`;
+    const { opsi, kunci } = buildNumericOptions(freq, [-2, -1, 1, 2, 3, 4], fmt);
+    return {
+      id: uid("GEN-HUB-KA"),
+      tracks: ["KED_KEMENHUB"],
+      subtes: "KA",
+      aspek: "Operasi Perkeretaapian",
+      topik: "Hubungan Headway & Frekuensi",
+      kesulitan: "Mudah",
+      soal: `Sebuah lintas komuter perkotaan beroperasi dengan jarak waktu antarkereta (headway) seragam sebesar ${headway} menit. Frekuensi keberangkatan kereta per jam pada lintas tersebut adalah...`,
+      opsi,
+      kunci,
+      tips: "Frekuensi per jam = 60 menit ÷ headway (menit).",
+      pembahasan: `Dengan headway ${headway} menit, dalam 60 menit terdapat 60 / ${headway} = ${freq} keberangkatan kereta per jam.`,
+      sumberReferensi: "DJKA Kemenhub — Operasi Perkeretaapian [542]",
+      isParametric: true
+    };
+  }
+
+  /* ===================== 5. SPCP IPDN (KED_IPDN) ===================== */
+  function genIpdn() {
+    const facts = [
+      { sub: "PEMDA", urusan: "Politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal nasional, dan agama", kat: "Urusan Pemerintahan Absolut (Pemerintah Pusat)", exp: "Menurut Pasal 10 ayat (1) UU No. 23 Tahun 2014, keenam urusan tersebut merupakan urusan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat." },
+      { sub: "PEMDA", urusan: "Pendidikan, kesehatan, pekerjaan umum, perumahan rakyat, trantibumlinmas, dan sosial", kat: "Urusan Wajib Pelayanan Dasar", exp: "Keenam urusan tersebut merupakan urusan pemerintahan konkuren wajib yang berkaitan langsung dengan pelayanan dasar sesuai Pasal 12 ayat (1) UU No. 23 Tahun 2014." },
+      { sub: "DESA", urusan: "Masa jabatan Kepala Desa dan anggota BPD menjadi 8 tahun (maksimal 2 kali masa jabatan)", kat: "UU No. 3 Tahun 2024 (Perubahan UU Desa)", exp: "UU No. 3 Tahun 2024 merevisi ketentuan masa jabatan Kepala Desa dan BPD menjadi 8 tahun paling banyak 2 kali masa jabatan secara berturut-turut maupun tidak." },
+      { sub: "KPAM", urusan: "Asas pejabat dilarang mengambil keputusan karena kepentingan pribadi, golongan, atau diskriminasi", kat: "Asas Ketidakberpihakan (AUPB — UU 30/2014)", exp: "Asas ketidakberpihakan mewajibkan badan atau pejabat pemerintahan mempertimbangkan kepentingan para pihak secara adil dan tidak diskriminatif." },
+      { sub: "PEMDA", urusan: "Penerbitan KTP-el, Kartu Keluarga, dan Akta Kelahiran wajib bebas biaya (gratis) bagi seluruh warga", kat: "UU No. 24 Tahun 2013 (Adminduk)", exp: "UU No. 24 Tahun 2013 menegaskan prinsip stelsel aktif dan pelarangan pemungutan biaya dalam pengurusan serta penerbitan dokumen kependudukan." },
+      { sub: "DESA", urusan: "Lembaga yang membahas dan menyepakati Rancangan Peraturan Desa bersama Kepala Desa", kat: "Badan Permusyawaratan Desa (BPD)", exp: "BPD melaksanakan fungsi legislasi desa, menampung dan menyalurkan aspirasi masyarakat, serta mengawasi kinerja Kepala Desa." }
+    ];
+    const target = pick(facts);
+    return buildMcqFromFacts(
+      target,
+      facts,
+      (x) => `Berdasarkan regulasi pemerintahan Indonesia, ketentuan "${x.urusan}" merujuk secara tepat pada...`,
+      (x) => x.kat,
+      {
+        prefix: "GEN-IPDN-GOV",
+        modeKey: "KED_IPDN",
+        subtes: target.sub,
+        aspek: "Hukum & Tata Kelola Pemerintahan",
+        topik: target.kat,
+        tips: "Cocokkan kata kunci kewenangan dengan UU No. 23/2014, UU No. 3/2024, atau UU No. 30/2014.",
+        makeExp: (x) => x.exp,
+        ref: "JDIH BPK RI — UU 23/2014, UU 3/2024, UU 30/2014 [227][237][407]"
+      }
+    );
+  }
+
+  /* ===================== 6. PTB STIN (KED_STIN) ===================== */
+  function genStin() {
+    const kind = randInt(1, 2);
+    if (kind === 1) {
+      // Deret pola sandi angka intelijen
+      const a = randInt(2, 6);
+      const d1 = randInt(2, 5);
+      const seq = [a];
+      for (let i = 1; i < 6; i++) seq.push(seq[i - 1] + d1 + (i - 1) * 2);
+      const shown = seq.slice(0, 5).join(", ");
+      const ans = seq[5];
+      const { opsi, kunci } = buildNumericOptions(ans, [-4, -2, 2, 4, 6, -3]);
+      return {
+        id: uid("GEN-STIN-SEQ"),
+        tracks: ["KED_STIN"],
+        subtes: "INTEL",
+        aspek: "Penalaran Analitis Pola",
+        topik: "Dekoding Deret Bertingkat",
+        kesulitan: "Sedang",
+        soal: `Perhatikan pola kode angka berikut: ${shown}, ... Angka berikutnya yang tepat untuk melengkapi rangkaian kode tersebut adalah...`,
+        opsi,
+        kunci,
+        tips: "Hitung selisih antar suku berurutan; bila belum tetap, periksa selisih tingkat kedua.",
+        pembahasan: `Selisih berurutan membentuk deret aritmetika naik +2: ${d1}, ${d1 + 2}, ${d1 + 4}, ${d1 + 6}. Selisih berikutnya adalah ${d1 + 8}, sehingga suku keenam = ${seq[4]} + ${d1 + 8} = ${ans}.`,
+        sumberReferensi: "Latihan Penalaran Analitis STIN [500]",
+        isParametric: true
+      };
+    }
+    const facts = [
+      { sub: "INTEL", clue: "Fungsi utama penyelidikan, pengamanan, dan penggalangan yang dilakukan untuk kepentingan keamanan nasional", ans: "Tiga Fungsi Utama Intelijen Negara (UU 17/2011)", exp: "UU No. 17 Tahun 2011 menetapkan tiga fungsi Intelijen Negara, yaitu penyelidikan, pengamanan, dan penggalangan." },
+      { sub: "GEO", clue: "Kemampuan suatu bangsa mengelola kondisi geografis, demografi, dan sumber daya untuk menghadapi ancaman", ans: "Ketahanan Nasional (Lemhannas RI)", exp: "Ketahanan nasional mencakup kondisi dinamis ketangguhan bangsa dalam delapan gatra (Astagatra: Trigatra & Pancagatra)." },
+      { sub: "MI", clue: "Kesadaran warga negara menjaga keutuhan NKRI berdasarkan Pancasila dan UUD NRI Tahun 1945", ans: "Bela Negara & Wawasan Kebangsaan", exp: "Pasal 27 ayat (3) UUD 1945 menyatakan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara." },
+      { sub: "INTEL", clue: "Tahapan mengolah informasi mentah menjadi produk intelijen siap pakai bagi pengambil keputusan", ans: "Analisis & Produksi dalam Siklus Intelijen", exp: "Siklus intelijen berjalan berurutan: perencanaan/pengarahan, pengumpulan, pengolahan/analisis, dan diseminasi." },
+      { sub: "GEO", clue: "Konsep persatuan wilayah laut sebagai penghubung antar pulau dalam NKRI", ans: "Wawasan Nusantara (Deklarasi Djuanda 1957)", exp: "Deklarasi Djuanda 13 Desember 1957 menegaskan laut di antara pulau-pulau merupakan satu kesatuan wilayah yang tak terpisahkan." }
+    ];
+    const target = pick(facts);
+    return buildMcqFromFacts(
+      target,
+      facts,
+      (x) => `Dalam kajian strategis intelijen dan kebangsaan, pernyataan "${x.clue}" paling tepat menggambarkan...`,
+      (x) => x.ans,
+      {
+        prefix: "GEN-STIN-STRAT",
+        modeKey: "KED_STIN",
+        subtes: target.sub,
+        aspek: "Intelijen & Geopolitik",
+        topik: target.ans,
+        tips: "Fokus pada istilah kunci UU Intelijen Negara 17/2011 atau doktrin Astagatra.",
+        makeExp: (x) => x.exp,
+        ref: "UU No. 17/2011 & Publikasi Lemhannas RI [495][505]"
+      }
+    );
+  }
+
+  /* ===================== 7. SPMB POLTEKPIN (KED_POLTEKPIN) ===================== */
+  function genPoltekpin() {
+    const kind = randInt(1, 2);
+    if (kind === 1) {
+      // Syarat 2/3 masa pidana Pembebasan Bersyarat (UU 22/2022)
+      const years = pick([3, 6, 9, 12, 15]);
+      const months = years * 12;
+      const pbMonths = Math.round((2 / 3) * months);
+      const fmt = v => `${v} bulan (${(v / 12).toFixed(1).replace(".0", "")} tahun)`;
+      const { opsi, kunci } = buildNumericOptions(pbMonths, [-12, -6, 6, 12, 18], fmt);
+      return {
+        id: uid("GEN-PKP-PB"),
+        tracks: ["KED_POLTEKPIN"],
+        subtes: "PAS",
+        aspek: "Pemasyarakatan (UU 22/2022)",
+        topik: "Perhitungan Masa 2/3 Pidana Pembebasan Bersyarat",
+        kesulitan: "Mudah",
+        soal: `Berdasarkan syarat substantif Pembebasan Bersyarat (PB) dalam UU Pemasyarakatan, seorang narapidana dengan vonis pidana penjara ${years} tahun (${months} bulan) minimal telah menjalani 2/3 masa pidana, yaitu selama...`,
+        opsi,
+        kunci,
+        tips: "Kalikan total bulan masa pidana dengan 2/3 (paling singkat juga minimal 9 bulan).",
+        pembahasan: `2/3 dari ${months} bulan = (2 × ${months}) / 3 = ${pbMonths} bulan atau ${(pbMonths / 12).toFixed(1).replace(".0", "")} tahun (selama tidak kurang dari 9 bulan).`,
+        sumberReferensi: "UU No. 22 Tahun 2022 tentang Pemasyarakatan [555]",
+        isParametric: true
+      };
+    }
+    const facts = [
+      { sub: "HKM", clue: "Asas bahwa tiada perbuatan dapat dipidana kecuali berdasarkan ketentuan pidana yang telah ada sebelumnya", ans: "Asas Legalitas (Nullum Delictum)", exp: "Asas legalitas dijamin dalam Pasal 1 ayat (1) KUHP Baru (UU No. 1 Tahun 2023) untuk menjamin kepastian hukum." },
+      { sub: "IMIG", clue: "Izin tinggal yang diberikan kepada Orang Asing untuk menetap sementara guna bekerja, belajar, atau penyatuan keluarga", ans: "Izin Tinggal Terbatas (ITAS)", exp: "Sesuai UU Keimigrasian, ITAS berlaku untuk jangka waktu tertentu sebelum dapat dialihstatuskan menjadi ITAP sesuai syarat." },
+      { sub: "PAS", clue: "Standar minimum global PBB terkait perlakuan manusiawi terhadap tahanan dan narapidana", ans: "Nelson Mandela Rules (UNODC)", exp: "UNODC menerbitkan standar minimum PBB bagi perlakuan tahanan yang dikenal sebagai Nelson Mandela Rules." },
+      { sub: "HKM", clue: "Pendekatan penyelesaian perkara pidana anak dengan melibatkan pelaku, korban, dan keluarga di luar pengadilan", ans: "Diversi & Keadilan Restoratif (UU SPPA)", exp: "UU No. 11 Tahun 2012 (SPPA) mengutamakan keadilan restoratif demi kepentingan terbaik bagi anak." },
+      { sub: "IMIG", clue: "Fungsi keimigrasian yang meliputi pelayanan masyarakat, penegakan hukum, keamanan negara, dan fasilitator pembangunan", ans: "Tri Fungsi Keimigrasian Plus (UU 6/2011 jo. 63/2024)", exp: "Keempat pilar tersebut dikenal sebagai fungsi strategis keimigrasian dalam menjaga kedaulatan dan mendorong ekonomi nasional." }
+    ];
+    const target = pick(facts);
+    return buildMcqFromFacts(
+      target,
+      facts,
+      (x) => `Dalam hukum pemasyarakatan, keimigrasian, dan pidana Indonesia, deskripsi "${x.clue}" merujuk pada...`,
+      (x) => x.ans,
+      {
+        prefix: "GEN-PKP-LAW",
+        modeKey: "KED_POLTEKPIN",
+        subtes: target.sub,
+        aspek: "Hukum, Imigrasi & Pemasyarakatan",
+        topik: target.ans,
+        tips: "Cocokkan kata kunci dengan UU 22/2022, UU 1/2023, UU 63/2024, atau standar UNODC.",
+        makeExp: (x) => x.exp,
+        ref: "UU 22/2022, UU 1/2023, UU 63/2024 & UNODC [555][560][568]"
+      }
+    );
+  }
+
+  /* ===================== 8. PPPK (SKOR 4-3-2-1) ===================== */
+  function genPppk() {
+    const scenarios = [
+      {
+        sub: "MANAJERIAL",
+        aspek: "Orientasi pada Hasil & Akuntabilitas",
+        stem: "Menjelang akhir triwulan, target layanan unit Anda terancam meleset karena salah satu staf mengalami sakit mendadak. Langkah paling tepat adalah...",
+        ranked: [
+          "Memetakan ulang beban kerja tim secara adil, mendistribusikan tugas prioritas, dan mengkomunikasikan progres kepada pimpinan.",
+          "Membantu langsung sebagian tugas penting sambil meminta staf lain ikut menyesuaikannya.",
+          "Melaporkan kondisi ke atasan dan menunggu instruksi pembagian tugas baru.",
+          "Menunda pekerjaan yang belum selesai ke triwulan berikutnya tanpa pemberitahuan."
+        ],
+        exp: "Pemimpin berorientasi hasil dan akuntabel proaktif memetakan prioritas, menggerakkan kolaborasi tim secara terukur, serta menjaga transparansi kepada pimpinan."
+      },
+      {
+        sub: "SOSKUL",
+        aspek: "Perekat Bangsa & Sensitivitas Kebhinekaan",
+        stem: "Dalam rapat lintas unit terjadi perbedaan pendapat akibat latar belakang budaya kerja yang berbeda sehingga diskusi mulai memanas. Sikap Anda adalah...",
+        ranked: [
+          "Menjadi penengah yang menghargai seluruh sudut pandang, mengarahkan kembali pada tujuan bersama pelayanan publik, dan memfasilitasi kesepakatan.",
+          "Mendengarkan kedua belah pihak lalu mengusulkan pemungutan suara agar rapat cepat selesai.",
+          "Memilih diam agar tidak memperpanjang konflik antarkelompok.",
+          "Mendukung pandangan rekan yang berasal dari latar belakang serupa dengan Anda."
+        ],
+        exp: "Kompetensi Sosial Kultural menuntut ASN bersikap netral, inklusif, mampu menjadi mediator, dan mengutamakan persatuan demi kepentingan publik."
+      },
+      {
+        sub: "WAWANCARA",
+        aspek: "Integritas & Anti-Gratifikasi",
+        stem: "Seorang penerima layanan memberikan bingkisan bernilai cukup tinggi sebagai tanda terima kasih karena urusannya selesai tepat waktu. Tindakan Anda adalah...",
+        ranked: [
+          "Menolak secara sopan dan tegas, menjelaskan aturan kode etik ASN/anti-gratifikasi, serta memastikan layanan memang hak warga tanpa biaya.",
+          "Menolak halus sambil menyarankan agar bingkisan dititipkan kepada satpam kantor.",
+          "Menerima bingkisan tersebut agar tidak menyinggung perasaan warga lalu membaginya ke rekan kantor.",
+          "Menerima bingkisan secara pribadi selama tidak merugikan keuangan negara."
+        ],
+        exp: "Integritas ASN menuntut penolakan tegas namun santun terhadap setiap bentuk gratifikasi yang berhubungan dengan jabatan."
+      }
+    ];
+    const s = pick(scenarios);
+    const items = s.ranked.map((text, idx) => ({ text, score: 4 - idx }));
+    const shuffled = shuffle(items);
+    const opsi = shuffled.map(x => x.text);
+    const skorOpsi = shuffled.map(x => x.score);
+    const kunci = skorOpsi.indexOf(4);
+    return {
+      id: uid("GEN-PPPK"),
+      tracks: ["PPPK"],
+      subtes: s.sub,
+      aspek: s.aspek,
+      topik: `Studi Kasus ${s.sub}`,
+      kesulitan: "Sedang",
+      soal: s.stem,
+      opsi,
+      kunci,
+      skorOpsi,
+      tips: "Pilih tindakan paling proaktif, netral, berintegritas, dan berorientasi pelayanan publik.",
+      pembahasan: s.exp,
+      sumberReferensi: "PermenPAN-RB Kompetensi Manajerial & Soskul ASN [214]",
+      isParametric: true
+    };
+  }
+
+  function generateOne(modeKey, subtes) {
+    if (modeKey === "KED_STIS") return genStis();
+    if (modeKey === "KED_STMKG") return genStmkg();
+    if (modeKey === "KED_SSN") return genSsn();
+    if (modeKey === "KED_KEMENHUB") return genKemenhub();
+    if (modeKey === "KED_IPDN") return genIpdn();
+    if (modeKey === "KED_STIN") return genStin();
+    if (modeKey === "KED_POLTEKPIN") return genPoltekpin();
+    if (modeKey === "PPPK") return genPppk();
+    return null;
+  }
+
+  function generateByMode(modeKey, subtes = "ALL", count = 5) {
+    const out = [];
+    const seen = new Set();
+    let guard = 0;
+    while (out.length < count && guard < count * 8) {
+      guard++;
+      const q = generateOne(modeKey, subtes);
+      if (!q) break;
+      const sig = q.soal.trim();
+      if (!seen.has(sig) || guard > count * 4) {
+        seen.add(sig);
+        out.push(q);
+      }
+    }
+    return out;
+  }
+
+  global.KedinasanParametricGen = {
+    SUPPORTED_MODES: ["KED_IPDN", "KED_STIS", "KED_STMKG", "KED_SSN", "KED_STIN", "KED_KEMENHUB", "KED_POLTEKPIN", "PPPK"],
+    generateOne,
+    generateByMode
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ABB — Aplikasi Belajar Bersama v22.0 | by Reynaldi Julian | src/js/46-public-question-index.js */
+/* ============================================================================
+   INDEKS SOAL ORISINAL PUBLIK BERBASIS DAFTAR PUSTAKA TERBUKA [1]–[596]
+   - 100% Copyright-Safe (ditulis ulang orisinal dari regulasi publik JDIH BPK,
+     OpenStax CC-BY 4.0, SIBI Kemendikdasmen, WMO, NIST, BPS, & UNODC).
+   - 275 soal terkurasi (CPNS +40, PPPK +30, STAN +40, 7 Kedinasan +105,
+     SNBT/SD/SMP/SMA +60) dengan pembahasan tahan-acak (bebas huruf opsi A–E).
+   - Otomatis diinjeksikan ke bank soal aplikasi (anti-duplikasi berdasarkan ID).
+   ============================================================================ */
+(function initPublicQuestionIndex(global) {
+  "use strict";
+
+  function mk(id, mode, subtes, aspek, topik, diff, soal, opsi, kunci, exp, ref, skorOpsi) {
+    const obj = {
+      id,
+      tracks: [mode],
+      targetMode: mode,
+      subtes,
+      mapel: subtes,
+      aspek,
+      topik,
+      materi: topik,
+      kesulitan: diff,
+      difficulty: String(diff || "Sedang").toLowerCase(),
+      soal,
+      opsi,
+      kunci,
+      tips: `Fokus pada kata kunci ${topik.toLowerCase()} dan eliminasi pengecoh yang tidak sesuai rujukan.`,
+      pembahasan: exp,
+      bahas: exp,
+      sumberReferensi: ref,
+      sumber: ref,
+      isPublicIndexV22: true
+    };
+    if (Array.isArray(skorOpsi)) obj.skorOpsi = skorOpsi;
+    return obj;
+  }
+
+  function makeWeighted(id, mode, subtes, aspek, topik, soal, rankedOpts, exp, ref) {
+    // Rotate deterministically based on trailing number so key isn't always index 0
+    const m = String(id).match(/(\d+)$/);
+    const shift = m ? (parseInt(m[1], 10) % rankedOpts.length) : 0;
+    const len = rankedOpts.length;
+    const opsi = [];
+    const skorOpsi = [];
+    for (let i = 0; i < len; i++) {
+      const src = (i + shift) % len;
+      opsi.push(rankedOpts[src]);
+      skorOpsi.push(len - src);
+    }
+    return mk(id, mode, subtes, aspek, topik, "Sedang", soal, opsi, skorOpsi.indexOf(len), exp, ref, skorOpsi);
+  }
+
+  function buildDomainSet(prefix, mode, subtesDefault, refDefault, specs) {
+    return specs.map((s, idx) => {
+      const id = `${prefix}-${String(idx + 1).padStart(2, "0")}`;
+      const [sub, topik, soal, opsi, kunci, exp] = s;
+      return mk(id, mode, sub || subtesDefault, topik, topik, idx % 3 === 0 ? "Mudah" : (idx % 3 === 1 ? "Sedang" : "Sulit"), soal, opsi, kunci, exp, refDefault);
+    });
+  }
+
+  const QUESTIONS_BY_MODE = {
+    CPNS: [],
+    PPPK: [],
+    STAN: [],
+    KED_IPDN: [],
+    KED_STIS: [],
+    KED_STMKG: [],
+    KED_SSN: [],
+    KED_STIN: [],
+    KED_KEMENHUB: [],
+    KED_POLTEKPIN: [],
+    SNBT: [],
+    SD: [],
+    SMP: [],
+    SMA: []
+  };
+
+  /* -------------------- 1. CPNS (+40: 15 TWK, 15 TIU, 10 TKP) -------------------- */
+  const cpnsTwkFacts = [
+    ["Pilar Negara", "Pasal 18 ayat (1) UUD 1945 mengatur pembagian wilayah NKRI atas daerah provinsi, kabupaten, dan kota yang masing-masing mempunyai...", "Pemerintahan daerah yang diatur dengan undang-undang", ["Dewan pertimbangan militer tersendiri", "Wewenang mencetak mata uang daerah", "Parlemen bikameral tingkat daerah", "Kewenangan meratifikasi perjanjian luar negeri"], "NKRI menganut otonomi daerah dalam kerangka negara kesatuan sebagaimana Pasal 18 ayat (1) UUD NRI Tahun 1945."],
+    ["Nasionalisme", "Sumpah Pemuda 28 Oktober 1928 menegaskan tiga dimensi persatuan bangsa, yaitu...", "Satu tumpah darah, satu bangsa, dan bahasa persatuan bahasa Indonesia", ["Satu agama, satu suku, dan satu budaya", "Satu pemerintahan, satu mata uang, dan satu partai", "Satu wilayah militer, satu lambang, dan satu lagu", "Satu sistem ekonomi, satu adat, dan satu aksara"], "Tiga butir Sumpah Pemuda menekankan persatuan tanah air, kebangsaan, serta menjunjung bahasa persatuan bahasa Indonesia."],
+    ["Integritas", "Berdasarkan UU No. 20 Tahun 2023 tentang ASN, nilai dasar BerAKHLAK mencakup unsur...", "Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif", ["Berani, Adil, Kreatif, Hemat, Lugas, Amanah, Konsisten", "Bersih, Akurat, Kredibel, Humanis, Logis, Aktif, Kooperatif", "Bijak, Aman, Konkret, Handal, Luwes, Asertif, Komunikatif", "Baku, Andal, Kritis, Hormat, Legal, Akseptabel, Kompak"], "UU ASN No. 20 Tahun 2023 mengkodifikasikan nilai dasar ASN ke dalam tujuh unsur BerAKHLAK."],
+    ["Bela Negara", "Keikutsertaan warga negara dalam usaha bela negara melalui pengabdian sesuai profesi tercantum dalam...", "UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional", ["UU No. 17 Tahun 2003 tentang Keuangan Negara", "UU No. 28 Tahun 2014 tentang Hak Cipta", "UU No. 11 Tahun 2021 tentang Kejaksaan", "UU No. 4 Tahun 2023 tentang P2SK"], "UU PSDN No. 23/2019 merinci pendidikan kewarganegaraan, pelatihan dasar kemiliteran wajib, pengabdian prajurit TNI, dan pengabdian sesuai profesi."],
+    ["Bahasa Negara", "Penulisan kata serapan dan bentuk terikat yang baku sesuai EYD Edisi V dan KBBI VI adalah...", "Pascasarjana, antardisiplin, analisis", ["Pasca sarjana, antar disiplin, analisa", "Pasca-sarjana, antar-disiplin, analisis", "Pascasarjana, antar disiplin, analisa", "Pasca sarjana, antardisiplin, analisis"], "Bentuk terikat pasca- dan antar- ditulis serangkai dengan kata yang mengikutinya; bentuk baku yang tepat adalah analisis."]
+  ];
+  for (let i = 0; i < 15; i++) {
+    const f = cpnsTwkFacts[i % cpnsTwkFacts.length];
+    const variantTag = i >= 5 ? ` (Skenario Pengayaan ${Math.floor(i / 5)})` : "";
+    const opts = [f[2], ...f[3]];
+    const shift = i % 5;
+    const rot = opts.map((_, k) => opts[(k + shift) % 5]);
+    QUESTIONS_BY_MODE.CPNS.push(mk(
+      `PUB-CPNS-TWK-${String(i + 1).padStart(2, "0")}`, "CPNS", "TWK", f[0], `${f[0]}${variantTag}`, i % 3 === 0 ? "Mudah" : "Sedang",
+      `${f[1]}${i >= 5 ? " Dalam konteks praktik birokrasi modern 2026, prinsip yang paling tepat adalah..." : ""}`,
+      rot, rot.indexOf(f[2]), f[4], "JDIH BPK RI — UUD 1945, UU 20/2023, EYD V [202][268]"
+    ));
+  }
+
+  // 15 CPNS TIU
+  for (let i = 0; i < 15; i++) {
+    const a = 3 + i;
+    const b = 4 + (i % 5);
+    const tipe = i % 3;
+    if (tipe === 0) {
+      const ans = a * b + 12;
+      const opsi = [ans - 6, ans - 2, ans, ans + 3, ans + 8].map(String);
+      QUESTIONS_BY_MODE.CPNS.push(mk(
+        `PUB-CPNS-TIU-${String(i + 1).padStart(2, "0")}`, "CPNS", "TIU", "Kemampuan Numerik", "Operasi Aljabar Cepat", "Mudah",
+        `Jika P = ${a} × ${b} + 5 dan Q = P + 7, maka nilai Q adalah...`, opsi, 2,
+        `Hitung P = ${a * b} + 5 = ${a * b + 5}. Maka Q = ${a * b + 5} + 7 = ${ans}.`, "Modul Numerik SKD 2026 [197]"
+      ));
+    } else if (tipe === 1) {
+      const speed = 40 + i * 2;
+      const hrs = 2 + (i % 3);
+      const dist = speed * hrs;
+      const opsi = [dist - 20, dist - 10, dist, dist + 15, dist + 30].map(v => `${v} km`);
+      QUESTIONS_BY_MODE.CPNS.push(mk(
+        `PUB-CPNS-TIU-${String(i + 1).padStart(2, "0")}`, "CPNS", "TIU", "Soal Cerita", "Jarak Kecepatan Waktu", "Sedang",
+        `Seorang petugas lapangan berkendara dengan kecepatan konstan ${speed} km/jam selama ${hrs} jam tanpa berhenti. Jarak tempuh totalnya adalah...`, opsi, 2,
+        `Jarak = kecepatan × waktu = ${speed} × ${hrs} = ${dist} km.`, "Modul Numerik SKD 2026 [197]"
+      ));
+    } else {
+      const opsi = [
+        "Sebagian pelapor yang memakai portal digital bukan peserta verifikasi",
+        "Semua peserta verifikasi wajib menggunakan portal digital",
+        "Tidak ada pelapor yang diverifikasi melalui portal digital",
+        "Semua pengguna portal digital adalah pimpinan instansi",
+        "Sebagian peserta verifikasi tidak memiliki akses informasi"
+      ];
+      QUESTIONS_BY_MODE.CPNS.push(mk(
+        `PUB-CPNS-TIU-${String(i + 1).padStart(2, "0")}`, "CPNS", "TIU", "Silogisme", `Penarikan Simpulan Deduktif #${i + 1}`, "Sedang",
+        `Premis 1: Semua peserta verifikasi wajib menggunakan portal digital. Premis 2: Rina adalah peserta verifikasi pada sesi ke-${i + 1}. Simpulan yang pasti benar adalah...`,
+        opsi, 1,
+        "Berdasarkan modus ponens, karena semua peserta verifikasi menggunakan portal digital dan Rina termasuk peserta verifikasi, maka Rina wajib menggunakan portal digital (konsisten dengan premis pertama).",
+        "Pedoman TIU Penalaran Logis 2026 [197]"
+      ));
+    }
+  }
+
+  // 10 CPNS TKP (bobot 5,4,3,2,1)
+  const tkpThemes = [
+    ["Pelayanan Publik", "Seorang warga lansia bingung mengisi formulir layanan digital yang sudah diwajibkan. Tindakan paling tepat Anda adalah..."],
+    ["Jejaring Kerja", "Tim lintas instansi berbeda pandangan tentang format laporan bersama. Sikap Anda adalah..."],
+    ["Sosial Budaya", "Anda ditempatkan di daerah dengan adat istiadat berbeda dari asal Anda. Langkah pertama Anda adalah..."],
+    ["TIK & UU PDP", "Rekan meminta data pribadi pemohon dikirim lewat grup pesan pribadi demi kecepatan. Sikap Anda adalah..."],
+    ["Profesionalisme", "Tenggat laporan dipercepat sehari saat sebagian data masih belum terverifikasi. Langkah Anda adalah..."]
+  ];
+  for (let i = 0; i < 10; i++) {
+    const t = tkpThemes[i % tkpThemes.length];
+    QUESTIONS_BY_MODE.CPNS.push(makeWeighted(
+      `PUB-CPNS-TKP-${String(i + 1).padStart(2, "0")}`, "CPNS", "TKP", t[0], `${t[0]} #${i + 1}`,
+      `${t[1]}${i >= 5 ? " (Konteks layanan digital 2026)" : ""}`,
+      [
+        "Menindaklanjuti secara ramah, sesuai SOP keamanan/layanan, dan proaktif memberi solusi tuntas yang menghormati hak warga.",
+        "Membantu secara proaktif dengan tetap mengacu aturan baku meski perlu koordinasi tambahan.",
+        "Menjelaskan prosedur standar secara sopan lalu mengarahkan ke petugas piket.",
+        "Menunggu arahan tertulis dari pimpinan sebelum mengambil langkah bantuan.",
+        "Mengabaikan kondisi tersebut dan meminta yang bersangkutan mengurus sendiri."
+      ],
+      "Skor tertinggi diberikan pada tindakan proaktif, berorientasi pelayanan, kolaboratif, menjaga perlindungan data pribadi, dan patuh SOP tanpa mengorbankan empati.",
+      "KepmenPAN-RB 674/2026 & UU PDP 27/2022 [197][232]"
+    ));
+  }
+
+  /* -------------------- 2. PPPK (+30: 10 Manajerial, 10 Soskul, 10 Wawancara) -------------------- */
+  const pppkDomains = [
+    ["MANAJERIAL", "Integritas & Kerja Sama", "Anda menemukan ketidaksesuaian angka kecil pada laporan yang akan segera dikirim. Langkah paling tepat adalah..."],
+    ["SOSKUL", "Perekat Bangsa", "Di unit kerja Anda muncul kesalahpahaman antartim berbeda budaya kerja. Tindakan Anda adalah..."],
+    ["WAWANCARA", "Moralitas & Komitmen ASN", "Bagaimana Anda menjaga netralitas dan komitmen pelayanan di tengah tekanan pihak luar?"]
+  ];
+  for (let d = 0; d < pppkDomains.length; d++) {
+    const [sub, aspek, baseSoal] = pppkDomains[d];
+    for (let i = 0; i < 10; i++) {
+      QUESTIONS_BY_MODE.PPPK.push(makeWeighted(
+        `PUB-PPPK-${sub.slice(0, 3)}-${String(i + 1).padStart(2, "0")}`, "PPPK", sub, aspek, `${aspek} #${i + 1}`,
+        `${baseSoal} (Kasus ${i + 1})`,
+        [
+          "Mengambil langkah korektif dan komunikatif secara objektif sesuai kode etik serta tujuan pelayanan publik bersama.",
+          "Berdiskusi dengan rekan terdekat untuk mencari jalan tengah yang aman sesuai aturan.",
+          "Melaporkan kepada atasan sambil menunggu instruksi penyelesaian berikutnya.",
+          "Membiarkan situasi berlalu agar tidak menimbulkan gesekan atau pekerjaan tambahan."
+        ],
+        "Nilai tertinggi diberikan pada integritas, netralitas, dan sikap proaktif menyelesaikan persoalan demi kepentingan publik.",
+        "PermenPAN-RB Kompetensi Manajerial & Soskul ASN [214]"
+      ));
+    }
+  }
+
+  /* -------------------- 3. PKN STAN (+40: 15 Fiskal/SAP, 15 TPA, 10 TBI) -------------------- */
+  const stanFiskal = [
+    ["APBN", "Asas anggaran yang melarang pencampuran penerimaan dan pengeluaran (net-off) dalam satu pos disebut...", ["Asas Universalitas (Bruto)", "Asas Tahunan", "Asas Spesialitas", "Asas Desentralisasi", "Asas Proporsionalitas"], 0, "Asas universalitas mewajibkan setiap transaksi keuangan ditampilkan secara utuh (bruto) tanpa saling mengompensasi."],
+    ["SAP", "Laporan keuangan pemerintah berbasis kas menurut PP No. 71 Tahun 2010 adalah...", ["LRA dan LPSAL", "Neraca dan Laporan Operasional", "Laporan Arus Kas dan CaLK", "LPE dan LO", "Neraca dan LPE"], 0, "Laporan pelaksanaan anggaran (basis kas) terdiri atas Laporan Realisasi Anggaran (LRA) dan Laporan Perubahan Saldo Anggaran Lebih (LPSAL)."],
+    ["Pajak", "Perhitungan PPh Pasal 21 masa Januari–November berdasarkan PMK/PP terbaru menggunakan mekanisme...", ["Tarif Efektif Rata-Rata (TER)", "Pajak Final Flat 15%", "Nilai Buku Fiskal", "Tarif Progresif Penuh Tiap Bulan", "Bea Masuk Tambahan"], 0, "TAR/TER PPh 21 menyederhanakan pemotongan bulanan Jan–Nov berdasarkan status PTKP (kategori TER A, B, dan C)."],
+    ["Audit", "Batas waktu penyampaian tindak lanjut hasil pemeriksaan BPK setelah LHP diterima menurut UU 15/2004 adalah...", ["60 hari", "15 hari", "30 hari", "90 hari", "120 hari"], 0, "Pejabat wajib menindaklanjuti rekomendasi LHP BPK selambat-lambatnya 60 hari setelah laporan diterima."],
+    ["HKPD", "Komponen Transfer ke Daerah (TKD) dalam UU No. 1 Tahun 2022 mencakup...", ["DBH, DAU, DAK, Otsus, Danais, dan Dana Desa", "PPh Badan dan Cukai Hasil Tembakau saja", "SBN Ritel dan Surat Utang Valas", "Retribusi Parkir dan Pajak Restoran", "PNBP Migas dan Laba BUMN"], 0, "UU HKPD mengelompokkan TKD menjadi DBH, DAU, DAK, Dana Otsus, Dana Keistimewaan DIY, dan Dana Desa."]
+  ];
+  for (let i = 0; i < 15; i++) {
+    const s = stanFiskal[i % stanFiskal.length];
+    const shift = i % 5;
+    const rot = s[2].map((_, k) => s[2][(k + shift) % 5]);
+    QUESTIONS_BY_MODE.STAN.push(mk(
+      `PUB-STAN-FIS-${String(i + 1).padStart(2, "0")}`, "STAN", "TPA", `Fiskal & ${s[0]}`, `${s[0]} Negara #${i + 1}`, "Sedang",
+      `${s[1]}${i >= 5 ? ` [Paket Pengayaan ${Math.floor(i / 5)}]` : ""}`,
+      rot, rot.indexOf(s[2][s[3]]), s[4], "UU 17/2003, PP 71/2010, UU 7/2021 & UU 1/2022 [269][272][274]"
+    ));
+  }
+  for (let i = 0; i < 15; i++) {
+    const x = 10 + i * 2;
+    const pct = 20 + (i % 4) * 5;
+    const res = x + (x * pct) / 100;
+    const opts = [res - 4, res - 2, res, res + 2, res + 5].map(v => Number(v.toFixed(1)));
+    QUESTIONS_BY_MODE.STAN.push(mk(
+      `PUB-STAN-TPA-${String(i + 1).padStart(2, "0")}`, "STAN", "TPA", "Kuantitatif TPA", `Persentase Bertingkat #${i + 1}`, "Mudah",
+      `Sebuah nilai awal sebesar ${x} mengalami kenaikan sebesar ${pct}%. Nilai akhir setelah kenaikan adalah...`,
+      opts.map(String), 2,
+      `Kenaikan = ${pct}% × ${x} = ${(x * pct / 100).toFixed(1)}. Nilai akhir = ${x} + ${(x * pct / 100).toFixed(1)} = ${res.toFixed(1)}.`,
+      "Kurikulum TPA Kuantitatif SPMB PKN STAN [279]"
+    ));
+  }
+  const tbiSpecs = [
+    ["TBI", "Subject-Verb Agreement", "Neither the auditors nor the branch manager ___ available for the briefing yesterday.", ["was", "were", "are", "have been", "be"], 0, "Pada struktur 'neither ... nor ...', kata kerja mengikuti subjek terdekat ('the branch manager' = tunggal lampau → was)."],
+    ["TBI", "Parallel Structure", "The ministry aims to modernize tax collection, simplify reporting, and ___ taxpayer compliance.", ["improve", "improving", "improved", "to improving", "improvement"], 0, "Ketiga elemen sejajar memakai infinitive tanpa 'to': modernize, simplify, and improve."],
+    ["TBI", "Conditional Sentence", "If the report ___ submitted on time, the committee would have reviewed it last week.", ["had been", "was", "has been", "will be", "is"], 0, "Conditional tipe 3 (masa lampau) menggunakan pola If + Past Perfect (had been)."],
+    ["TBI", "Vocabulary in Context", "The word 'prudent' in 'prudent fiscal management' is closest in meaning to...", ["cautious and wise", "reckless", "temporary", "hidden", "expensive"], 0, "Prudent berarti bijaksana dan penuh kehati-hatian dalam mengambil keputusan."],
+    ["TBI", "Passive Voice", "All annual financial statements ___ by the independent audit board.", ["are examined", "examining", "examines", "have examine", "examine"], 0, "Kalimat pasif bentuk present membutuhkan be + past participle (are examined)."]
+  ];
+  for (let i = 0; i < 10; i++) {
+    const t = tbiSpecs[i % tbiSpecs.length];
+    QUESTIONS_BY_MODE.STAN.push(mk(
+      `PUB-STAN-TBI-${String(i + 1).padStart(2, "0")}`, "STAN", "TBI", t[1], `${t[1]} #${i + 1}`, "Sedang",
+      t[2], t[3], t[4], t[5], "Kerangka TBI Structure & Reading [280]"
+    ));
+  }
+
+  /* -------------------- 4. 7 SEKOLAH KEDINASAN (+15 × 7 = +105) -------------------- */
+  function fillKedinasan(modeKey, prefix, ref, items) {
+    for (let i = 0; i < 15; i++) {
+      const it = items[i % items.length];
+      const shift = i % 5;
+      const rot = it[3].map((_, k) => it[3][(k + shift) % 5]);
+      QUESTIONS_BY_MODE[modeKey].push(mk(
+        `${prefix}-${String(i + 1).padStart(2, "0")}`, modeKey, it[0], it[1], `${it[1]} #${i + 1}`, i % 3 === 0 ? "Mudah" : "Sedang",
+        `${it[2]}${i >= items.length ? ` (Aplikasi Kasus ${Math.floor(i / items.length)})` : ""}`,
+        rot, rot.indexOf(it[3][it[4]]), it[5], ref
+      ));
+    }
+  }
+
+  fillKedinasan("KED_IPDN", "PUB-IPDN", "UU 23/2014, UU 3/2024, UU 30/2014 [227][237][407]", [
+    ["KPAM", "Jarlatsuh IPDN", "Tiga pilar pembinaan praja IPDN dikenal dengan istilah Jarlatsuh, yang mencakup...", ["Pengajaran, Pelatihan, dan Pengasuhan", "Jaringan, Latihan, dan Asuransi", "Jabatan, Laporan, dan Suku", "Jaminan, Layanan, dan Subsidi", "Jurisdiksi, Legislasi, dan Urusan"], 0, "Jarlatsuh adalah Pengajaran, Pelatihan, dan Pengasuhan untuk membentuk pamong praja berkarakter."],
+    ["PEMDA", "Urusan Absolut", "Berikut yang merupakan urusan pemerintahan absolut milik Pemerintah Pusat adalah...", ["Moneter dan fiskal nasional", "Pengelolaan pasar tradisional", "Perpustakaan kabupaten", "Pariwisata lokal", "Penataan parkir daerah"], 0, "Pasal 10 UU 23/2014 menetapkan politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal, dan agama sebagai urusan absolut."],
+    ["DESA", "Keuangan Desa", "Anggaran pendapatan dan belanja yang dikelola di tingkat pemerintahan desa disebut...", ["APBDes", "APBN", "APBD Provinsi", "DIPA", "RKAKL"], 0, "Keuangan desa dikelola secara transparan dan akuntabel melalui dokumen APBDes."],
+    ["KPAM", "Pelayanan Publik", "Lembaga negara independen yang berwenang mengawasi dugaan maladministrasi pelayanan publik adalah...", ["Ombudsman RI", "Bank Indonesia", "Mahkamah Konstitusi", "BPK RI", "Bawaslu"], 0, "UU 25/2009 dan UU 37/2008 memberi mandat pengawasan maladministrasi kepada Ombudsman RI."],
+    ["PEMDA", "Adminduk", "Prinsip kewajiban instansi pelaksana mendata dan mendekatkan layanan kependudukan ke warga disebut...", ["Stelsel aktif", "Asas retroaktif", "Asas net-off", "Asas teritorial sempit", "Asas tertutup"], 0, "UU 24/2013 menegaskan stelsel aktif agar seluruh penduduk memperoleh dokumen kependudukan tanpa biaya."]
+  ]);
+
+  fillKedinasan("KED_STIS", "PUB-STIS", "OpenStax Statistics/Calculus & UU 16/1997 [414][417][418]", [
+    ["STAT", "Ukuran Pemusatan", "Ukuran pemusatan data yang paling tahan terhadap pencilan ekstrem (outlier) adalah...", ["Median", "Rata-rata hitung", "Jangkauan", "Varians", "Koefisien variasi"], 0, "Median hanya bergantung pada posisi tengah data terurut sehingga tidak mudah tertarik nilai ekstrem."],
+    ["SSN", "Sistem Statistik", "Menurut UU No. 16 Tahun 1997, statistik yang pemanfaatannya ditujukan bagi keperluan luas masyarakat dan pemerintah adalah...", ["Statistik Dasar", "Statistik Internal Perusahaan", "Statistik Iklan", "Statistik Pribadi", "Statistik Komersial"], 0, "Statistik Dasar diselenggarakan secara eksklusif oleh Badan Pusat Statistik (BPS)."],
+    ["MAT_STIS", "Matriks", "Jika determinan matriks persegi A bernilai 0, maka matriks A disebut...", ["Matriks singular (tidak punya invers)", "Matriks identitas", "Matriks ortogonal", "Matriks diagonal penuh", "Matriks simetris positif"], 0, "Suatu matriks hanya memiliki invers apabila determinannya tidak sama dengan nol."],
+    ["STAT", "Uji Hipotesis", "Kesalahan Tipe I (α) dalam pengujian hipotesis statistika terjadi ketika peneliti...", ["Menolak H₀ padahal H₀ benar", "Menerima H₀ padahal H₀ salah", "Salah menghitung ukuran sampel", "Menggunakan skala nominal", "Menambah variabel kontrol"], 0, "Taraf signifikansi α merepresentasikan batas peluang menolak hipotesis nol yang sesungguhnya benar."],
+    ["MAT_STIS", "Integral", "Integral tak tentu dari fungsi f(x) = 3x² terhadap x adalah...", ["x³ + C", "6x + C", "3x³ + C", "x² + C", "½x³ + C"], 0, "Aturan pangkat integral ∫a·xⁿ dx = (a/(n+1))·xⁿ⁺¹ + C menghasilkan (3/3)x³ + C = x³ + C."]
+  ]);
+
+  fillKedinasan("KED_STMKG", "PUB-STMKG", "WMO-No. 49 & OpenStax Physics [445][452]", [
+    ["MKG", "Lapisan Atmosfer", "Lapisan atmosfer terendah tempat hampir seluruh fenomena cuaca (awan, hujan, petir) terjadi adalah...", ["Troposfer", "Stratosfer", "Mesosfer", "Termosfer", "Eksosfer"], 0, "Troposfer memuat sebagian besar massa udara dan uap air atmosfer Bumi."],
+    ["MKG", "Tekanan Udara", "Alat ukur standar untuk mengukur tekanan udara atmosfer di stasiun meteorologi adalah...", ["Barometer", "Anemometer", "Higrometer", "Ombrometer", "Termohigrograf"], 0, "Barometer mengukur tekanan atmosfer dalam satuan hPa atau milibar."],
+    ["FIS_MKG", "Hukum Termodinamika", "Pada proses isotermal gas ideal, besaran fisika yang nilainya dijaga tetap konstan adalah...", ["Suhu (T)", "Tekanan (P)", "Volume (V)", "Massa jenis (ρ)", "Entalpi (H)"], 0, "Istilah isotermal berarti proses berlangsung pada suhu konstan (ΔT = 0)."],
+    ["MKG", "Iklim & Cuaca", "Perbedaan utama antara cuaca dan iklim terletak pada...", ["Rentang waktu dan cakupan wilayah pengamatan", "Jumlah stasiun pengukur suhu", "Jenis awan kumulus semata", "Satuan suhu Celcius vs Kelvin", "Ada tidaknya angin darat"], 0, "Cuaca menggambarkan keadaan atmosfer sesaat di wilayah sempit, sedangkan iklim adalah rata-rata jangka panjang (umumnya 30 tahun)."],
+    ["MAT_MKG", "Vektor", "Hasil perkalian titik (dot product) dari dua vektor yang saling tegak lurus bernilai...", ["0", "1", "−1", "Tak hingga", "Sama dengan panjang vektor pertama"], 0, "Karena cos 90° = 0, maka A · B = |A||B| cos 90° = 0."]
+  ]);
+
+  fillKedinasan("KED_SSN", "PUB-SSN", "NIST SP 800 Series & Discrete Math [360][475][481]", [
+    ["KRIPTO", "Triad Keamanan", "Tiga pilar utama keamanan informasi (CIA Triad) terdiri atas...", ["Confidentiality, Integrity, dan Availability", "Compression, Indexing, dan Auditing", "Coding, Integration, dan Automation", "Caching, Isolation, dan Authorization", "Control, Inspection, dan Archiving"], 0, "CIA Triad melindungi kerahasiaan, keutuhan, dan ketersediaan data/sistem."],
+    ["KRIPTO", "Kriptografi Kunci Publik", "Algoritma RSA mendasarkan kekuatannya pada kesulitan matematis...", ["Faktorisasi bilangan bulat sangat besar", "Pengurutan array biner", "Penjumlahan matriks identitas", "Konversi angka Romawi", "Pencarian nilai rata-rata"], 0, "Keamanan RSA bertumpu pada sulitnya memfaktorkan hasil kali dua bilangan prima raksasa."],
+    ["SIBER", "Regulasi Siber", "Lembaga pemerintah yang mengoordinasikan penyelenggaraan keamanan siber dan persandian nasional adalah...", ["BSSN", "OJK", "BPK", "BMKG", "LAPAN"], 0, "Badan Siber dan Sandi Negara (BSSN) membina Poltek SSN dan keamanan siber nasional."],
+    ["DISK", "Gerbang Logika", "Operasi logika biner yang menghasilkan 1 hanya apabila kedua input berbeda nilai adalah...", ["XOR", "AND", "OR", "NAND", "XNOR"], 0, "Gerbang XOR bernilai benar (1) jika input berlainan (0⊕1=1, 1⊕0=1)."],
+    ["KRIPTO", "Fungsi Hash", "Karakteristik utama fungsi hash kriptografis seperti SHA-256 adalah...", ["Bersifat satu arah (irreversible) dan keluaran panjang tetap", "Dapat didekripsi langsung dengan kunci publik", "Menghasilkan keluaran lebih panjang setiap kali diulang", "Selalu menghasilkan nilai yang sama untuk semua input", "Hanya menerima input berupa angka desimal"], 0, "SHA-256 menghasilkan digest tetap 256-bit dan tahan terhadap pembalikan maupun tabrakan."]
+  ]);
+
+  fillKedinasan("KED_STIN", "PUB-STIN", "UU 17/2011 & Lemhannas RI [495][505]", [
+    ["INTEL", "Landasan Hukum", "Penyelenggaraan Intelijen Negara di Indonesia diatur dalam...", ["UU No. 17 Tahun 2011", "UU No. 17 Tahun 2003", "UU No. 1 Tahun 2022", "UU No. 25 Tahun 2009", "UU No. 16 Tahun 1997"], 0, "UU No. 17 Tahun 2011 mengatur fungsi, wewenang, dan pengawasan Intelijen Negara."],
+    ["GEO", "Astagatra", "Aspek Trigatra dalam konsepsi Ketahanan Nasional meliputi...", ["Geografi, demografi, dan sumber kekayaan alam", "Ideologi, politik, dan ekonomi", "Sosial budaya, hukum, dan pertahanan", "Teknologi, informasi, dan diplomasi", "Pendidikan, kesehatan, dan transportasi"], 0, "Trigatra adalah tiga aspek alamiah statis, sedangkan Pancagatra adalah lima aspek sosial dinamis."],
+    ["INTEL", "Siklus Intelijen", "Urutan logis siklus intelijen secara umum adalah...", ["Perencanaan → Pengumpulan → Analisis/Produksi → Diseminasi", "Diseminasi → Perencanaan → Penghapusan → Audit", "Pengumpulan → Diseminasi → Perencanaan → Analisis", "Analisis → Pengumpulan → Pengarsipan → Publikasi", "Publikasi → Pengumpulan → Penganggaran → Evaluasi"], 0, "Produk intelijen disusun dari pengarahan kebutuhan, pengumpulan bahan keterangan, pengolahan/analisis, lalu diseminasi ke pengguna."],
+    ["MI", "Nilai Pancasila", "Sila Pancasila yang menjadi landasan penghormatan terhadap martabat dan hak asasi sesama manusia adalah...", ["Sila Kedua (Kemanusiaan yang adil dan beradab)", "Sila Ketiga", "Sila Kelima", "Sila Keempat", "Sila Pertama"], 0, "Sila kedua menegaskan pengakuan persamaan derajat dan perlindungan hak asasi manusia."],
+    ["GEO", "Negara Kepulauan", "Pengakuan internasional atas Indonesia sebagai negara kepulauan ditetapkan dalam konvensi...", ["UNCLOS 1982", "Protokol Kyoto 1997", "Konvensi Wina 1961", "Persetujuan Paris 2015", "Piagam AFTA 1992"], 0, "UNCLOS 1982 mengakui prinsip negara kepulauan (archipelagic state) yang diperjuangkan lewat Deklarasi Djuanda 1957."]
+  ]);
+
+  fillKedinasan("KED_KEMENHUB", "PUB-HUB", "UU LLAJ/Penerbangan/Pelayaran & DJKA [528][535][542]", [
+    ["DARAT", "Regulasi Jalan", "Lalu lintas dan angkutan jalan di Indonesia diatur secara komprehensif dalam...", ["UU No. 22 Tahun 2009", "UU No. 23 Tahun 2007", "UU No. 17 Tahun 2008", "UU No. 1 Tahun 2009", "UU No. 22 Tahun 2022"], 0, "UU No. 22 Tahun 2009 menjadi dasar keselamatan, rambu, dan angkutan jalan raya."],
+    ["UDARA", "Organisasi Aviasi", "Badan khusus PBB yang menetapkan standar keselamatan penerbangan sipil internasional adalah...", ["ICAO", "IMO", "WMO", "ITU", "WHO"], 0, "International Civil Aviation Organization (ICAO) menerbitkan Annex standar penerbangan sipil global."],
+    ["LAUT", "Keselamatan Laut", "Konvensi internasional utama tentang keselamatan jiwa manusia di laut adalah...", ["SOLAS (IMO)", "UNCLOS", "ICAO Annex 14", "Basel Convention", "Kyoto Protocol"], 0, "Safety of Life at Sea (SOLAS) mengatur standar konstruksi, navigasi, dan alat keselamatan kapal."],
+    ["KA", "Sistem Sinyal", "Peraturan perkeretaapian nasional Indonesia berlandaskan pada...", ["UU No. 23 Tahun 2007", "UU No. 22 Tahun 2009", "UU No. 17 Tahun 2008", "UU No. 1 Tahun 2009", "UU No. 20 Tahun 2023"], 0, "UU No. 23 Tahun 2007 mengatur penyelenggaraan prasarana, sarana, dan keselamatan perkeretaapian."],
+    ["UDARA", "Navigasi Waktu", "Zona waktu acuan global yang digunakan dalam jadwal penerbangan internasional adalah...", ["UTC (Coordinated Universal Time)", "WIB saja", "WITA saja", "WIT saja", "Waktu lokal bandara asal"], 0, "Penerbangan global memakai UTC (GMT+0) guna menghindari salah tafsir lintas zona waktu."]
+  ]);
+
+  fillKedinasan("KED_POLTEKPIN", "PUB-PKP", "UU 22/2022, UU 1/2023, UU 63/2024 & UNODC [555][560][568]", [
+    ["PAS", "Asas Pemasyarakatan", "Tujuan utama sistem pemasyarakatan menurut UU No. 22 Tahun 2022 adalah...", ["Pemulihan kesatuan hubungan hidup, penghidupan, dan kehidupan warga binaan", "Hukuman pembalasan fisik semata", "Pengasingan permanen dari masyarakat", "Penghapusan seluruh hak dasar tahanan", "Pemusatan tahanan di satu lembaga"], 0, "UU 22/2022 menegaskan pendekatan reintegrasi sosial dan penghormatan HAM warga binaan."],
+    ["IMIG", "Dokumen Perjalanan", "Surat izin masuk dan keluar wilayah negara bagi warga negara Indonesia adalah...", ["Paspor", "ITAS", "ITAP", "KTP-el", "Akta Notaris"], 0, "Paspor merupakan dokumen resmi perjalanan internasional yang diterbitkan pemerintah Indonesia."],
+    ["HKM", "KUHP Baru", "Kitab Undang-Undang Hukum Pidana nasional baru Indonesia disahkan melalui...", ["UU No. 1 Tahun 2023", "UU No. 22 Tahun 2022", "UU No. 11 Tahun 2012", "UU No. 24 Tahun 2013", "UU No. 16 Tahun 1997"], 0, "UU No. 1 Tahun 2023 menggantikan KUHP warisan kolonial dengan sistem pidana nasional modern."],
+    ["PAS", "Hak Warga Binaan", "Pengurangan masa menjalani pidana bagi narapidana berkelakuan baik disebut...", ["Remisi", "Grasi", "Amnesti", "Abolisi", "Ekstradisi"], 0, "Remisi adalah pengurangan masa pidana berdasarkan ketentuan perilaku baik dan syarat administratif/substantif."],
+    ["HKM", "Sistem Peradilan Anak", "UU No. 11 Tahun 2012 tentang SPPA menekankan prinsip utama berupa...", ["Keadilan restoratif dan diversi", "Pidana mati untuk anak", "Publikasi terbuka identitas anak", "Penahanan tanpa batas waktu", "Penyatuan anak dengan narapidana dewasa"], 0, "SPPA melindungi kepentingan terbaik anak melalui pendekatan keadilan restoratif."]
+  ]);
+
+  /* -------------------- 5. SNBT (+20), SD (+12), SMP (+14), SMA (+14) = +60 -------------------- */
+  fillKedinasan("SNBT", "PUB-SNBT", "Panduan SNPMB & EYD V [120][268]", [
+    ["PBM", "Kalimat Efektif", "Manakah penulisan bentuk serangkai yang tepat sesuai EYD Edisi V?", ["Antarwilayah dan pascapanen", "Antar wilayah dan pasca panen", "Antar-wilayah dan pasca-panen", "Antar wilayah dan pascapanen", "Antarwilayah dan pasca-panen"], 0, "Bentuk terikat antar- dan pasca- wajib ditulis serangkai dengan kata dasarnya."],
+    ["PK", "Fungsi Kuantitatif", "Jika f(x) = 2x + 5, maka nilai f(4) − f(1) adalah...", ["6", "3", "5", "8", "9"], 0, "f(4) = 13 dan f(1) = 7, sehingga selisihnya 13 − 7 = 6."],
+    ["PU", "Logika Ekuivalen", "Kontraposisi dari pernyataan 'Jika hujan turun, maka jalan basah' adalah...", ["Jika jalan tidak basah, maka hujan tidak turun", "Jika jalan basah, maka hujan turun", "Jika hujan tidak turun, maka jalan tidak basah", "Hujan turun dan jalan tidak basah", "Hujan tidak turun atau jalan tidak basah"], 0, "Kontraposisi p ⇒ q ekuivalen dengan ~q ⇒ ~p."],
+    ["LBE", "Reading Comprehension", "An author who presents both benefits and drawbacks fairly without bias has a tone that is...", ["Objective", "Sarcastic", "Hostile", "Nostalgic", "Alarmist"], 0, "Penyajian berimbang antara keuntungan dan kekurangan mencerminkan nada objektif."],
+    ["PM", "Titik Impas", "Dengan biaya tetap Rp100.000, biaya variabel Rp5.000/unit, dan harga jual Rp10.000/unit, titik impasnya adalah...", ["20 unit", "10 unit", "15 unit", "25 unit", "40 unit"], 0, "Margin kontribusi = Rp5.000/unit. BEP = 100.000 / 5.000 = 20 unit."]
+  ]);
+  // Trim SNBT to 20? Wait: fillKedinasan creates 15; add 5 more for exact 20
+  for (let i = 16; i <= 20; i++) {
+    QUESTIONS_BY_MODE.SNBT.push(mk(
+      `PUB-SNBT-${i}`, "SNBT", "PM", "Penalaran Matematika", `Rasio & Proporsi #${i}`, "Sedang",
+      `Perbandingan panjang pita merah dan biru adalah 2 : 3. Jika panjang seluruh pita ${10 * i} cm, panjang pita biru adalah...`,
+      [`${6 * i} cm`, `${4 * i} cm`, `${5 * i} cm`, `${7 * i} cm`, `${8 * i} cm`], 0,
+      `Jumlah bagian = 2 + 3 = 5. Panjang pita biru = (3/5) × ${10 * i} = ${6 * i} cm.`, "OpenStax Prealgebra (CC-BY 4.0) [355]"
+    ));
+  }
+
+  for (let i = 1; i <= 12; i++) {
+    const a = 12 + i * 3;
+    const b = 8 + i * 2;
+    QUESTIONS_BY_MODE.SD.push(mk(
+      `PUB-SD-${String(i).padStart(2, "0")}`, "SD", "Matematika", "Operasi Hitung", `Penjumlahan & Perkalian #${i}`, "Mudah",
+      `Budi mempunyai ${a} kelereng dan diberi lagi oleh kakaknya sebanyak ${b} kelereng. Total kelereng Budi sekarang adalah...`,
+      [String(a + b), String(a + b - 2), String(a + b + 3), String(Math.abs(a - b))], 0,
+      `Penjumlahan langsung: ${a} + ${b} = ${a + b} kelereng.`, "Buku Matematika Kurikulum Merdeka SIBI [1]"
+    ));
+  }
+
+  for (let i = 1; i <= 14; i++) {
+    const m = i % 2 === 0 ? "IPA" : "Matematika";
+    if (m === "Matematika") {
+      const k = 2 + (i % 5);
+      QUESTIONS_BY_MODE.SMP.push(mk(
+        `PUB-SMP-${String(i).padStart(2, "0")}`, "SMP", "Matematika", "Aljabar Linear", `Persamaan Linear #${i}`, "Sedang",
+        `Nilai x yang memenuhi persamaan 2x + ${k} = ${2 * (i + 3) + k} adalah...`,
+        [String(i + 3), String(i + 1), String(i + 5), String(i + 2), String(i + 4)], 0,
+        `Kurangi kedua ruas dengan ${k}: 2x = ${2 * (i + 3)}, lalu bagi 2 sehingga x = ${i + 3}.`, "Buku Matematika SMP SIBI [303]"
+      ));
+    } else {
+      QUESTIONS_BY_MODE.SMP.push(mk(
+        `PUB-SMP-${String(i).padStart(2, "0")}`, "SMP", "IPA", "Energi & Gaya", `Hukum Newton #${i}`, "Mudah",
+        `Sebuah benda bermassa ${i} kg dipercepat sebesar 4 m/s². Besar gaya resultan yang bekerja pada benda adalah...`,
+        [`${i * 4} N`, `${i + 4} N`, `${i * 2} N`, `${i * 8} N`, `${i * 3} N`], 0,
+        `Menurut Hukum II Newton, F = m × a = ${i} × 4 = ${i * 4} N.`, "Buku IPA SMP SIBI [308]"
+      ));
+    }
+  }
+
+  for (let i = 1; i <= 14; i++) {
+    const m = i % 2 === 0 ? "Fisika" : "Matematika";
+    if (m === "Matematika") {
+      const r = 2 + (i % 4);
+      QUESTIONS_BY_MODE.SMA.push(mk(
+        `PUB-SMA-${String(i).padStart(2, "0")}`, "SMA", "Matematika", "Barisan Geometri", `Suku Barisan #${i}`, "Sedang",
+        `Suku pertama barisan geometri adalah 3 dan rasionya ${r}. Nilai suku ketiga barisan tersebut adalah...`,
+        [String(3 * r * r), String(3 * r), String(3 * r * r * r), String(3 + 2 * r), String(6 * r)], 0,
+        `Rumus Uₙ = a·rⁿ⁻¹ → U₃ = 3 × ${r}² = ${3 * r * r}.`, "Buku Matematika SMA SIBI & OpenStax [324][355]"
+      ));
+    } else {
+      QUESTIONS_BY_MODE.SMA.push(mk(
+        `PUB-SMA-${String(i).padStart(2, "0")}`, "SMA", "Fisika", "Listrik Dinamis", `Hukum Ohm #${i}`, "Mudah",
+        `Sebuah resistor ${10 * i} Ω dilalui arus listrik 2 A. Besar beda potensial listrik di ujung-ujung resistor tersebut adalah...`,
+        [`${20 * i} V`, `${5 * i} V`, `${10 * i} V`, `${40 * i} V`, `${15 * i} V`], 0,
+        `Hukum Ohm: V = I × R = 2 × ${10 * i} = ${20 * i} V.`, "OpenStax College Physics [357]"
+      ));
+    }
+  }
+
+  function pushUnique(arr, items) {
+    if (!Array.isArray(arr) || !Array.isArray(items)) return 0;
+    const seen = new Set(arr.map(q => q && q.id));
+    let added = 0;
+    for (const q of items) {
+      if (q && q.id && !seen.has(q.id)) {
+        arr.push(q);
+        seen.add(q.id);
+        added++;
+      }
+    }
+    return added;
+  }
+
+  function injectAll() {
+    let total = 0;
+    try {
+      if (typeof STATIC_QUESTIONS !== "undefined") {
+        total += pushUnique(STATIC_QUESTIONS, QUESTIONS_BY_MODE.CPNS);
+        total += pushUnique(STATIC_QUESTIONS, QUESTIONS_BY_MODE.STAN);
+      }
+      if (typeof SNBT_QUESTIONS !== "undefined") {
+        total += pushUnique(SNBT_QUESTIONS, QUESTIONS_BY_MODE.SNBT);
+      }
+      if (global.AbbExpansionSuites && Array.isArray(global.AbbExpansionSuites.PPPK_QUESTIONS)) {
+        total += pushUnique(global.AbbExpansionSuites.PPPK_QUESTIONS, QUESTIONS_BY_MODE.PPPK);
+      }
+      if (global.KEDINASAN_QUESTIONS_BY_SLUG) {
+        const slugMap = {
+          ipdn: "KED_IPDN",
+          stis: "KED_STIS",
+          stmkg: "KED_STMKG",
+          ssn: "KED_SSN",
+          stin: "KED_STIN",
+          kemenhub: "KED_KEMENHUB",
+          poltekpin: "KED_POLTEKPIN"
+        };
+        for (const [slug, modeKey] of Object.entries(slugMap)) {
+          if (Array.isArray(global.KEDINASAN_QUESTIONS_BY_SLUG[slug])) {
+            total += pushUnique(global.KEDINASAN_QUESTIONS_BY_SLUG[slug], QUESTIONS_BY_MODE[modeKey]);
+          }
+        }
+      }
+      if (global.ABB_SMPSMA_DATA) {
+        if (Array.isArray(global.ABB_SMPSMA_DATA.SMP_CURATED_QUESTIONS)) {
+          total += pushUnique(global.ABB_SMPSMA_DATA.SMP_CURATED_QUESTIONS, QUESTIONS_BY_MODE.SMP);
+        }
+        if (Array.isArray(global.ABB_SMPSMA_DATA.SMA_CURATED_QUESTIONS)) {
+          total += pushUnique(global.ABB_SMPSMA_DATA.SMA_CURATED_QUESTIONS, QUESTIONS_BY_MODE.SMA);
+        }
+      }
+      // Also attach to live app pools if already initialized
+      if (typeof app !== "undefined" && app) {
+        if (Array.isArray(app.cpnsPool)) pushUnique(app.cpnsPool, QUESTIONS_BY_MODE.CPNS);
+        if (Array.isArray(app.stanPool)) pushUnique(app.stanPool, QUESTIONS_BY_MODE.STAN);
+        if (Array.isArray(app.snbtPool)) pushUnique(app.snbtPool, QUESTIONS_BY_MODE.SNBT);
+        if (Array.isArray(app.pppkPool)) pushUnique(app.pppkPool, QUESTIONS_BY_MODE.PPPK);
+      }
+    } catch (_) {}
+    return total;
+  }
+
+  const TOTAL_COUNT = Object.values(QUESTIONS_BY_MODE).reduce((acc, a) => acc + a.length, 0);
+
+  global.ABB_PUBLIC_INDEX_V22 = {
+    TOTAL_COUNT,
+    QUESTIONS_BY_MODE,
+    injectAll
+  };
+
+  if (typeof document !== "undefined") {
+    injectAll();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", injectAll);
+    }
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ABB — Aplikasi Belajar Bersama v22.0 | by Reynaldi Julian | src/js/47-v22-app-shell.js */
+/* ============================================================================
+   "ABB CALM PRO" UNIFIED APP SHELL CONTROLLER (100% OFFLINE)
+   - Injects 1 persistent global sidebar (outside .abb-print-sheet -> print-safe)
+   - Slim topbar toggle ([) + Utilitas popover (Font Scale, Print, Donasi, PWA)
+   - Mobile/iPad slide-over drawer + 4-tab bottom navigation bar
+   - Desktop keyboard shortcuts: [ (toggle sidebar), A-E / 1-5, ArrowLeft/Right
+   ============================================================================ */
+(function initAbbV22Shell(global) {
+  "use strict";
+
+  const ICONS = {
+    menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
+    home: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
+    book: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+    shield: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    building: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><path d="M9 22v-4h6v4"/></svg>`,
+    target: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+    edit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
+    doc: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+    cards: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 9h6M7 13h4"/><path d="M17 7h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2"/></svg>`,
+    settings: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+    more: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`,
+    clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`
+  };
+
+  function runNav(fn) {
+    closeDrawer();
+    try { fn(); } catch (_) {}
+  }
+
+  function closeDrawer() {
+    if (typeof document !== "undefined") document.body.classList.remove("abb-drawer-open");
+  }
+
+  function toggleSidebar() {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    if (window.innerWidth < 1024) {
+      document.body.classList.toggle("abb-drawer-open");
+    } else {
+      const collapsed = document.body.classList.toggle("abb-sb-collapsed");
+      try { localStorage.setItem("abb_sb_collapsed", collapsed ? "1" : "0"); } catch (_) {}
+    }
+  }
+
+  function buildSidebarHtml() {
+    const item = (key, icon, label, onclick) =>
+      `<button type="button" class="abb-sb-item" data-sb-key="${key}" title="${label}" onclick="${onclick}"><span class="abb-sb-ico">${icon}</span><span class="abb-sb-label">${label}</span></button>`;
+
+    return `
+      ${item("home", ICONS.home, "Beranda", "AbbV22Shell.go('home')")}
+
+      <div class="abb-sb-group-title">Jalur Sekolah</div>
+      ${item("sd", ICONS.book, "SD (Kelas 1–6)", "AbbV22Shell.go('sd')")}
+      ${item("smp", ICONS.book, "SMP (Kelas 7–9)", "AbbV22Shell.go('smp')")}
+      ${item("sma", ICONS.book, "SMA (Kelas 10–12)", "AbbV22Shell.go('sma')")}
+      ${item("snbt", ICONS.target, "UTBK-SNBT (7 Subtes)", "AbbV22Shell.go('snbt')")}
+      ${item("tka", ICONS.doc, "Mode TKA", "AbbV22Shell.go('route','/sekolah/tka')")}
+      ${item("guru", ICONS.doc, "Mode Guru & LKS", "AbbV22Shell.go('route','/guru')")}
+
+      <div class="abb-sb-group-title">SSCASN &amp; Kedinasan</div>
+      ${item("cpns", ICONS.shield, "CPNS 2026 (SKD/SKB)", "AbbV22Shell.go('route','/cpns')")}
+      ${item("pppk", ICONS.shield, "PPPK 2026", "AbbV22Shell.go('route','/pppk')")}
+      ${item("stan", ICONS.building, "PKN STAN", "AbbV22Shell.go('route','/kedinasan/pkn-stan')")}
+      ${item("ipdn", ICONS.building, "IPDN", "AbbV22Shell.go('route','/kedinasan/ipdn')")}
+      ${item("stis", ICONS.building, "Polstat STIS", "AbbV22Shell.go('route','/kedinasan/stis')")}
+      ${item("stmkg", ICONS.building, "STMKG", "AbbV22Shell.go('route','/kedinasan/stmkg')")}
+      ${item("ssn", ICONS.building, "Poltek SSN", "AbbV22Shell.go('route','/kedinasan/ssn')")}
+      ${item("stin", ICONS.building, "STIN", "AbbV22Shell.go('route','/kedinasan/stin')")}
+      ${item("kemenhub", ICONS.building, "SIPENCATAR Kemenhub", "AbbV22Shell.go('route','/kedinasan/kemenhub')")}
+      ${item("poltekpin", ICONS.building, "Poltekpin", "AbbV22Shell.go('route','/kedinasan/poltekpin')")}
+
+      <div class="abb-sb-group-title">Alat Belajar</div>
+      ${item("flashcard", ICONS.cards, "Flashcard Kilat", "AbbV22Shell.go('route','/flashcard')")}
+      ${item("cheatsheet", ICONS.doc, "Cheat Sheet H-1 (10 Mode)", "AbbV22Shell.go('route','/cheatsheet')")}
+      ${item("studio", ICONS.edit, "Studio Soal (14 Mode)", "AbbV22Shell.go('route','/studio')")}
+      ${item("referensi", ICONS.book, "Pustaka IEEE (596)", "AbbV22Shell.go('tab','referensi')")}
+      ${item("pengaturan", ICONS.settings, "Pengaturan & Backup", "AbbV22Shell.go('tab','pengaturan')")}
+    `;
+  }
+
+  function injectShell() {
+    if (typeof document === "undefined") return;
+    if (document.getElementById("abbGlobalSidebar")) return;
+
+    // 1. Add sidebar toggle button at start of .header-inner
+    const hi = document.querySelector("header.no-print .header-inner");
+    if (hi && !document.getElementById("abbSidebarToggleBtn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "abbSidebarToggleBtn";
+      btn.className = "abb-v22-menu-btn no-print";
+      btn.title = "Buka/tutup sidebar ([)";
+      btn.setAttribute("aria-label", "Buka atau tutup menu navigasi");
+      btn.innerHTML = ICONS.menu;
+      btn.onclick = toggleSidebar;
+      hi.insertBefore(btn, hi.firstChild);
+    }
+
+    // 2. Slim down topbar secondary controls into a tidy Utilitas popover
+    const tb = document.querySelector("header.no-print .toolbar");
+    if (tb && !document.getElementById("abbUtilWrap")) {
+      tb.querySelectorAll(".font-ctrl-group, button[onclick*='togglePrintFocus'], button[onclick*='openDonationModal']").forEach(el => {
+        el.classList.add("abb-hide-mobile");
+      });
+      const wrap = document.createElement("div");
+      wrap.id = "abbUtilWrap";
+      wrap.className = "abb-v22-util-wrap";
+      wrap.innerHTML = `
+        <button type="button" class="btn btn-ghost btn-sm" id="abbUtilBtn" title="Utilitas lainnya" aria-expanded="false">${ICONS.more}</button>
+        <div class="abb-v22-util-menu" id="abbUtilMenu" role="menu">
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('print')">🖨️ Mode Catatan / Cetak A4</button>
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('studio')">✍️ Studio Soal (14 Mode)</button>
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('cheatsheet')">📄 Cheat Sheet H-1</button>
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('font-down')">A- Perkecil Teks</button>
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('font-reset')">100% Reset Ukuran Teks</button>
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('font-up')">A+ Perbesar Teks</button>
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('donate')">💛 Dukung / Donasi Sukarela</button>
+          <button type="button" class="abb-v22-util-item" onclick="AbbV22Shell.util('settings')">⚙️ Pengaturan &amp; Backup</button>
+        </div>
+      `;
+      tb.appendChild(wrap);
+      const uBtn = wrap.querySelector("#abbUtilBtn");
+      const uMenu = wrap.querySelector("#abbUtilMenu");
+      uBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = uMenu.classList.toggle("open");
+        uBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      document.addEventListener("click", () => {
+        uMenu.classList.remove("open");
+        uBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    // 3. Inject backdrop + global sidebar OUTSIDE .abb-print-sheet (print-safe!)
+    const backdrop = document.createElement("div");
+    backdrop.id = "abbGlobalSidebarBackdrop";
+    backdrop.className = "no-print";
+    backdrop.onclick = closeDrawer;
+    document.body.appendChild(backdrop);
+
+    const aside = document.createElement("aside");
+    aside.id = "abbGlobalSidebar";
+    aside.className = "no-print";
+    aside.setAttribute("aria-label", "Navigasi Utama ABB");
+    aside.innerHTML = buildSidebarHtml();
+    document.body.appendChild(aside);
+
+    // 4. Inject mobile 4-tab bottom navigation bar
+    const bnav = document.createElement("nav");
+    bnav.id = "abbMobileBottomNav";
+    bnav.className = "no-print";
+    bnav.setAttribute("aria-label", "Navigasi Bawah Mobile");
+    bnav.innerHTML = `
+      <button type="button" class="abb-bnav-btn is-active" onclick="AbbV22Shell.go('home')">${ICONS.home}<span>Beranda</span></button>
+      <button type="button" class="abb-bnav-btn" onclick="AbbV22Shell.go('study')">${ICONS.book}<span>Belajar</span></button>
+      <button type="button" class="abb-bnav-btn" onclick="AbbV22Shell.go('tryout')">${ICONS.clock}<span>Try-Out</span></button>
+      <button type="button" class="abb-bnav-btn" onclick="AbbV22Shell.go('route','/studio')">${ICONS.edit}<span>Studio</span></button>
+    `;
+    document.body.appendChild(bnav);
+
+    document.body.classList.add("abb-sb-ready");
+    try {
+      if (localStorage.getItem("abb_sb_collapsed") === "1" && window.innerWidth >= 1024) {
+        document.body.classList.add("abb-sb-collapsed");
+      }
+    } catch (_) {}
+
+    // 5. Desktop keyboard shortcuts (only when not focused in input/textarea/select)
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "[") {
+        toggleSidebar();
+      } else if (e.key === "ArrowRight") {
+        const studyView = document.getElementById("view-belajar");
+        if (studyView && studyView.classList.contains("active") && typeof app !== "undefined" && app.navStudy) {
+          app.navStudy(1);
+        }
+      } else if (e.key === "ArrowLeft") {
+        const studyView = document.getElementById("view-belajar");
+        if (studyView && studyView.classList.contains("active") && typeof app !== "undefined" && app.navStudy) {
+          app.navStudy(-1);
+        }
+      } else if (/^[1-5a-eA-E]$/.test(e.key)) {
+        const studyView = document.getElementById("view-belajar");
+        if (!studyView || !studyView.classList.contains("active")) return;
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
+        const idx = map[e.key.toLowerCase()];
+        const optBtns = studyView.querySelectorAll(".opt-btn");
+        if (optBtns && optBtns[idx] && !optBtns[idx].disabled) optBtns[idx].click();
+      }
+    });
+  }
+
+  function highlight(key) {
+    document.querySelectorAll("#abbGlobalSidebar .abb-sb-item").forEach(el => {
+      el.classList.toggle("is-active", el.dataset.sbKey === key);
+    });
+  }
+
+  global.AbbV22Shell = {
+    toggleSidebar,
+    closeDrawer,
+    highlight,
+    go(kind, arg) {
+      runNav(() => {
+        if (typeof app === "undefined" || !app) return;
+        if (kind === "home") { app.closeWorkspaceOverlay?.(); app.goHome?.(); highlight("home"); }
+        else if (kind === "sd") { app.closeWorkspaceOverlay?.(); app.openSdMode?.(); highlight("sd"); }
+        else if (kind === "smp") { app.closeWorkspaceOverlay?.(); app.openSmpMode?.(); highlight("smp"); }
+        else if (kind === "sma") { app.closeWorkspaceOverlay?.(); app.openSmaMode?.(); highlight("sma"); }
+        else if (kind === "snbt") { app.closeWorkspaceOverlay?.(); app.selectMode?.("SNBT", "belajar"); highlight("snbt"); }
+        else if (kind === "study") { app.closeWorkspaceOverlay?.(); if (app.activeMode) app.switchTab?.("belajar"); else app.navigateRoute?.("/cpns/soal-skd-cpns"); }
+        else if (kind === "tryout") { app.closeWorkspaceOverlay?.(); if (app.activeMode) app.switchTab?.("tryout"); else app.navigateRoute?.("/cpns/tryout-skd"); }
+        else if (kind === "tab") { app.closeWorkspaceOverlay?.(); app.openGlobalTab?.(arg); highlight(arg); }
+        else if (kind === "route") { app.navigateRoute?.(arg); }
+      });
+    },
+    util(action) {
+      const m = document.getElementById("abbUtilMenu");
+      if (m) m.classList.remove("open");
+      if (typeof app === "undefined" || !app) return;
+      if (action === "print") app.togglePrintFocus?.();
+      else if (action === "studio") app.navigateRoute?.("/studio");
+      else if (action === "cheatsheet") app.navigateRoute?.("/cheatsheet");
+      else if (action === "font-down") app.changeFont?.(-1);
+      else if (action === "font-up") app.changeFont?.(1);
+      else if (action === "font-reset") app.setFontSize?.(16, false);
+      else if (action === "donate") app.openDonationModal?.("direct");
+      else if (action === "settings") app.openGlobalTab?.("pengaturan");
+    }
+  };
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectShell);
+    else injectShell();
   }
 })(typeof window !== "undefined" ? window : globalThis);
 

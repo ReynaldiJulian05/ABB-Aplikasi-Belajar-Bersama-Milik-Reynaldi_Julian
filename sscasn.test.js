@@ -120,11 +120,11 @@ test("v19 SMP/SMA IEEE bibliography [303]-[360], unified homepage, and study boo
   });
   assert.ok(ctx.getSmpSmaRef(11, "Fisika").ieeeRefNos.includes(357)); // OpenStax Physics
 
-  // Unified homepage check: no duplicate .home-cat-grid, exactly 3 .home-section-block with data-home-cat
+  // Unified homepage check (v20+): no duplicate .home-cat-grid, 2 unified .home-section-block (sekolah + sscasn_kedinasan)
   const html = fs.readFileSync(path.join(__dirname, "ABB-Aplikasi-Belajar-Bersama-v15", "index.html"), "utf8");
   assert.equal(html.includes('class="home-cat-grid"'), false);
-  const blocks = html.match(/class="home-section-block"\s+data-home-cat="(sekolah|sscasn|kedinasan)"/g) || [];
-  assert.equal(blocks.length, 3);
+  const blocks = html.match(/class="home-section-block"\s+data-home-cat="(sekolah|sscasn_kedinasan[^"]*)"/g) || [];
+  assert.equal(blocks.length, 2);
   assert.ok(html.includes('id="refTabSMP"') && html.includes('id="refTabSMA"'));
 
   // Study boosters check
