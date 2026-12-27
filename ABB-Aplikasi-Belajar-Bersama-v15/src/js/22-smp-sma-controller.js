@@ -446,6 +446,7 @@
           <div class="smpsma-subtabs no-print">
             <button type="button" class="smpsma-subtab-btn ${this.smpsmaSubtab === "belajar" ? "active" : ""}" onclick="app.smpsmaSetSubtab('belajar')">💡 Mode Belajar</button>
             <button type="button" class="smpsma-subtab-btn ${this.smpsmaSubtab === "materi" ? "active" : ""}" onclick="app.smpsmaSetSubtab('materi')">📚 Ringkasan Materi</button>
+            <button type="button" class="smpsma-subtab-btn ${this.smpsmaSubtab === "buku" ? "active" : ""}" onclick="app.smpsmaSetSubtab('buku')">📖 Buku Resmi SIBI</button>
             <button type="button" class="smpsma-subtab-btn ${this.smpsmaSubtab === "tryout" ? "active" : ""}" onclick="app.smpsmaSetSubtab('tryout')">⏱️ Try-Out Kelas ${k}</button>
             <button type="button" class="smpsma-subtab-btn ${this.smpsmaSubtab === "mistakes" ? "active" : ""}" onclick="app.smpsmaSetSubtab('mistakes')">📕 Buku Salah (${(p.mistakes || []).length})</button>
             <button type="button" class="smpsma-subtab-btn ${this.smpsmaSubtab === "bookmarks" ? "active" : ""}" onclick="app.smpsmaSetSubtab('bookmarks')">🔖 Catatan (${(p.bookmarks || []).length})</button>
@@ -504,6 +505,23 @@
               <summary>${mod.title}<span>▼</span></summary>
               <div class="materi-body">${mod.body}</div>
             </details>`).join("")}
+        `;
+        return;
+      }
+
+      if (this.smpsmaSubtab === "buku") {
+        const catalogHtml = (typeof window !== "undefined" && typeof window.renderSmpSmaSibiCatalogHtml === "function")
+          ? window.renderSmpSmaSibiCatalogHtml(m.jenjang, 0, this.smpsmaMapelFilter, this.smpsmaSearch)
+          : `<div class="stat-box">Katalog buku resmi SIBI belum dimuat.</div>`;
+        stage.innerHTML = `
+          <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0 0 4px;">📖 Katalog Buku Teks Resmi SIBI Kemendikdasmen — ${m.jenjang} (Kelas ${m.jenjang === "SMP" ? "7–9" : "10–12"})</h3>
+              <small style="color:var(--text-muted);">100% legal &amp; gratis dari Pusat Perbukuan Kemendikdasmen RI, Perpusnas &amp; Pusmendik (terhubung ke Daftar Pustaka IEEE [303]–[360]).</small>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="app.navigateRoute ? app.navigateRoute('/referensi') : app.openGlobalTab('referensi', '${m.jenjang}')">📚 Buka Semua Pustaka IEEE</button>
+          </div>
+          ${catalogHtml}
         `;
         return;
       }
@@ -567,7 +585,7 @@
             </div>
             <div class="notebook-section"><strong>1. Konsep / Rumus Inti:</strong><div style="margin-top:4px;font-size:0.93rem;">${esc(q.konsepInti)}</div></div>
             <div class="notebook-section"><strong>2. Langkah Pengerjaan &amp; Pembahasan:</strong><div style="margin-top:4px;font-size:0.93rem;">${esc(q.pembahasan)}</div></div>
-            <div class="notebook-section" style="border-left:4px solid ${m.color};"><strong>3. ✍️ Poin Ringkas Siap Catat:</strong><ul style="margin:6px 0 0 18px;font-size:0.92rem;"><li><strong>Trik Cepat:</strong> ${esc(q.tips)}</li><li><strong>Aturan Emas:</strong> ${esc(q.aturanEmas)}</li><li><strong>Sumber:</strong> ${esc(q.sumberReferensi)}</li></ul></div>
+            <div class="notebook-section" style="border-left:4px solid ${m.color};"><strong>3. ✍️ Poin Ringkas Siap Catat:</strong><ul style="margin:6px 0 0 18px;font-size:0.92rem;"><li><strong>Trik Cepat:</strong> ${esc(q.tips)}</li><li><strong>Aturan Emas:</strong> ${esc(q.aturanEmas)}</li><li><strong>Sumber Resmi:</strong> ${esc(q.sumberReferensi)} ${Array.isArray(q.ieeeRefNos) ? q.ieeeRefNos.map(no => `<button type="button" class="badge" style="border:none;cursor:pointer;background:#e0e7ff;color:#1e3a8a;" onclick="app.openGlobalTab('referensi','${m.jenjang}')">[${no}]</button>`).join(" ") : ""} ${q.sumberUrl ? `<a href="${q.sumberUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;text-decoration:underline;margin-left:4px;">📖 SIBI</a>` : ""}</li></ul></div>
           </div>`;
       }
 

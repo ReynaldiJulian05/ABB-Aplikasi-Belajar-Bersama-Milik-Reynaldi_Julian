@@ -84,15 +84,54 @@ test("Expansion suites evaluate PPPK, TKA MCMA, Kesamaptaan, and .abbpack.json Q
   loadScript(ctx, "38-expansion-suites.js");
   const E = ctx.AbbExpansionSuites;
 
-  assert.equal(E.evaluatePppk({ 0: 0, 1: 0, 2: 0, 3: 0 }).pct, 100);
+  assert.ok(E.PPPK_QUESTIONS.length >= 24);
+  const allBest = {};
+  E.PPPK_QUESTIONS.forEach((_, idx) => { allBest[idx] = 0; });
+  assert.equal(E.evaluatePppk(allBest).pct, 100);
   assert.equal(E.evaluateTkaMcma([2, 0], [0, 2]), true);
   assert.equal(E.evaluateTkaMcma([0, 1], [0, 2]), false);
   assert.ok(E.evaluateKesamaptaan({ lari12m: 2800, pushUp: 40, sitUp: 40 }).avg >= 80);
+  assert.ok(E.INTERVIEW_BANK.length >= 12);
+  assert.equal(E.evaluateStarSelfCheck([true, true, true, true, true]).score, 100);
+  assert.ok(E.TKA_PACKS.SD && E.TKA_PACKS.SMP && E.TKA_PACKS.SMA);
 
   const badPack = E.validateAbbPack({ questions: [{ soal: "Tes", opsi: ["a", "b", "c", "d"], pembahasan: "Opsi A benar." }] });
   assert.equal(badPack.ok, false);
   const goodPack = E.validateAbbPack({ questions: [{ soal: "Tes", opsi: ["a", "b", "c", "d"], pembahasan: "Pilihan tersebut tepat sesuai kaidah." }] });
   assert.equal(goodPack.ok, true);
+});
+
+test("v19 SMP/SMA IEEE bibliography [303]-[360], unified homepage, and study boosters", () => {
+  const ctx = { console, Math, Date, Set, Map, Array, Object, Number, String, JSON, RegExp, isNaN, parseInt, parseFloat };
+  ctx.window = ctx;
+  ctx.IEEE_REFERENCES_V12 = [];
+  ctx.VERIFIED_REFERENCES = [];
+  vm.createContext(ctx);
+  loadScript(ctx, "39-refs-smp-sma-ieee.js");
+  loadScript(ctx, "40-v19-study-boosters.js");
+
+  assert.equal(ctx.ABB_REFS_303_360.length, 58);
+  const nos = new Set(ctx.ABB_REFS_303_360.map(r => r.no));
+  assert.equal(nos.size, 58);
+  assert.equal(Math.min(...nos), 303);
+  assert.equal(Math.max(...nos), 360);
+  [7, 8, 9, 10, 11, 12].forEach(k => {
+    assert.ok(ctx.getSmpSmaRef(k, "Matematika").ieeeRefNos.length >= 1);
+  });
+  assert.ok(ctx.getSmpSmaRef(11, "Fisika").ieeeRefNos.includes(357)); // OpenStax Physics
+
+  // Unified homepage check: no duplicate .home-cat-grid, exactly 3 .home-section-block with data-home-cat
+  const html = fs.readFileSync(path.join(__dirname, "ABB-Aplikasi-Belajar-Bersama-v15", "index.html"), "utf8");
+  assert.equal(html.includes('class="home-cat-grid"'), false);
+  const blocks = html.match(/class="home-section-block"\s+data-home-cat="(sekolah|sscasn|kedinasan)"/g) || [];
+  assert.equal(blocks.length, 3);
+  assert.ok(html.includes('id="refTabSMP"') && html.includes('id="refTabSMA"'));
+
+  // Study boosters check
+  assert.ok(Object.keys(ctx.AbbBoosters.FLASHCARD_DECKS).length >= 5);
+  assert.ok(ctx.AbbBoosters.DOC_CHECKLISTS.CPNS.length >= 5);
+  const svg = ctx.AbbBoosters.buildScoreTrendSvg([320, 360, 410], 311, "CPNS");
+  assert.ok(svg.includes("<svg") && svg.includes("polyline"));
 });
 
 test("2026 bank expansion adds BARU 2026 SVG Matriks 3x3 items with 5 opsiSvg thumbnails", () => {

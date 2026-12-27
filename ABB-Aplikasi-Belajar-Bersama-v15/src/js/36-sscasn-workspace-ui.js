@@ -22,6 +22,8 @@
     document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
     const wsNav = document.getElementById("workspaceNav");
     if (wsNav) wsNav.style.display = "none";
+    const bc = document.getElementById("globalBreadcrumb");
+    if (bc) { bc.classList.remove("show"); bc.innerHTML = ""; }
     const hBtn = document.getElementById("homeSwitchBtn");
     if (hBtn) hBtn.style.display = "inline-flex";
     const el = ensureOverlayContainer();
@@ -45,39 +47,39 @@
           </div>
         </div>
         <h2 style="margin:0 0 6px;">📚 Jalur Sekolah — Kurikulum Merdeka (SD, SMP, SMA &amp; UTBK-SNBT)</h2>
-        <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">Pilih jenjang dan kelas belajarmu di bawah ini. Seluruh materi, LKS interaktif, Try-Out, dan 196+ buku SIBI/referensi 100% gratis &amp; offline.</p>
+        <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">Pilih jenjang dan kelas belajarmu di bawah ini. Seluruh materi, LKS interaktif, Try-Out, dan 360 referensi resmi IEEE 100% gratis &amp; offline.</p>
         <div class="sekolah-3col">
           <div class="sekolah-col-card">
             <span class="badge" style="background:#fef3c7;color:#92400e;">FASE A, B &amp; C</span>
             <h3 style="margin:8px 0 4px;">🎒 SD (Kelas 1–6)</h3>
             <p style="font-size:0.83rem;color:var(--text-muted);margin:0;">Visual SVG, Audio TTS, LKS mini &amp; buku SIBI.</p>
             <div class="sekolah-grade-list">
-              ${[1, 2, 3, 4, 5, 6].map(k => `<button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/sekolah/sd/kelas-${k}')">Kelas ${k}</button>`).join("")}
+              ${[1, 2, 3, 4, 5, 6].map(k => `<button type="button" class="btn btn-sm" onclick="app.navigateRoute('/sekolah/sd/kelas-${k}')">Kelas ${k}</button>`).join("")}
             </div>
           </div>
           <div class="sekolah-col-card">
             <span class="badge" style="background:#d1fae5;color:#065f46;">FASE D</span>
             <h3 style="margin:8px 0 4px;">📗 SMP (Kelas 7–9)</h3>
-            <p style="font-size:0.83rem;color:var(--text-muted);margin:0;">6 mapel Kurikulum Merdeka + Coretan Digital.</p>
+            <p style="font-size:0.83rem;color:var(--text-muted);margin:0;">6 mapel Kurikulum Merdeka + Buku Resmi SIBI.</p>
             <div class="sekolah-grade-list">
-              ${[7, 8, 9].map(k => `<button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/sekolah/smp/kelas-${k}')">Kelas ${k}</button>`).join("")}
+              ${[7, 8, 9].map(k => `<button type="button" class="btn btn-sm" onclick="app.navigateRoute('/sekolah/smp/kelas-${k}')">Kelas ${k}</button>`).join("")}
               <button type="button" class="btn btn-sm" style="background:#059669;color:#fff;border-color:#059669;" onclick="app.openSmpMode()">Semua SMP</button>
             </div>
           </div>
           <div class="sekolah-col-card">
             <span class="badge" style="background:#ede9fe;color:#5b21b6;">FASE E, F &amp; PTN</span>
             <h3 style="margin:8px 0 4px;">🎓 SMA (Kelas 10–12 + SNBT)</h3>
-            <p style="font-size:0.83rem;color:var(--text-muted);margin:0;">11 mapel IPA/IPS/Bahasa + 7 Subtes UTBK-SNBT.</p>
+            <p style="font-size:0.83rem;color:var(--text-muted);margin:0;">11 mapel IPA/IPS/Bahasa + Buku SIBI &amp; UTBK-SNBT.</p>
             <div class="sekolah-grade-list">
-              ${[10, 11, 12].map(k => `<button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/sekolah/sma/kelas-${k}')">Kelas ${k}</button>`).join("")}
-              <button type="button" class="btn btn-primary btn-sm" style="background:#0891b2;border-color:#0891b2;" onclick="AbbRouter && AbbRouter.navigate('/utbk-snbt')">UTBK-SNBT</button>
+              ${[10, 11, 12].map(k => `<button type="button" class="btn btn-sm" onclick="app.navigateRoute('/sekolah/sma/kelas-${k}')">Kelas ${k}</button>`).join("")}
+              <button type="button" class="btn btn-primary btn-sm" style="background:#0891b2;border-color:#0891b2;" onclick="app.navigateRoute('/utbk-snbt')">UTBK-SNBT</button>
             </div>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
-          <button type="button" class="btn btn-warning btn-sm" onclick="AbbRouter && AbbRouter.navigate('/sekolah/tka')">🧩 Mode TKA Pusmendik (PG/MCMA/Kategori)</button>
-          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/guru')">👩‍🏫 Mode Guru &amp; Cetak LKS</button>
-          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/studio')">🎨 Authoring Studio</button>
+          <button type="button" class="btn btn-warning btn-sm" onclick="app.navigateRoute('/sekolah/tka')">🧩 Mode TKA Pusmendik (SD/SMP/SMA)</button>
+          <button type="button" class="btn btn-sm" onclick="app.openGuruFromContext ? app.openGuruFromContext('SD') : app.navigateRoute('/guru')">👩‍🏫 Mode Guru &amp; Cetak LKS</button>
+          <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/studio')">🎨 Authoring Studio</button>
         </div>
       </div>
     `);
@@ -85,8 +87,11 @@
 
   function renderWorkspaceDashboard(track) {
     const isCpns = track === "CPNS";
-    const pool = isCpns ? app.cpnsPool : app.stanPool;
-    const prog = isCpns ? app.progressSscasn : app.progressStan;
+    if (typeof app !== "undefined" && app && ((!app.cpnsPool || !app.cpnsPool.length) && typeof app.initPools === "function")) {
+      try { app.initPools(); } catch (_) {}
+    }
+    const pool = (isCpns ? app.cpnsPool : app.stanPool) || [];
+    const prog = (isCpns ? app.progressSscasn : app.progressStan) || { answers: {}, history: [] };
     const answered = Object.keys(prog.answers || {}).length;
     const twkCnt = pool.filter(q => q.subtes === "TWK").length;
     const tiuCnt = pool.filter(q => q.subtes === "TIU").length;
@@ -394,29 +399,95 @@
   /* ==================== PEMBAHASAN 5 LAPIS TAHAN-ACAK ==================== */
   if (typeof app !== "undefined" && app) {
     const _prevRenderStudy = app.renderStudyQuestion ? app.renderStudyQuestion.bind(app) : null;
+    const _prevGoHome = app.goHome ? app.goHome.bind(app) : null;
+    const _prevSelectMode = app.selectMode ? app.selectMode.bind(app) : null;
+
+    function syncBadgeTheme(mode) {
+      const badge = document.getElementById("activeModeBadge");
+      if (badge) badge.setAttribute("data-mode-theme", mode || "ABB");
+    }
 
     Object.assign(app, {
+      navigateRoute(path, fallbackFn) {
+        try {
+          if (global.AbbRouter && typeof global.AbbRouter.navigate === "function") {
+            global.AbbRouter.navigate(path);
+            return;
+          }
+        } catch (err) {
+          console.warn("[ABB] navigateRoute fallback:", err);
+        }
+        if (typeof fallbackFn === "function") fallbackFn();
+        else if (path === "/cpns") this.openTrackWorkspace("CPNS", "dashboard");
+        else if (path === "/pkn-stan") this.openTrackWorkspace("STAN", "dashboard");
+        else if (path === "/sekolah") this.openCategoryPage("sekolah");
+        else if (path === "/") this.goHome();
+      },
+      returnToActiveDashboard() {
+        const m = this.activeMode;
+        if (m === "CPNS") this.navigateRoute("/cpns", () => this.openTrackWorkspace("CPNS", "dashboard"));
+        else if (m === "STAN") this.navigateRoute("/pkn-stan", () => this.openTrackWorkspace("STAN", "dashboard"));
+        else if (m === "PPPK") this.navigateRoute("/pppk");
+        else if (m === "SNBT") this.navigateRoute("/sekolah");
+        else this.goHome();
+      },
+      goHome(fromRouter) {
+        this.closeWorkspaceOverlay();
+        if (_prevGoHome) _prevGoHome();
+        syncBadgeTheme("ABB");
+        const backBtn = document.getElementById("wsBackToDashBtn");
+        if (backBtn) backBtn.style.display = "none";
+        if (!fromRouter && global.AbbRouter && typeof global.AbbRouter.navigate === "function") {
+          global.AbbRouter.navigate("/", { skipAction: true, replace: true });
+        }
+        if (typeof this.renderHomeBoosters === "function") this.renderHomeBoosters();
+      },
+      selectMode(mode, initialTab) {
+        this.closeWorkspaceOverlay();
+        if (_prevSelectMode) _prevSelectMode(mode, initialTab);
+        syncBadgeTheme(mode);
+      },
       openCategoryPage(cat, fromRouter) {
         if (!fromRouter && global.AbbRouter) global.AbbRouter.navigate("/" + cat, { skipAction: true });
         if (cat === "sekolah") renderCategorySekolah();
       },
-      openTrackWorkspace,
+      openTrackWorkspace(track, section, fromRouter) {
+        syncBadgeTheme(track);
+        return openTrackWorkspace(track, section, fromRouter);
+      },
       closeWorkspaceOverlay() {
         const ov = document.getElementById("abbV18OverlayView");
         if (ov) ov.classList.remove("active");
       },
       filterHomeCategories(cat) {
-        document.querySelectorAll(".home-pill").forEach(p => p.classList.toggle("active", p.dataset.cat === cat));
-        document.querySelectorAll("[data-home-cat]").forEach(el => {
-          const tags = (el.dataset.homeCat || "").split(" ");
-          el.style.display = (cat === "ALL" || tags.includes(cat)) ? "" : "none";
+        const target = cat || "ALL";
+        const searchEl = document.getElementById("homeSearchInput");
+        if (searchEl) searchEl.value = "";
+        document.querySelectorAll(".home-pill").forEach(p => p.classList.toggle("active", p.dataset.cat === target));
+        document.querySelectorAll(".home-section-block").forEach(sec => {
+          const tags = (sec.dataset.homeCat || "").split(" ");
+          const show = (target === "ALL" || tags.includes(target));
+          sec.style.display = show ? "" : "none";
+          sec.querySelectorAll(".mode-card").forEach(c => { c.style.display = ""; });
         });
+        const emptyEl = document.getElementById("homeEmptySearch");
+        if (emptyEl) emptyEl.style.display = "none";
       },
       searchHomeCards(query) {
         const kw = String(query || "").toLowerCase().trim();
-        document.querySelectorAll("[data-home-cat]").forEach(el => {
-          el.style.display = (!kw || el.textContent.toLowerCase().includes(kw)) ? "" : "none";
+        let totalVisible = 0;
+        document.querySelectorAll(".home-section-block").forEach(sec => {
+          let secMatches = 0;
+          sec.querySelectorAll(".mode-card").forEach(card => {
+            const hay = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+            const ok = (!kw || hay.includes(kw));
+            card.style.display = ok ? "" : "none";
+            if (ok) { secMatches++; totalVisible++; }
+          });
+          sec.style.display = secMatches > 0 ? "" : "none";
         });
+        const emptyEl = document.getElementById("homeEmptySearch");
+        if (emptyEl) emptyEl.style.display = (kw && totalVisible === 0) ? "block" : "none";
       },
       startBaru2026Drill(track) {
         this.closeWorkspaceOverlay();

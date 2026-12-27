@@ -37,7 +37,7 @@
 
     app.renderReferences = function (filterMode) {
       const f = filterMode || "ALL";
-      const allFilters = ["ALL", "CPNS", "PPPK", "STAN", "KEDINASAN", "SNBT", "SD", "SEKOLAH", "PSY", "A11Y", "INTL"];
+      const allFilters = ["ALL", "CPNS", "PPPK", "STAN", "KEDINASAN", "SNBT", "SD", "SMP", "SMA", "SEKOLAH", "PSY", "A11Y", "INTL"];
       allFilters.forEach(m => {
         const b = document.getElementById("refTab" + m);
         if (b) b.classList.toggle("active", m === f);
@@ -51,14 +51,14 @@
           : ABB_REFS_197_302);
       const kw = (document.getElementById("refSearchInput")?.value || "").toLowerCase().trim();
       const filtered = src.filter(r => {
-        const matchMode = f === "ALL" || r.mode === f || (f === "SEKOLAH" && (r.mode === "SD" || r.mode === "SEKOLAH"));
+        const matchMode = f === "ALL" || r.mode === f || (f === "SEKOLAH" && (r.mode === "SD" || r.mode === "SMP" || r.mode === "SMA" || r.mode === "SEKOLAH"));
         if (!matchMode) return false;
         if (!kw) return true;
         return (`[${r.no}] ${r.kat} ${r.text}`).toLowerCase().includes(kw);
       });
       const countEl = document.getElementById("refResultCount");
       if (countEl) countEl.textContent = `Menampilkan ${filtered.length} dari ${src.length} referensi IEEE`;
-      container.innerHTML = filtered.slice(0, 320).map(r => `
+      container.innerHTML = filtered.slice(0, 420).map(r => `
         <div class="ref-card-v18" style="display:flex; gap:12px; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:var(--surface-alt);">
           <div style="min-width:38px; height:34px; border-radius:8px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.84rem; flex-shrink:0;">[${r.no}]</div>
           <div style="flex:1; min-width:0;">

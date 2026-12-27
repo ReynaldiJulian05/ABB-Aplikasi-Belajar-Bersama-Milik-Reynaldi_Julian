@@ -223,12 +223,13 @@
       });
     });
 
-    // 7. 196 Verified IEEE References
+    // 7. 360 Verified IEEE References (incl. SMP/SMA SIBI [303]-[360])
     const refs = src.IEEE_REFERENCES_V12 || src.VERIFIED_REFERENCES || (typeof IEEE_REFERENCES_V12 !== "undefined" ? IEEE_REFERENCES_V12 : []);
     if (Array.isArray(refs)) {
       refs.forEach((r) => {
         if (!r) return;
-        const cite = r.citation || r.ieee || r.judul || r.title || "";
+        const cite = stripHtml(r.shortTitle || r.citation || r.ieee || r.judul || r.title || r.text || "");
+        const fullTxt = stripHtml(r.text || cite);
         items.push({
           id: "ref-ieee-" + r.no,
           refNo: r.no,
@@ -237,11 +238,67 @@
           trackLabel: `IEEE [${r.no}]`,
           badge: r.kat || r.mode || "IEEE",
           title: `[${r.no}] ${cite.slice(0, 105)}`,
-          snippet: cite,
-          searchText: normalizeText(`[${r.no}] ${r.no} ${r.mode || ""} ${r.kat || ""} ${cite} ieee referensi pustaka`)
+          snippet: fullTxt.slice(0, 160),
+          searchText: normalizeText(`[${r.no}] ${r.no} ${r.mode || ""} ${r.kat || ""} ${r.isbn || ""} ${r.mapel || ""} ${cite} ${fullTxt} ieee referensi pustaka sibi`)
         });
       });
     }
+
+    // 8. v18/v19 Modules: SKB, Doc Index, Flashcard, Cheat Sheet, Mode Guru, Psikotes/STAR, PPPK, TKA
+    const quickModules = [
+      { id: "mod-cpns", route: "/cpns", track: "CPNS", title: "Dashboard SSCASN CPNS 2026 (674/2026)", snippet: "Kisi-kisi 2026, Materi TWK/TIU/TKP, SKB BKN, Kalkulator 40:60, Pre-Test & CAT Try-Out.", kw: "sscasn cpns dashboard skd 674 tkp 166" },
+      { id: "mod-stan", route: "/pkn-stan", track: "STAN", title: "Dashboard SPMB PKN STAN 2026 (406/2026)", snippet: "SKD + TPA & TBI Seleksi Lanjutan, Pustaka Fiskal/SAP PMK 100/2025.", kw: "pkn stan spmb dashboard 406 fiskal sap tpa tbi" },
+      { id: "mod-pppk", route: "/pppk", track: "PPPK", title: "Mode SSCASN PPPK 2026 (24 Soal Skor 4–1)", snippet: "8 kompetensi Manajerial PermenPAN-RB 38/2017, Soskul, dan Wawancara.", kw: "pppk manajerial soskul wawancara perekat bangsa" },
+      { id: "mod-tka", route: "/sekolah/tka", track: "SEKOLAH", title: "Mode TKA Pusmendik (SD, SMP, SMA)", snippet: "PG Tunggal, PG Kompleks MCMA, dan Tabel Kategori Benar/Salah.", kw: "tka pusmendik mcma kategori sd smp sma" },
+      { id: "mod-guru", route: "/guru", track: "GURU", title: "Mode Guru — Cetak LKS & Kunci Jawaban Multi-Jenjang", snippet: "Pilih SD/SMP/SMA/SNBT/CPNS/STAN + jumlah soal kustom 1–50 & kop A4.", kw: "guru lks cetak pdf soal kustom sd smp sma" },
+      { id: "mod-psikotes", route: "/cpns/psikotes", track: "PSIKOTES", title: "Suite Psikotes, Kesamaptaan & Panduan Wawancara STAR", snippet: "Mini Kraepelin/Pauli, kalkulator kesamaptaan, 12+ contoh wawancara STAR & timer 2 menit.", kw: "psikotes wawancara star kraepelin pauli kesamaptaan" },
+      { id: "mod-kedinasan", route: "/kedinasan", track: "KEDINASAN", title: "Direktori 8 Sekolah Kedinasan Indonesia", snippet: "PKN STAN, STIS, STMKG, IPDN, SSN, STIN, Kemenhub, Poltekpin.", kw: "kedinasan stis stmkg ipdn ssn stin kemenhub poltekpin" },
+      { id: "mod-flashcard", route: "/flashcard", track: "UMUM", title: "Flashcard Kilat (Active Recall Balik Kartu)", snippet: "UUD 1945, BerAKHLAK, EYD V, Rumus SMP–SMA, SAP PKN STAN.", kw: "flashcard kartu hafalan active recall berakhlak uud eyd" },
+      { id: "mod-cheatsheet", route: "/cheatsheet", track: "UMUM", title: "Cheat Sheet 1 Halaman A4 (Ringkasan H-1 Ujian)", snippet: "Rumus cepat TIU, Pasal kunci UUD 1945, EYD V, SMP–SMA, dan SAP STAN.", kw: "cheat sheet ringkasan h-1 cetak pdf rumus" }
+    ];
+    quickModules.forEach((m) => {
+      items.push({
+        id: m.id,
+        route: m.route,
+        category: "materi",
+        track: m.track,
+        trackLabel: "Fitur Cepat",
+        badge: "🚀 Modul",
+        title: m.title,
+        snippet: m.snippet,
+        searchText: normalizeText(`${m.title} ${m.snippet} ${m.kw}`)
+      });
+    });
+
+    const skbList = (src.ABB_SKB_CATALOG && src.ABB_SKB_CATALOG.formations) || [];
+    skbList.forEach((f) => {
+      items.push({
+        id: "skb-" + f.id,
+        route: "/cpns/skb",
+        category: "materi",
+        track: "CPNS",
+        trackLabel: "SKB BKN",
+        badge: f.klaster || "SKB",
+        title: `SKB: ${f.nama}`,
+        snippet: (f.kisi || []).join(" • ").slice(0, 150),
+        searchText: normalizeText(`skb cpns ${f.nama} ${f.rumpun || ""} ${(f.kisi || []).join(" ")}`)
+      });
+    });
+
+    const docList = (src.ABB_DOC_INDEX && src.ABB_DOC_INDEX.documents) || [];
+    docList.forEach((d) => {
+      items.push({
+        id: "doc-" + d.id,
+        route: "/cpns/indeks-dokumen",
+        category: "materi",
+        track: d.track || "CPNS",
+        trackLabel: "Dokumen Resmi",
+        badge: d.ieeeRefNo ? `[${d.ieeeRefNo}]` : "Regulasi",
+        title: d.title,
+        snippet: (d.excerpt || "").slice(0, 150),
+        searchText: normalizeText(`regulasi dokumen ${d.title} ${d.excerpt || ""} ${d.track || ""}`)
+      });
+    });
 
     return items;
   }
@@ -494,13 +551,21 @@
           app.switchTab("referensi");
         }
         setTimeout(() => {
-          const refInput = document.getElementById("refSearch");
+          const refInput = document.getElementById("refSearchInput") || document.getElementById("refSearch");
           if (refInput) {
             refInput.value = String(item.refNo || "");
             refInput.dispatchEvent(new Event("input"));
           }
           if (typeof app.showToast === "function") app.showToast(`📖 Membuka Referensi IEEE [${item.refNo}]`);
         }, 80);
+        return;
+      }
+
+      // 1b. Direct Clean URL Route jump (SKB, Doc Index, Flashcard, Cheat Sheet, Guru, Psikotes, PPPK, TKA)
+      if (item.route) {
+        if (typeof app.navigateRoute === "function") app.navigateRoute(item.route);
+        else if (window.AbbRouter) window.AbbRouter.navigate(item.route);
+        if (typeof app.showToast === "function") app.showToast(`🚀 Membuka ${item.title}`);
         return;
       }
 

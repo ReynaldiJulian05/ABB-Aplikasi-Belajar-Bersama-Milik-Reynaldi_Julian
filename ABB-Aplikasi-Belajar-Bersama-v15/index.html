@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="./src/css/06-v16-smp-sma-ux.css" />
   <link rel="stylesheet" href="./src/css/07-v17-labs-search-dark.css" />
   <link rel="stylesheet" href="./src/css/08-v18-sscasn-router-workspace.css" />
+  <link rel="stylesheet" href="./src/css/09-v19-ui-polish.css" />
 </head>
 <body>
 
@@ -103,6 +104,13 @@
 <header class="no-print">
   <div class="header-inner">
     <div class="brand" onclick="app.goHome()">
+      <span class="brand-logo-svg" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 9.5C5 8.1 6.1 7 7.5 7H16.5C17.3 7 18 7.7 18 8.5V28.5C18 27.7 17.3 27 16.5 27H7.5C6.1 27 5 25.9 5 24.5V9.5Z" fill="#0f172a"/>
+          <path d="M31 9.5C31 8.1 29.9 7 28.5 7H19.5C18.7 7 18 7.7 18 8.5V28.5C18 27.7 18.7 27 19.5 27H28.5C29.9 27 31 25.9 31 24.5V9.5Z" fill="#ffffff"/>
+          <path d="M18 11L19.4 13.8L22.5 14.3L20.2 16.5L20.8 19.6L18 18.1L15.2 19.6L15.8 16.5L13.5 14.3L16.6 13.8L18 11Z" fill="#f59e0b"/>
+        </svg>
+      </span>
       <span class="brand-badge" id="activeModeBadge">ABB</span>
       <div>
         <h1>ABB — Aplikasi Belajar Bersama <span class="brand-by">by Reynaldi Julian</span></h1>
@@ -144,12 +152,13 @@
 
 <nav class="tabs no-print" id="workspaceNav" style="display:none;">
   <div class="tabs-inner">
-    <button class="tab-btn active" data-tab="belajar" onclick="app.switchTab('belajar')">💡 1. Mode Belajar (Auto-Reset)</button>
-    <button class="tab-btn" data-tab="materi" onclick="app.switchTab('materi')">📚 2. Perpustakaan Materi, LKS &amp; Video</button>
-    <button class="tab-btn" data-tab="tryout" onclick="app.switchTab('tryout')">⏱️ 3. Mode Try-Out</button>
-    <button class="tab-btn" data-tab="analitik" onclick="app.switchTab('analitik')">📊 4. Analitik, Buku Salah &amp; Catatan</button>
-    <button class="tab-btn" data-tab="referensi" onclick="app.switchTab('referensi')">📖 5. Daftar Pustaka IEEE (302)</button>
-    <button class="tab-btn" data-tab="pengaturan" onclick="app.switchTab('pengaturan')">⚙️ 6. Pengaturan &amp; Profil</button>
+    <button class="tab-btn active" data-tab="belajar" onclick="app.switchTab('belajar')">💡 1. Mode Belajar</button>
+    <button class="tab-btn" data-tab="materi" onclick="app.switchTab('materi')">📚 2. Materi &amp; LKS</button>
+    <button class="tab-btn" data-tab="tryout" onclick="app.switchTab('tryout')">⏱️ 3. Try-Out</button>
+    <button class="tab-btn" data-tab="analitik" onclick="app.switchTab('analitik')">📊 4. Analitik &amp; Salah</button>
+    <button class="tab-btn" data-tab="referensi" onclick="app.switchTab('referensi')">📖 5. Pustaka IEEE (360)</button>
+    <button class="tab-btn" data-tab="pengaturan" onclick="app.switchTab('pengaturan')">⚙️ 6. Pengaturan</button>
+    <button type="button" class="tab-btn ws-back-dash-btn" id="wsBackToDashBtn" onclick="app.returnToActiveDashboard()" style="display:none;">← Dashboard</button>
   </div>
 </nav>
 
@@ -159,22 +168,49 @@
 <main>
   <!-- ==================== HOMEPAGE (BERANDA MULTI-MODE) ==================== -->
   <section id="view-home" class="view-panel active">
-    <div class="card" style="background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:#fff; border:none;">
-      <div style="max-width:820px;">
-        <span class="badge" style="background:#f59e0b; color:#0f172a; margin-bottom:10px;">PLATFORM BELAJAR MANDIRI 100% GRATIS</span>
-        <h2 style="margin:6px 0 10px; font-size:1.7rem; line-height:1.25;">Belajar Mandiri SD, SMP, SMA, UTBK-SNBT &amp; SPMB PKN STAN — 100% Gratis!</h2>
-        <p style="margin:0; color:#e2e8f0; font-size:0.96rem;">
-          Pilih jalur belajarmu di bawah ini. Setiap mode dilengkapi <strong>Mode Belajar Question-First + Coretan Digital</strong>, <strong>Perpustakaan Materi &amp; LKS Interaktif</strong>, <strong>Simulasi Try-Out Ber-Timer</strong>, <strong>Audio TTS Offline</strong>, serta <strong>196 Daftar Pustaka IEEE Terverifikasi</strong> dengan progres terisolasi penuh di browser.
+    <!-- Hero 2 Kolom Modern + Ilustrasi SVG Orisinal (100% Offline) -->
+    <div class="hero-card-v19">
+      <div style="position:relative;z-index:1;">
+        <span class="badge" style="background:#f59e0b; color:#0f172a; margin-bottom:8px;">PLATFORM BELAJAR MANDIRI 100% GRATIS &amp; OFFLINE</span>
+        <h2>Belajar Mandiri SD, SMP, SMA, UTBK-SNBT, SSCASN &amp; PKN STAN</h2>
+        <p>
+          Semua jalur belajar tertata dalam <strong>1 beranda terpadu</strong> — lengkap <strong>Mode Belajar Question-First + Coretan Digital</strong>, <strong>Materi &amp; LKS</strong>, <strong>Try-Out CAT Ber-Timer</strong>, <strong>Flashcard &amp; Cheat Sheet A4</strong>, serta <strong>360 Daftar Pustaka IEEE Terverifikasi</strong>.
         </p>
+        <div class="hero-stats-row">
+          <span class="hero-stat-chip">🧭 8 Jalur Terpisah</span>
+          <span class="hero-stat-chip">📖 360 Pustaka IEEE</span>
+          <span class="hero-stat-chip">🔒 Progres Terisolasi</span>
+          <span class="hero-stat-chip">📴 100% Offline PWA</span>
+        </div>
+      </div>
+      <div class="hero-illus-wrap" aria-hidden="true">
+        <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="24" width="240" height="152" rx="18" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          <rect x="38" y="46" width="110" height="12" rx="6" fill="rgba(255,255,255,0.85)"/>
+          <rect x="38" y="68" width="84" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+          <rect x="38" y="88" width="124" height="70" rx="10" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.16)"/>
+          <polyline points="50,144 74,128 96,134 124,108 150,100" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="150" cy="100" r="5" fill="#fbbf24"/>
+          <rect x="176" y="46" width="66" height="52" rx="10" fill="#f59e0b"/>
+          <path d="M209 58L227 67L209 76L191 67L209 58Z" fill="#0f172a"/>
+          <path d="M198 72V82C198 85 220 85 220 82V72" stroke="#0f172a" stroke-width="3" fill="none"/>
+          <rect x="176" y="108" width="66" height="50" rx="10" fill="#38bdf8"/>
+          <rect x="188" y="120" width="42" height="6" rx="3" fill="#0f172a"/>
+          <rect x="188" y="132" width="30" height="6" rx="3" fill="rgba(15,23,42,0.65)"/>
+          <rect x="188" y="144" width="36" height="6" rx="3" fill="rgba(15,23,42,0.45)"/>
+        </svg>
       </div>
     </div>
 
-    <!-- Banner Anti-Penipuan / Disinsentif Penjualan Ulang (v10 Shield) -->
+    <!-- Banner Anti-Penipuan (Ramping) -->
     <div class="anti-resale-banner" id="homeAntiResaleBanner">
-      🛡️ <strong>PERINGATAN 100% GRATIS — DILARANG DIPERJUALBELIKAN:</strong> <strong>ABB — Aplikasi Belajar Bersama</strong> dibuat &amp; dibagikan secara <strong>cuma-cuma</strong> oleh <strong>Reynaldi Julian</strong>. Jika Anda membayar untuk mendapatkan file ini di <em>marketplace</em>/lokapasar daring atau grup berbayar, Anda telah ditipu — segera ajukan <strong><em>refund</em></strong> dan laporkan penjual ke <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:700; text-decoration:underline;">reynaldijulian05@gmail.com</a>.
+      🛡️ <strong>100% GRATIS — DILARANG DIPERJUALBELIKAN:</strong> Dibagikan cuma-cuma oleh <strong>Reynaldi Julian</strong>. Jika Anda membayar untuk file ini, segera ajukan <em>refund</em> &amp; laporkan ke <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:700; text-decoration:underline;">reynaldijulian05@gmail.com</a>.
     </div>
 
-    <!-- Filter Kategori & Pencarian Cepat (v18) -->
+    <!-- Strip Booster: Jalur Favorit Disematkan + Target Harian & Streak 7 Hari -->
+    <div id="homeBoosterStrip" class="home-booster-strip no-print"></div>
+
+    <!-- Bilah Filter Kategori & Pencarian Cepat Tunggal -->
     <div class="home-toolbar-v18 no-print">
       <div class="home-filter-pills">
         <button type="button" class="home-pill active" data-cat="ALL" onclick="app.filterHomeCategories('ALL')">✨ Semua Jalur</button>
@@ -182,202 +218,251 @@
         <button type="button" class="home-pill" data-cat="sscasn" onclick="app.filterHomeCategories('sscasn')">🛡️ SSCASN (CPNS/PPPK)</button>
         <button type="button" class="home-pill" data-cat="kedinasan" onclick="app.filterHomeCategories('kedinasan')">🏛️ Kedinasan &amp; STAN</button>
       </div>
-      <input type="search" class="home-search-input" placeholder="🔍 Cari jalur (CPNS, STAN, SKB, TKA, SD)..." oninput="app.searchHomeCards(this.value)" />
+      <input type="search" id="homeSearchInput" class="home-search-input" placeholder="🔍 Cari jalur (CPNS, STAN, SKB, TKA, SD, SMP, SMA)..." oninput="app.searchHomeCards(this.value)" />
     </div>
 
-    <!-- 3 Kartu Kategori Hierarkis (v18 — Terpisah & URL Bersih) -->
-    <div class="home-cat-grid">
-      <div class="home-cat-card cat-sekolah" data-home-cat="sekolah">
-        <div>
-          <span class="badge" style="background:#d1fae5;color:#065f46;">/sekolah</span>
-          <h3>📚 Jalur Sekolah — Kurikulum Merdeka</h3>
-          <p>Terbuka 3 halaman rapi: <strong>SD (Kelas 1–6)</strong>, <strong>SMP (Kelas 7–9)</strong>, dan <strong>SMA (Kelas 10–12 + UTBK-SNBT)</strong> serta Mode TKA &amp; Guru.</p>
-          <div class="home-cat-tags">
-            <span class="home-cat-tag">SD K1–K6</span>
-            <span class="home-cat-tag">SMP K7–K9</span>
-            <span class="home-cat-tag">SMA K10–K12</span>
-            <span class="home-cat-tag">UTBK-SNBT</span>
-            <span class="home-cat-tag">TKA</span>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" style="background:#059669;border-color:#059669;justify-content:center;" onclick="AbbRouter ? AbbRouter.navigate('/sekolah') : app.openCategoryPage('sekolah')">📂 Buka Jalur Sekolah</button>
-      </div>
-      <div class="home-cat-card cat-sscasn" data-home-cat="sscasn">
-        <div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="badge" style="background:#fee2e2;color:#991b1b;">/cpns</span>
-            <span class="badge-baru-2026">✨ BARU 2026</span>
-          </div>
-          <h3>🛡️ Jalur SSCASN — CPNS &amp; PPPK</h3>
-          <p><strong>Terpisah dari PKN STAN!</strong> KepmenPAN-RB 674/2026 (<strong>TKP ≥ 166</strong>), Indeks Dokumen, <strong>Direktori SKB BKN</strong>, Mode PPPK &amp; Psikotes.</p>
-          <div class="home-cat-tags">
-            <span class="home-cat-tag">SKD 2026</span>
-            <span class="home-cat-tag">Materi TWK/TIU/TKP</span>
-            <span class="home-cat-tag">SKB</span>
-            <span class="home-cat-tag">PPPK</span>
-          </div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1;background:#dc2626;border-color:#dc2626;justify-content:center;" onclick="AbbRouter ? AbbRouter.navigate('/cpns') : app.openTrackWorkspace('CPNS','dashboard')">🚀 Buka SSCASN CPNS</button>
-          <button type="button" class="btn btn-sm" onclick="AbbRouter ? AbbRouter.navigate('/pppk') : app.openExpansionPanel('pppk')">PPPK</button>
+    <!-- BLOK 1: JALUR SEKOLAH (KURIKULUM MERDEKA) & SELEKSI PTN (UTBK-SNBT) -->
+    <div class="home-section-block" data-home-cat="sekolah">
+      <div class="home-section-head">
+        <div class="home-section-title">📚 Jalur Sekolah (Kurikulum Merdeka) &amp; Seleksi PTN</div>
+        <div class="home-section-shortcuts no-print">
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/sekolah')">📂 Peta Kelas (/sekolah)</button>
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/sekolah/tka')">🧩 Mode TKA</button>
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/guru')">👩‍🏫 Mode Guru</button>
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/studio')">🎨 Studio</button>
         </div>
       </div>
-      <div class="home-cat-card cat-kedinasan" data-home-cat="kedinasan">
-        <div>
-          <span class="badge" style="background:#e0e7ff;color:#1e3a8a;">/pkn-stan</span>
-          <h3>🏛️ Jalur Kedinasan — SPMB PKN STAN</h3>
-          <p><strong>Terpisah dari CPNS!</strong> KepmenPAN-RB 406/2026 (<strong>TKP ≥ 156</strong>), TPA &amp; TBI Seleksi Lanjutan, Pustaka Fiskal/SAP, &amp; <strong>8 Kedinasan</strong>.</p>
-          <div class="home-cat-tags">
-            <span class="home-cat-tag">SKD STAN</span>
-            <span class="home-cat-tag">TPA &amp; TBI</span>
-            <span class="home-cat-tag">SAP PMK 100/2025</span>
-            <span class="home-cat-tag">8 Kedinasan</span>
-          </div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;" onclick="AbbRouter ? AbbRouter.navigate('/pkn-stan') : app.openTrackWorkspace('STAN','dashboard')">🚀 Buka PKN STAN</button>
-          <button type="button" class="btn btn-sm" onclick="AbbRouter ? AbbRouter.navigate('/kedinasan') : app.openExpansionPanel('kedinasan')">8 Kedinasan</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Jalur 1: Sekolah Kurikulum Merdeka (SD, SMP, SMA) -->
-    <div class="home-tracks-section-label" data-home-cat="sekolah">📚 Jalur Sekolah — Kurikulum Merdeka (SD, SMP &amp; SMA)</div>
-    <div class="grid-3" style="margin-bottom:18px;" data-home-cat="sekolah">
-      <!-- Kartu SD -->
-      <div class="mode-card mode-card-sd">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="badge" style="background:#fef3c7; color:#92400e;">KURIKULUM MERDEKA</span>
-            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Fase A, B &amp; C &bull; Visual + Audio</span>
-          </div>
-          <h3 style="margin:10px 0 6px; font-size:1.28rem;">🎒 Mode SD (Kelas 1–6)</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-            Desain ceria &amp; ramah anak untuk <strong>Kelas 1–6</strong>. Dilengkapi ilustrasi <strong>SVG interaktif</strong>, tombol <strong>🔊 Dengarkan Soal</strong>, <code>KidsVisualEngine</code>, LKS mini, dan buku resmi SIBI.
-          </p>
-          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;">
-              <span>Total Progres SD (K1–K6)</span>
-              <span id="homeSdProgressLabel">0 / 71 soal (0 ⭐)</span>
+      <div class="home-grid-sekolah">
+        <!-- Mode SD -->
+        <div class="mode-card mode-card-sd" data-mode-key="SD" data-keywords="sd sekolah dasar kelas 1 2 3 4 5 6 kurikulum merdeka sibi visual tts">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge" style="background:#fef3c7; color:#92400e;">FASE A, B &amp; C</span>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="SD" onclick="app.togglePinMode('SD')">📌 Sematkan</button>
             </div>
-            <div class="bar-track"><div id="homeSdProgressBar" class="bar-fill" style="width:0%; background:#f59e0b;"></div></div>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#d97706; border-color:#d97706;" onclick="app.openSdMode()">🚀 Pilih Kelas 1–6</button>
-          <button class="btn btn-sm" onclick="app.openSdClass(1)">🧒 K1</button>
-        </div>
-      </div>
-
-      <!-- Kartu SMP (BARU) -->
-      <div class="mode-card mode-card-smp">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="badge" style="background:#d1fae5; color:#065f46;">KURIKULUM MERDEKA</span>
-            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Fase D &bull; 6 Mapel Lengkap</span>
-          </div>
-          <h3 style="margin:10px 0 6px; font-size:1.28rem;">📗 Mode SMP (Kelas 7–9)</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-            Lengkap untuk <strong>Kelas 7, 8 &amp; 9</strong>: Matematika, IPA, B. Indonesia, B. Inggris, IPS, dan Pendidikan Pancasila. Tersedia generator offline, <strong>Coretan Digital</strong>, ringkasan &amp; Try-Out.
-          </p>
-          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;">
-              <span>Total Progres SMP (K7–K9)</span>
-              <span id="homeSmpProgressLabel">0 / 32 soal (0 ⭐)</span>
+            <h3 style="margin:10px 0 6px; font-size:1.18rem;">🎒 Mode SD (Kelas 1–6)</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              Ramah anak dengan ilustrasi <strong>SVG interaktif</strong>, <strong>Audio TTS</strong>, <code>KidsVisualEngine</code>, LKS mini, dan buku resmi SIBI Kemendikdasmen.
+            </p>
+            <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:9px 12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+                <span>Progres SD (K1–K6)</span>
+                <span id="homeSdProgressLabel">0 / 71 soal (0 ⭐)</span>
+              </div>
+              <div class="bar-track"><div id="homeSdProgressBar" class="bar-fill" style="width:0%; background:#f59e0b;"></div></div>
             </div>
-            <div class="bar-track"><div id="homeSmpProgressBar" class="bar-fill" style="width:0%; background:#059669;"></div></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center; background:#d97706; border-color:#d97706;" onclick="app.openSdMode()">🚀 Pilih Kelas 1–6</button>
+            <button type="button" class="btn btn-sm" onclick="app.openSdClass(1)">🧒 K1</button>
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#059669; border-color:#059669;" onclick="app.openSmpMode()">🚀 Pilih Kelas 7–9</button>
-          <button class="btn btn-sm" onclick="app.openSmpSmaGrade(8, 'tryout')">⏱️ Try-Out</button>
-        </div>
-      </div>
 
-      <!-- Kartu SMA (BARU) -->
-      <div class="mode-card mode-card-sma">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="badge" style="background:#ede9fe; color:#5b21b6;">KURIKULUM MERDEKA</span>
-            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Fase E &amp; F &bull; 11 Mapel Lengkap</span>
-          </div>
-          <h3 style="margin:10px 0 6px; font-size:1.28rem;">🎓 Mode SMA (Kelas 10–12)</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-            Lengkap IPA, IPS &amp; Bahasa (<strong>Matematika, Fisika, Kimia, Biologi, Ekonomi, Sejarah, Geografi, Sosiologi, B. Indonesia, B. Inggris, PPKn</strong>) plus generator hitung &amp; <strong>Coretan Digital</strong>.
-          </p>
-          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;">
-              <span>Total Progres SMA (K10–K12)</span>
-              <span id="homeSmaProgressLabel">0 / 36 soal (0 ⭐)</span>
+        <!-- Mode SMP -->
+        <div class="mode-card mode-card-smp" data-mode-key="SMP" data-keywords="smp mts kelas 7 8 9 fase d matematika ipa ips bahasa indonesia inggris pancasila sibi">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge" style="background:#d1fae5; color:#065f46;">FASE D &bull; 6 MAPEL</span>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="SMP" onclick="app.togglePinMode('SMP')">📌 Sematkan</button>
             </div>
-            <div class="bar-track"><div id="homeSmaProgressBar" class="bar-fill" style="width:0%; background:#7c3aed;"></div></div>
+            <h3 style="margin:10px 0 6px; font-size:1.18rem;">📗 Mode SMP (Kelas 7–9)</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              Matematika, IPA, B. Indonesia, B. Inggris, IPS, dan PPKn — dilengkapi <strong>Katalog Buku Resmi SIBI [303]–[323]</strong>, Coretan Digital &amp; Try-Out.
+            </p>
+            <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:9px 12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+                <span>Progres SMP (K7–K9)</span>
+                <span id="homeSmpProgressLabel">0 / 32 soal (0 ⭐)</span>
+              </div>
+              <div class="bar-track"><div id="homeSmpProgressBar" class="bar-fill" style="width:0%; background:#059669;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center; background:#059669; border-color:#059669;" onclick="app.openSmpMode()">🚀 Pilih Kelas 7–9</button>
+            <button type="button" class="btn btn-sm" onclick="app.openSmpSmaGrade(8, 'tryout')">⏱️ Try-Out</button>
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#7c3aed; border-color:#7c3aed;" onclick="app.openSmaMode()">🚀 Pilih Kelas 10–12</button>
-          <button class="btn btn-sm" onclick="app.openSmpSmaGrade(12, 'tryout')">⏱️ Try-Out</button>
+
+        <!-- Mode SMA -->
+        <div class="mode-card mode-card-sma" data-mode-key="SMA" data-keywords="sma ma smk kelas 10 11 12 fase e f fisika kimia biologi ekonomi sejarah geografi sosiologi matematika sibi openstax">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge" style="background:#ede9fe; color:#5b21b6;">FASE E &amp; F &bull; 11 MAPEL</span>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="SMA" onclick="app.togglePinMode('SMA')">📌 Sematkan</button>
+            </div>
+            <h3 style="margin:10px 0 6px; font-size:1.18rem;">🎓 Mode SMA (Kelas 10–12)</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              11 mapel IPA, IPS &amp; Bahasa terintegrasi <strong>Katalog Buku Resmi SIBI &amp; OpenStax [324]–[360]</strong>, Lab Mini, Coretan Digital &amp; Try-Out.
+            </p>
+            <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:9px 12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+                <span>Progres SMA (K10–K12)</span>
+                <span id="homeSmaProgressLabel">0 / 36 soal (0 ⭐)</span>
+              </div>
+              <div class="bar-track"><div id="homeSmaProgressBar" class="bar-fill" style="width:0%; background:#7c3aed;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center; background:#7c3aed; border-color:#7c3aed;" onclick="app.openSmaMode()">🚀 Pilih Kelas 10–12</button>
+            <button type="button" class="btn btn-sm" onclick="app.openSmpSmaGrade(12, 'tryout')">⏱️ Try-Out</button>
+          </div>
+        </div>
+
+        <!-- Mode UTBK-SNBT -->
+        <div class="mode-card mode-card-snbt" data-mode-key="SNBT" data-keywords="utbk snbt snpmb ptn tps pu ppu pbm pk lbi lbe pm penalaran matematika literasi">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-pm">SELEKSI PTN (SNPMB)</span>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="SNBT" onclick="app.togglePinMode('SNBT')">📌 Sematkan</button>
+            </div>
+            <h3 style="margin:10px 0 6px; font-size:1.18rem;">🎯 Mode UTBK-SNBT (7 Subtes)</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              TPS (PU, PPU, PBM, PK) &amp; Literasi (LBI, LBE, Penalaran Matematika). Lengkap <strong>LKS Interaktif</strong>, Coretan Digital, dan Try-Out Section-Timer.
+            </p>
+            <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:9px 12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+                <span>Progres UTBK-SNBT</span>
+                <span id="homeSnbtProgressLabel">0 / 137 soal (0%)</span>
+              </div>
+              <div class="bar-track"><div id="homeSnbtProgressBar" class="bar-fill" style="width:0%; background:#0891b2;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center; background:#0891b2; border-color:#0891b2;" onclick="app.selectMode('SNBT')">🚀 Masuk UTBK-SNBT</button>
+            <button type="button" class="btn btn-sm" onclick="app.selectMode('SNBT', 'tryout')">⏱️ Try-Out</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Jalur 2: Seleksi PTN & Sekolah Kedinasan -->
-    <div class="home-tracks-section-label">🏛️ Jalur Seleksi Perguruan Tinggi &amp; Sekolah Kedinasan</div>
-    <div class="grid-2" style="margin-bottom:22px;">
-      <!-- Kartu 1: SPMB PKN STAN -->
-      <div class="mode-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span class="badge badge-twk">SEKOLAH KEDINASAN</span>
-            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">350+ Soal + Generator Offline</span>
-          </div>
-          <h3 style="margin:10px 0 6px; font-size:1.32rem;">🏛️ Mode SPMB PKN STAN (SKD)</h3>
-          <p style="margin:0; font-size:0.91rem; color:var(--text-muted);">
-            Fokus pada <strong>TWK, TIU, dan TKP</strong> sesuai standar CAT BKN &amp; PermenPAN-RB 13/2026 (plus TPA &amp; TBI). Dilengkapi Bedah Pasal UUD 1945, <strong>Coretan Digital TIU</strong>, matriks skor 1–5 TKP, dan Try-Out 90/100 menit.
-          </p>
-          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:11px 12px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
-              <span>Progres Belajar PKN STAN</span>
-              <span id="homeStanProgressLabel">0 / 354 soal (0%)</span>
-            </div>
-            <div class="bar-track"><div id="homeStanProgressBar" class="bar-fill" style="width:0%;"></div></div>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="app.selectMode('STAN')">🚀 Masuk Mode PKN STAN</button>
-          <button class="btn btn-sm" onclick="app.selectMode('STAN', 'tryout')">⏱️ Try-Out</button>
+    <!-- BLOK 2: JALUR SSCASN — CPNS & PPPK (TERPISAH DARI PKN STAN) -->
+    <div class="home-section-block" data-home-cat="sscasn">
+      <div class="home-section-head">
+        <div class="home-section-title">🛡️ Jalur SSCASN — CPNS &amp; PPPK <span class="badge-baru-2026">Terpisah dari PKN STAN</span></div>
+        <div class="home-section-shortcuts no-print">
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/cpns/kisi-kisi-2026')">📊 Kisi-Kisi 2026</button>
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/cpns/indeks-dokumen')">📑 Indeks Regulasi</button>
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/cpns/kalkulator-passing-grade')">🧮 Kalkulator 40:60</button>
         </div>
       </div>
-
-      <!-- Kartu 2: UTBK-SNBT -->
-      <div class="mode-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span class="badge badge-pm">SELEKSI PTN (SNPMB)</span>
-            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">7 Subtes Resmi SNPMB</span>
-          </div>
-          <h3 style="margin:10px 0 6px; font-size:1.32rem;">🎓 Mode UTBK-SNBT (7 Subtes)</h3>
-          <p style="margin:0; font-size:0.91rem; color:var(--text-muted);">
-            Mencakup lengkap <strong>TPS</strong> (PU, PPU, PBM, PK) dan <strong>Tes Literasi</strong> (LBI, LBE, Penalaran Matematika). Dilengkapi LKS Interaktif SNBT, <strong>Coretan Digital PK/PM</strong>, bedah EYD V, dan Try-Out ber-timer.
-          </p>
-          <div style="margin-top:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:11px 12px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600;">
-              <span>Progres Belajar UTBK-SNBT</span>
-              <span id="homeSnbtProgressLabel">0 / 137 soal (0%)</span>
+      <div class="grid-2">
+        <!-- Kartu SSCASN CPNS 2026 -->
+        <div class="mode-card mode-card-cpns" data-mode-key="CPNS" data-keywords="sscasn cpns 2026 skd twk tiu tkp skb bkn 674 berakhlak uu pdp asn">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge" style="background:#fee2e2; color:#991b1b;">/cpns</span>
+                <span class="badge-baru-2026">✨ BARU 2026</span>
+              </div>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="CPNS" onclick="app.togglePinMode('CPNS')">📌 Sematkan</button>
             </div>
-            <div class="bar-track"><div id="homeSnbtProgressBar" class="bar-fill" style="width:0%; background:#0891b2;"></div></div>
+            <h3 style="margin:10px 0 6px; font-size:1.22rem;">🛡️ Mode SSCASN CPNS 2026</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              Ambang batas <strong>KepmenPAN-RB 674/2026 (TKP ≥ 166)</strong>. Dilengkapi Materi TWK/TIU/TKP Terindeks, <strong>Pembahasan 5 Lapis</strong>, Direktori <strong>SKB BKN</strong> &amp; CAT Try-Out 110 soal.
+            </p>
+            <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:9px 12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+                <span>Progres SSCASN CPNS</span>
+                <span id="homeCpnsProgressLabel">0 / 0 soal (0%)</span>
+              </div>
+              <div class="bar-track"><div id="homeCpnsProgressBar" class="bar-fill" style="width:0%; background:#dc2626;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center; background:#dc2626; border-color:#dc2626;" onclick="app.navigateRoute('/cpns')">🚀 Dashboard CPNS</button>
+            <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cpns/soal-skd-cpns')">💡 Soal</button>
+            <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cpns/skb')">📋 SKB</button>
+            <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cpns/tryout-skd')">⏱️ Try-Out</button>
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1; justify-content:center; background:#0891b2; border-color:#0891b2;" onclick="app.selectMode('SNBT')">🚀 Masuk Mode UTBK-SNBT</button>
-          <button class="btn btn-sm" onclick="app.selectMode('SNBT', 'tryout')">⏱️ Try-Out</button>
+
+        <!-- Kartu PPPK 2026 & Psikotes -->
+        <div class="mode-card mode-card-pppk" data-mode-key="PPPK" data-keywords="pppk manajerial soskul wawancara psikotes kraepelin pauli star asn">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge" style="background:#ffedd5; color:#9a3412;">/pppk &amp; /psikotes</span>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="PPPK" onclick="app.togglePinMode('PPPK')">📌 Sematkan</button>
+            </div>
+            <h3 style="margin:10px 0 6px; font-size:1.22rem;">🤝 Mode PPPK 2026 &amp; Suite Psikotes</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              <strong>24 soal PPPK</strong> (8 kompetensi Manajerial, Soskul &amp; Wawancara skor 4–1) plus <strong>Suite Psikotes Offline</strong>: Kraepelin/Pauli &amp; <strong>Panduan + Simulator Wawancara STAR</strong>.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center; background:#ea580c; border-color:#ea580c;" onclick="app.navigateRoute('/pppk')">🤝 Buka Mode PPPK</button>
+            <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cpns/psikotes')">🧠 Psikotes &amp; Wawancara</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Akses Cepat Daftar Pustaka & Pengaturan dari Beranda -->
-    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
-      <button class="btn" onclick="app.openGlobalTab('referensi')">📖 Buka 302 Daftar Pustaka Standar IEEE Terverifikasi ([1]–[302])</button>
-      <button class="btn" onclick="app.openGlobalTab('pengaturan')">⚙️ Pengaturan, Reset Progres &amp; Profil Pembuat</button>
+    <!-- BLOK 3: JALUR SEKOLAH KEDINASAN — SPMB PKN STAN & 8 KEDINASAN (TERPISAH DARI CPNS) -->
+    <div class="home-section-block" data-home-cat="kedinasan">
+      <div class="home-section-head">
+        <div class="home-section-title">🏛️ Jalur Kedinasan — SPMB PKN STAN &amp; 8 Sekolah Kedinasan <span class="badge" style="background:#e0e7ff;color:#1e3a8a;">Terpisah dari CPNS</span></div>
+        <div class="home-section-shortcuts no-print">
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/pkn-stan/materi-fiskal')">🏛️ Fiskal &amp; SAP</button>
+          <button type="button" class="home-shortcut-pill" onclick="app.navigateRoute('/pkn-stan/pretest')">🩺 Pre-Test STAN</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <!-- Kartu SPMB PKN STAN -->
+        <div class="mode-card mode-card-stan" data-mode-key="STAN" data-keywords="pkn stan spmb kedinasan kemenkeu skd tpa tbi 406 fiskal apbn sap spip">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-twk">/pkn-stan &bull; 406/2026</span>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="STAN" onclick="app.togglePinMode('STAN')">📌 Sematkan</button>
+            </div>
+            <h3 style="margin:10px 0 6px; font-size:1.22rem;">🏛️ Mode SPMB PKN STAN (SKD + TPA/TBI)</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              Ambang batas <strong>KepmenPAN-RB 406/2026 (TKP ≥ 156)</strong>. Dilengkapi SKD, <strong>TPA &amp; TBI Seleksi Lanjutan</strong>, Pustaka Fiskal/SAP PMK 100/2025, &amp; Try-Out Reguler/Pembibitan/Afirmasi.
+            </p>
+            <div style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:9px 12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+                <span>Progres SPMB PKN STAN</span>
+                <span id="homeStanProgressLabel">0 / 354 soal (0%)</span>
+              </div>
+              <div class="bar-track"><div id="homeStanProgressBar" class="bar-fill" style="width:0%;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;" onclick="(app.navigateRoute ? app.navigateRoute('/pkn-stan') : (window.AbbRouter ? AbbRouter.navigate('/pkn-stan') : app.openTrackWorkspace('STAN','dashboard')))">🚀 Dashboard STAN</button>
+            <button type="button" class="btn btn-sm" onclick="(app.navigateRoute ? app.navigateRoute('/pkn-stan/soal-skd') : (window.AbbRouter ? AbbRouter.navigate('/pkn-stan/soal-skd') : app.selectMode('STAN','belajar')))">💡 Soal</button>
+            <button type="button" class="btn btn-sm" onclick="(app.navigateRoute ? app.navigateRoute('/pkn-stan/tryout-skd') : (window.AbbRouter ? AbbRouter.navigate('/pkn-stan/tryout-skd') : app.selectMode('STAN','tryout')))">⏱️ Try-Out</button>
+          </div>
+        </div>
+
+        <!-- Kartu 8 Sekolah Kedinasan & Kesamaptaan -->
+        <div class="mode-card mode-card-kedinasan" data-mode-key="KEDINASAN" data-keywords="kedinasan stis stmkg ipdn ssn stin kemenhub poltekpin poltekim poltekip kesamaptaan">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge" style="background:#e0e7ff; color:#3730a3;">/kedinasan</span>
+              <button type="button" class="pin-toggle-btn no-print" data-pin-mode="KEDINASAN" onclick="app.togglePinMode('KEDINASAN')">📌 Sematkan</button>
+            </div>
+            <h3 style="margin:10px 0 6px; font-size:1.22rem;">🎖️ Direktori 8 Sekolah Kedinasan</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              Tahapan seleksi &amp; fokus belajar <strong>Polstat STIS, STMKG, IPDN, Poltek SSN, STIN, Kemenhub, Poltekpin &amp; PKN STAN</strong> + kalkulator kesamaptaan &amp; wawancara STAR.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; justify-content:center; background:#4338ca; border-color:#4338ca;" onclick="app.navigateRoute('/kedinasan')">🎖️ Buka 8 Kedinasan</button>
+            <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/pkn-stan/lanjutan')">🧠 Psikotes &amp; Samapta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="homeEmptySearch" class="home-empty-search" style="display:none;">
+      <strong>😕 Tidak ada jalur yang cocok dengan pencarian Anda.</strong>
+      <div style="margin-top:6px;font-size:0.86rem;">Coba kata kunci lain seperti <code>CPNS</code>, <code>STAN</code>, <code>SMP</code>, <code>SMA</code>, <code>SNBT</code>, atau <code>PPPK</code>.</div>
+    </div>
+
+    <!-- Akses Cepat Utilitas Global dari Beranda -->
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
+      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/flashcard')">🃏 Flashcard Kilat</button>
+      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cheatsheet')">📄 Cheat Sheet A4 (H-1)</button>
+      <button type="button" class="btn btn-sm" onclick="app.openGlobalTab('referensi')">📖 360 Daftar Pustaka IEEE ([1]–[360])</button>
+      <button type="button" class="btn btn-sm" onclick="app.openGlobalTab('pengaturan')">⚙️ Pengaturan, Backup &amp; Aksesibilitas</button>
     </div>
 
     <!-- Target Harian & Kontrak Belajar If-Then (Zimmerman 2002; Gollwitzer 1999) -->
@@ -1775,25 +1860,27 @@
     <div class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">📖 Daftar Pustaka &amp; Sumber Referensi Terverifikasi — Format Sitasi IEEE ([1]–[196])</h2>
-          <small style="color:var(--text-muted);">196 sumber unik terverifikasi berformat statis <strong>IEEE</strong> tanpa duplikat: [1]–[92] (v13) + [93]–[196] (v15 Modular + PWA: 96 buku resmi Kemendikdasmen &amp; asesmen SD, 2 SNBT, 2 STAN, dan 4 psikometri internasional).</small>
+          <h2 class="card-title">📖 Daftar Pustaka &amp; Sumber Referensi Terverifikasi — Format Sitasi IEEE ([1]–[360])</h2>
+          <small style="color:var(--text-muted);">360 sumber unik terverifikasi berformat statis <strong>IEEE</strong> tanpa duplikat: [1]–[92] (v13) + [93]–[196] (SD/Asesmen/Psikometri) + [197]–[302] (SSCASN/CPNS/PPPK/STAN/Regulasi) + [303]–[360] (58 buku resmi SIBI SMP/SMA, Pusmendik TKA SMP/SMA &amp; OpenStax OER).</small>
         </div>
         <button type="button" class="btn btn-primary btn-sm no-print" onclick="app.copyAllIeeeReferences()">📋 Salin Semua IEEE</button>
       </div>
 
       <div class="no-print" style="margin-bottom:12px;">
-        <input type="text" id="refSearchInput" placeholder="🔍 Cari penulis, tahun, jurnal, UU, DOI, atau kata kunci (mis. Kurdi, Rohrer, Durstenfeld, 2025, SIBI)..." oninput="app.renderReferences(app.activeRefFilter || 'ALL')" />
+        <input type="text" id="refSearchInput" placeholder="🔍 Cari penulis, tahun, jurnal, UU, ISBN, SIBI, SMP/SMA, atau kata kunci..." oninput="app.renderReferences(app.activeRefFilter || 'ALL')" />
       </div>
 
-      <!-- Filter Tab per Kategori/Mode (Standar IEEE [1]–[302]) -->
+      <!-- Filter Tab per Kategori/Mode (Standar IEEE [1]–[360]) -->
       <div class="subnav-pills no-print">
-        <button class="subnav-pill active" id="refTabALL" onclick="app.renderReferences('ALL')">📚 Semua ([1]–[302])</button>
+        <button class="subnav-pill active" id="refTabALL" onclick="app.renderReferences('ALL')">📚 Semua ([1]–[360])</button>
         <button class="subnav-pill" id="refTabCPNS" onclick="app.renderReferences('CPNS')">🛡️ SSCASN CPNS</button>
         <button class="subnav-pill" id="refTabPPPK" onclick="app.renderReferences('PPPK')">🤝 PPPK</button>
         <button class="subnav-pill" id="refTabSTAN" onclick="app.renderReferences('STAN')">🏛️ PKN STAN</button>
         <button class="subnav-pill" id="refTabKEDINASAN" onclick="app.renderReferences('KEDINASAN')">🎖️ Kedinasan</button>
         <button class="subnav-pill" id="refTabSNBT" onclick="app.renderReferences('SNBT')">🎓 UTBK-SNBT</button>
         <button class="subnav-pill" id="refTabSD" onclick="app.renderReferences('SD')">🎒 SD</button>
+        <button class="subnav-pill" id="refTabSMP" onclick="app.renderReferences('SMP')">📗 SMP</button>
+        <button class="subnav-pill" id="refTabSMA" onclick="app.renderReferences('SMA')">🎓 SMA</button>
         <button class="subnav-pill" id="refTabSEKOLAH" onclick="app.renderReferences('SEKOLAH')">📚 Sekolah</button>
         <button class="subnav-pill" id="refTabPSY" onclick="app.renderReferences('PSY')">🧠 Psikometri</button>
         <button class="subnav-pill" id="refTabA11Y" onclick="app.renderReferences('A11Y')">♿ WCAG/A11Y</button>
@@ -2326,6 +2413,7 @@
 <script src="./src/js/16-refs-catalog.js"></script>
 <script src="./src/js/17-tts-pro.js"></script>
 <script src="./src/js/18-print-controller.js"></script>
+<script src="./src/js/39-refs-smp-sma-ieee.js"></script>
 <script src="./src/js/20-smp-sma-data.js"></script>
 <script src="./src/js/24-smpsma-diagrams-bank.js"></script>
 <script src="./src/js/21-scratchpad.js"></script>
@@ -2345,6 +2433,7 @@
 <script src="./src/js/36-sscasn-workspace-ui.js"></script>
 <script src="./src/js/37-tryout-cat-2026.js"></script>
 <script src="./src/js/38-expansion-suites.js"></script>
+<script src="./src/js/40-v19-study-boosters.js"></script>
 <script src="./src/js/19-pwa-runtime.js"></script>
 
 <!-- Modal Pemberitahuan 100% Gratis & Dukungan Opsional Terpadu (Single Welcome Modal) -->

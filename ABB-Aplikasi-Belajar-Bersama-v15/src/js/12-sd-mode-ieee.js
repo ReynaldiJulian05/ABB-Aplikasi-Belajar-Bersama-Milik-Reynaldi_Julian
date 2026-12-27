@@ -602,7 +602,7 @@ const KidsVisualEngine = {
       AbbTTS.stop();
       _v11OpenGlobalTab(tabId);
       if (tabId === "referensi" && refSubFilter) this.renderReferences(refSubFilter);
-      const tabLabel = tabId === "referensi" ? "📖 Daftar Pustaka IEEE (196)" : "⚙️ Pengaturan & Profil";
+      const tabLabel = tabId === "referensi" ? "📖 Daftar Pustaka IEEE (360)" : "⚙️ Pengaturan & Profil";
       this.updateBreadcrumb([
         { label: "🏠 Beranda", action: "app.goHome()" },
         { label: tabLabel }
@@ -633,7 +633,7 @@ const KidsVisualEngine = {
         materi: "📚 Perpustakaan Materi & LKS",
         tryout: "⏱️ Mode Try-Out",
         analitik: "📊 Analitik & Buku Salah",
-        referensi: "📖 Daftar Pustaka IEEE",
+        referensi: "📖 Daftar Pustaka IEEE (360)",
         pengaturan: "⚙️ Pengaturan & Profil"
       };
       const modeLbl = this.activeMode === "SNBT"
@@ -643,9 +643,15 @@ const KidsVisualEngine = {
           : this.activeMode === "PPPK"
             ? "🤝 Mode SSCASN PPPK"
             : "🏛️ Mode SPMB PKN STAN";
+      const backBtn = document.getElementById("wsBackToDashBtn");
+      if (backBtn) {
+        const showDash = (this.activeMode === "CPNS" || this.activeMode === "STAN");
+        backBtn.style.display = showDash ? "inline-flex" : "none";
+        backBtn.textContent = this.activeMode === "CPNS" ? "← Dashboard CPNS" : "← Dashboard STAN";
+      }
       this.updateBreadcrumb([
         { label: "🏠 Beranda", action: "app.goHome()" },
-        { label: modeLbl, action: `app.selectMode('${this.activeMode || "STAN"}', 'belajar')` },
+        { label: modeLbl, action: "app.returnToActiveDashboard()" },
         { label: tabNames[tabId] || tabId }
       ]);
     },

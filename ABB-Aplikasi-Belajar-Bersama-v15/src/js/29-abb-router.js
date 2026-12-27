@@ -53,8 +53,10 @@
     { path: "/kedinasan", title: "Direktori 8 Sekolah Kedinasan Indonesia (STIS, STMKG, IPDN, SSN, STIN) | ABB", desc: "Panduan formasi, tahapan seleksi, dan latihan terarah untuk 8 Sekolah Kedinasan.", action: { type: "expansion", panel: "kedinasan" } },
 
     /* Utilitas Global */
-    { path: "/referensi", title: "Daftar Pustaka Terverifikasi Standar IEEE ([1]–[302]) | ABB", desc: "Katalog 302 referensi resmi, regulasi hukum, buku SIBI, jurnal, dan standar internasional.", action: { type: "globalTab", tab: "referensi" } },
-    { path: "/pengaturan", title: "Pengaturan, Profil Pembuat & Manajemen Progres | ABB", desc: "Kelola progres terpisah CPNS, PPPK, PKN STAN, SNBT, SD/SMP/SMA, dan aksesibilitas.", action: { type: "globalTab", tab: "pengaturan" } }
+    { path: "/flashcard", title: "Flashcard Kilat Active Recall (UUD 1945, BerAKHLAK, EYD V, SMP–SMA & SAP) | ABB", desc: "Mode kartu bolak-balik cepat 3–5 menit untuk menghafal konsep kunci.", action: { type: "booster", panel: "flashcard" } },
+    { path: "/cheatsheet", title: "Cheat Sheet 1 Halaman A4 (H-1 Ujian) Siap Cetak PDF | ABB", desc: "Ringkasan padat rumus TIU, UUD 1945, EYD V, SMP–SMA, dan SAP PKN STAN.", action: { type: "booster", panel: "cheatsheet" } },
+    { path: "/referensi", title: "Daftar Pustaka Terverifikasi Standar IEEE ([1]–[360]) | ABB", desc: "Katalog 360 referensi resmi, regulasi hukum, buku SIBI SD/SMP/SMA, jurnal, dan standar internasional.", action: { type: "globalTab", tab: "referensi" } },
+    { path: "/pengaturan", title: "Pengaturan, Profil Pembuat & Manajemen Progres | ABB", desc: "Kelola progres terpisah CPNS, PPPK, PKN STAN, SNBT, SD/SMP/SMA, backup, dan aksesibilitas.", action: { type: "globalTab", tab: "pengaturan" } }
   ];
 
   function normalizePath(raw) {
@@ -172,6 +174,8 @@
         else if (typeof app.selectMode === "function") app.selectMode(act.track, "materi");
       } else if (act.type === "expansion") {
         if (typeof app.openExpansionPanel === "function") app.openExpansionPanel(act.panel, true);
+      } else if (act.type === "booster") {
+        if (typeof app.openBoosterPanel === "function") app.openBoosterPanel(act.panel, true);
       } else if (act.type === "globalTab") {
         if (typeof app.closeWorkspaceOverlay === "function") app.closeWorkspaceOverlay();
         if (typeof app.openGlobalTab === "function") app.openGlobalTab(act.tab);

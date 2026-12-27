@@ -5,7 +5,7 @@
    ============================================================================ */
 "use strict";
 
-const CACHE_NAME = "abb-cache-v18-0-20261227";
+const CACHE_NAME = "abb-cache-v19-1-20261227";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,7 @@ const PRECACHE_ASSETS = [
   "./src/css/06-v16-smp-sma-ux.css",
   "./src/css/07-v17-labs-search-dark.css",
   "./src/css/08-v18-sscasn-router-workspace.css",
+  "./src/css/09-v19-ui-polish.css",
   "./src/js/01-engine-v13.js",
   "./src/js/02-data-stan.js",
   "./src/js/03-gen-stan.js",
@@ -40,6 +41,7 @@ const PRECACHE_ASSETS = [
   "./src/js/16-refs-catalog.js",
   "./src/js/17-tts-pro.js",
   "./src/js/18-print-controller.js",
+  "./src/js/39-refs-smp-sma-ieee.js",
   "./src/js/20-smp-sma-data.js",
   "./src/js/24-smpsma-diagrams-bank.js",
   "./src/js/21-scratchpad.js",
@@ -59,6 +61,7 @@ const PRECACHE_ASSETS = [
   "./src/js/36-sscasn-workspace-ui.js",
   "./src/js/37-tryout-cat-2026.js",
   "./src/js/38-expansion-suites.js",
+  "./src/js/40-v19-study-boosters.js",
   "./src/js/19-pwa-runtime.js"
 ];
 
@@ -104,17 +107,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Aset statis (CSS, JS, ikon): stale-while-revalidate
+  // Aset statis (CSS, JS, ikon): network-first dengan fallback cache agar HTML & JS/CSS selalu sinkron saat online
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req).then((res) => {
+    fetch(req)
+      .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, clone));
         }
         return res;
-      }).catch(() => cached);
-      return cached || networkFetch;
-    })
+      })
+      .catch(() => caches.match(req))
   );
 });

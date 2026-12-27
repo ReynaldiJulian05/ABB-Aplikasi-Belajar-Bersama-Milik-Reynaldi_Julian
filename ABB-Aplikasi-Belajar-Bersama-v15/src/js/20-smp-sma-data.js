@@ -44,6 +44,7 @@
 
   function qItem(id, kelas, mapel, topik, kesulitan, soal, opsi, kunci, tips, pembahasan, konsepInti, aturanEmas, sumberReferensi, visualSvg) {
     const meta = SMPSMA_GRADE_META[kelas];
+    const refInfo = (typeof window !== "undefined" && typeof window.getSmpSmaRef === "function") ? window.getSmpSmaRef(kelas, mapel) : null;
     return {
       id,
       jenjang: meta.jenjang,
@@ -60,7 +61,9 @@
       pembahasan,
       konsepInti: konsepInti || ("Konsep inti " + mapel + " Kelas " + kelas + " (" + topik + ")."),
       aturanEmas: aturanEmas || tips,
-      sumberReferensi: sumberReferensi || ("Buku Resmi Kemendikdasmen Kurikulum Merdeka " + meta.jenjang + " Kelas " + kelas + " (SIBI)"),
+      sumberReferensi: sumberReferensi || (refInfo ? refInfo.sumber : ("Buku Resmi Kemendikdasmen Kurikulum Merdeka " + meta.jenjang + " Kelas " + kelas + " (SIBI)")),
+      ieeeRefNos: refInfo ? refInfo.ieeeRefNos : (kelas <= 9 ? [323] : [355]),
+      sumberUrl: refInfo ? refInfo.url : "",
       visualSvg: visualSvg || ""
     };
   }
