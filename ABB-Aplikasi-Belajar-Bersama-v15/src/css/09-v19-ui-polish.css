@@ -656,3 +656,125 @@ body.abb-reduced-motion *::after {
     display: none !important;
   }
 }
+
+/* ============================================================================
+   ABB v20 — 8 SEKOLAH KEDINASAN TERPISAH, 64 MODUL & MEGA-PERPUSTAKAAN IEEE
+   ============================================================================ */
+.kedinasan-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+}
+.ked-mode-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.ked-mode-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.ked-hero-banner {
+  padding: 18px 20px;
+  border-radius: 14px;
+  color: #fff;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+.ked-lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.ked-book-card {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ked-book-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+}
+.ked-book-spine {
+  width: 58px;
+  flex-shrink: 0;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.ked-book-body {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+}
+.ked-book-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+.ked-book-cite {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  word-break: break-word;
+}
+.ked-modules-list {
+  display: grid;
+  gap: 10px;
+}
+.ked-module-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.ked-module-item.is-read {
+  border-color: #16a34a;
+}
+.ked-module-item summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.94rem;
+}
+.ked-module-item summary::-webkit-details-marker { display: none; }
+.ked-mod-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.ked-module-body {
+  padding: 0 14px 14px 50px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+@media (max-width: 640px) {
+  .ked-lib-grid { grid-template-columns: 1fr; }
+  .ked-module-body { padding: 10px 12px 12px 14px; }
+}
+.sscasn-sub-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}

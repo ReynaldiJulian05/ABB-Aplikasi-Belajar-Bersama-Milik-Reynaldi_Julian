@@ -55,8 +55,8 @@
     /* Utilitas Global */
     { path: "/flashcard", title: "Flashcard Kilat Active Recall (UUD 1945, BerAKHLAK, EYD V, SMP–SMA & SAP) | ABB", desc: "Mode kartu bolak-balik cepat 3–5 menit untuk menghafal konsep kunci.", action: { type: "booster", panel: "flashcard" } },
     { path: "/cheatsheet", title: "Cheat Sheet 1 Halaman A4 (H-1 Ujian) Siap Cetak PDF | ABB", desc: "Ringkasan padat rumus TIU, UUD 1945, EYD V, SMP–SMA, dan SAP PKN STAN.", action: { type: "booster", panel: "cheatsheet" } },
-    { path: "/referensi", title: "Daftar Pustaka Terverifikasi Standar IEEE ([1]–[360]) | ABB", desc: "Katalog 360 referensi resmi, regulasi hukum, buku SIBI SD/SMP/SMA, jurnal, dan standar internasional.", action: { type: "globalTab", tab: "referensi" } },
-    { path: "/pengaturan", title: "Pengaturan, Profil Pembuat & Manajemen Progres | ABB", desc: "Kelola progres terpisah CPNS, PPPK, PKN STAN, SNBT, SD/SMP/SMA, backup, dan aksesibilitas.", action: { type: "globalTab", tab: "pengaturan" } }
+    { path: "/referensi", title: "Daftar Pustaka Terverifikasi Standar IEEE ([1]–[596]) | ABB", desc: "Katalog 596 referensi resmi: regulasi hukum JDIH BPK, buku SIBI SD/SMP/SMA, 8 Sekolah Kedinasan (WMO/NIST/ICAO/IMO/UNODC/IOM), dan OpenStax OER.", action: { type: "globalTab", tab: "referensi" } },
+    { path: "/pengaturan", title: "Pengaturan, Profil Pembuat & Manajemen Progres | ABB", desc: "Kelola progres terpisah CPNS, PPPK, 8 Sekolah Kedinasan, SNBT, SD/SMP/SMA, backup, dan aksesibilitas.", action: { type: "globalTab", tab: "pengaturan" } }
   ];
 
   function normalizePath(raw) {
@@ -83,6 +83,20 @@
         title: `Mode ${level} Kelas ${grade} — Kurikulum Merdeka | ABB`,
         desc: `Materi, latihan soal, dan Try-Out ${level} Kelas ${grade} Kurikulum Merdeka (100% gratis & offline).`,
         action: { type: "grade", level, grade }
+      };
+    }
+    // Dynamic 8 Sekolah Kedinasan routes: /kedinasan/<slug> and /kedinasan/<slug>/(dashboard|pretest|materi|buku|soal|tryout|berkas)
+    const kedMatch = clean.match(/^\/kedinasan\/(pkn-stan|ipdn|stis|stmkg|ssn|stin|kemenhub|poltekpin)(?:\/(dashboard|pretest|materi|buku|soal|tryout|berkas))?$/);
+    if (kedMatch) {
+      const slug = kedMatch[1];
+      const section = kedMatch[2] || "dashboard";
+      const school = (global.getKedinasanSchoolBySlug ? global.getKedinasanSchoolBySlug(slug) : null);
+      const label = school ? school.modeTitle : slug.toUpperCase();
+      return {
+        path: clean,
+        title: `${label} — ${section === "dashboard" ? "Dashboard, Materi & Perpustakaan" : section.toUpperCase()} | ABB`,
+        desc: school ? `${school.fullName} (${school.instansi}): ${school.fokus}.` : `Workspace khusus ${slug.toUpperCase()}.`,
+        action: { type: "kedinasanWorkspace", slug, section }
       };
     }
     const found = ROUTE_TABLE.find(r => r.path === clean);
@@ -172,6 +186,12 @@
       } else if (act.type === "workspace") {
         if (typeof app.openTrackWorkspace === "function") app.openTrackWorkspace(act.track, act.section, true);
         else if (typeof app.selectMode === "function") app.selectMode(act.track, "materi");
+      } else if (act.type === "kedinasanWorkspace") {
+        if (global.AbbKedinasanUI && typeof global.AbbKedinasanUI.open === "function") {
+          global.AbbKedinasanUI.open(act.slug, act.section || "dashboard", true);
+        } else if (act.slug === "pkn-stan" && typeof app.openTrackWorkspace === "function") {
+          app.openTrackWorkspace("STAN", "dashboard", true);
+        }
       } else if (act.type === "expansion") {
         if (typeof app.openExpansionPanel === "function") app.openExpansionPanel(act.panel, true);
       } else if (act.type === "booster") {

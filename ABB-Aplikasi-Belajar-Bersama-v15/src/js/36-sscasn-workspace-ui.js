@@ -142,8 +142,10 @@
         </div>` : `
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pkn-stan/soal-skd')">🚀 Latihan SKD + TPA/TBI</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan/pkn-stan/buku')">📖 Perpustakaan (49 Buku/UU)</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan/pkn-stan/materi')">📚 8 Modul Materi STAN</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pkn-stan/lanjutan')">🧠 Suite Psikotes &amp; Wawancara</button>
-          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan')">🎖️ Direktori 8 Sekolah Kedinasan</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan')">📊 Bandingkan 8 Kedinasan</button>
         </div>`}
     `;
   }

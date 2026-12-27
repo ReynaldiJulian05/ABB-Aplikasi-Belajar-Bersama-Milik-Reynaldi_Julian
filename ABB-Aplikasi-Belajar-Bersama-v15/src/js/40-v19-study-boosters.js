@@ -31,8 +31,15 @@
     SNBT: { label: "🎯 UTBK-SNBT", action: () => app.selectMode("SNBT") },
     CPNS: { label: "🛡️ SSCASN CPNS", action: () => app.navigateRoute("/cpns") },
     PPPK: { label: "🤝 PPPK 2026", action: () => app.navigateRoute("/pppk") },
-    STAN: { label: "🏛️ PKN STAN", action: () => app.navigateRoute("/pkn-stan") },
-    KEDINASAN: { label: "🎖️ 8 Kedinasan", action: () => app.navigateRoute("/kedinasan") }
+    STAN: { label: "🏛️ PKN STAN", action: () => app.navigateRoute("/kedinasan/pkn-stan") },
+    KED_IPDN: { label: "🎖️ IPDN", action: () => app.navigateRoute("/kedinasan/ipdn") },
+    KED_STIS: { label: "📊 Polstat STIS", action: () => app.navigateRoute("/kedinasan/stis") },
+    KED_STMKG: { label: "🌦️ STMKG", action: () => app.navigateRoute("/kedinasan/stmkg") },
+    KED_SSN: { label: "🔐 Poltek SSN", action: () => app.navigateRoute("/kedinasan/ssn") },
+    KED_STIN: { label: "🕵️ STIN", action: () => app.navigateRoute("/kedinasan/stin") },
+    KED_KEMENHUB: { label: "✈️ Kemenhub", action: () => app.navigateRoute("/kedinasan/kemenhub") },
+    KED_POLTEKPIN: { label: "⚖️ Poltekpin", action: () => app.navigateRoute("/kedinasan/poltekpin") },
+    KEDINASAN: { label: "📊 8 Kedinasan", action: () => app.navigateRoute("/kedinasan") }
   };
 
   const FLASHCARD_DECKS = {

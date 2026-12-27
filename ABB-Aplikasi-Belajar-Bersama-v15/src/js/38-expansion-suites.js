@@ -68,14 +68,14 @@
   ];
 
   const KEDINASAN_DIR = [
-    { nama: "PKN STAN", instansi: "Kementerian Keuangan", jalur: "SKD (406/2026) + TPA & TBI + Kesehatan/Kebugaran + Wawancara", fokus: "Akuntansi, Pajak, Bea Cukai, Perbendaharaan", route: "/pkn-stan" },
-    { nama: "Polstat STIS", instansi: "Badan Pusat Statistik", jalur: "SKD + Matematika + Kesehatan & Wawancara", fokus: "Statistika, Komputasi Statistik", route: "/pkn-stan/soal-skd" },
-    { nama: "STMKG", instansi: "BMKG", jalur: "SKD + Fisika, Matematika & B. Inggris + Kesehatan", fokus: "Meteorologi, Klimatologi, Geofisika", route: "/pkn-stan/soal-skd" },
-    { nama: "IPDN", instansi: "Kementerian Dalam Negeri", jalur: "SKD + Kesehatan + Psikotes + Pantukhir", fokus: "Ilmu Pemerintahan & Administrasi Publik", route: "/pkn-stan/soal-skd" },
-    { nama: "Poltek SSN", instansi: "BSSN", jalur: "SKD + Akademik + Psikotes + Kebugaran + Wawancara", fokus: "Kriptografi & Keamanan Siber", route: "/pkn-stan/soal-skd" },
-    { nama: "STIN", instansi: "Badan Intelijen Negara", jalur: "SKD + Psikotes + Kesehatan + Jasmani + Mental Ideologi", fokus: "Intelijen Negara & Siber", route: "/pkn-stan/soal-skd" },
-    { nama: "Kemenhub (22 PT)", instansi: "Kementerian Perhubungan", jalur: "SKD + Akademik + Kesehatan + Kesamaptaan + Wawancara", fokus: "Transportasi Darat, Laut, Udara", route: "/pkn-stan/soal-skd" },
-    { nama: "Poltekpin (Poltekip/Poltekim)", instansi: "Kementerian Hukum & Imigrasi", jalur: "SKD + Kesehatan + Kesamaptaan + Psikotes + Wawancara", fokus: "Pemasyarakatan & Keimigrasian", route: "/pkn-stan/soal-skd" }
+    { slug: "pkn-stan", nama: "PKN STAN", instansi: "Kementerian Keuangan", jalur: "SKD (406/2026) + TPA & TBI + Kesehatan/Kebugaran + Wawancara", fokus: "Akuntansi, Pajak, Bea Cukai, Perbendaharaan", route: "/kedinasan/pkn-stan" },
+    { slug: "stis", nama: "Polstat STIS", instansi: "Badan Pusat Statistik", jalur: "SKD + Matematika + Kesehatan & Wawancara", fokus: "Statistika, Komputasi Statistik", route: "/kedinasan/stis" },
+    { slug: "stmkg", nama: "STMKG", instansi: "BMKG", jalur: "SKD + Fisika, Matematika & B. Inggris + Kesehatan", fokus: "Meteorologi, Klimatologi, Geofisika", route: "/kedinasan/stmkg" },
+    { slug: "ipdn", nama: "IPDN", instansi: "Kementerian Dalam Negeri", jalur: "SKD + Kesehatan + Psikotes + Pantukhir", fokus: "Ilmu Pemerintahan & Administrasi Publik", route: "/kedinasan/ipdn" },
+    { slug: "ssn", nama: "Poltek SSN", instansi: "BSSN", jalur: "SKD + Akademik + Psikotes + Kebugaran + Wawancara", fokus: "Kriptografi & Keamanan Siber", route: "/kedinasan/ssn" },
+    { slug: "stin", nama: "STIN", instansi: "Badan Intelijen Negara", jalur: "SKD + Psikotes + Kesehatan + Jasmani + Mental Ideologi", fokus: "Intelijen Negara & Siber", route: "/kedinasan/stin" },
+    { slug: "kemenhub", nama: "Kemenhub (22 PT)", instansi: "Kementerian Perhubungan", jalur: "SKD + Akademik + Kesehatan + Kesamaptaan + Wawancara", fokus: "Transportasi Darat, Laut, Udara & KA", route: "/kedinasan/kemenhub" },
+    { slug: "poltekpin", nama: "Poltekpin (Poltekip/Poltekim)", instansi: "Kementerian Hukum & Imigrasi", jalur: "SKD + Kesehatan + Kesamaptaan + Psikotes + Wawancara", fokus: "Pemasyarakatan & Keimigrasian", route: "/kedinasan/poltekpin" }
   ];
 
   const INTERVIEW_BANK = [
@@ -359,10 +359,12 @@
 
   function renderKedinasanHtml() {
     return `
-      <h2 style="margin-top:0;">🎖️ Direktori 8 Sekolah Kedinasan Indonesia</h2>
-      <p style="font-size:0.86rem;color:var(--text-muted);">Ringkasan tahapan seleksi &amp; fokus belajar tiap sekolah kedinasan. Nilai ambang batas SKD mengacu KepmenPAN-RB No. 406/2026 (65/80/156).</p>
+      <h2 style="margin-top:0;">📊 Perbandingan &amp; Direktori 8 Sekolah Kedinasan Indonesia</h2>
+      <p style="font-size:0.86rem;color:var(--text-muted);">Setiap Sekolah Kedinasan memiliki <strong>Dashboard, 8 Modul Materi, Perpustakaan 42–49 Buku/Regulasi IEEE, Bank Soal, dan Try-Out CAT 406/2026 yang 100% terpisah</strong>. Klik tombol sekolah tujuan Anda di bawah ini.</p>
       <div class="grid-2">
-        ${KEDINASAN_DIR.map(k => `
+        ${KEDINASAN_DIR.map(k => {
+          const libCnt = global.getKedinasanLibrary ? global.getKedinasanLibrary(k.slug).length : 40;
+          return `
           <div class="abb-exp5-layer" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -370,15 +372,15 @@
                 <span class="badge">${esc(k.instansi)}</span>
               </div>
               <div style="font-size:0.82rem;margin-top:5px;"><strong>Tahapan:</strong> ${esc(k.jalur)}</div>
-              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;"><strong>Fokus:</strong> ${esc(k.fokus)}</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;"><strong>Fokus:</strong> ${esc(k.fokus)} &bull; <strong>${libCnt} Buku/UU IEEE</strong></div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${k.nama === "PKN STAN"
-                ? `<button type="button" class="btn btn-primary btn-sm" onclick="app.navigateRoute('/pkn-stan')">🚀 Workspace PKN STAN</button>`
-                : `<button type="button" class="btn btn-primary btn-sm" onclick="app.navigateRoute('/pkn-stan/soal-skd')">📝 Latih SKD 406/2026</button>`}
-              <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/pkn-stan/lanjutan')">🧠 Psikotes &amp; Samapta</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="app.navigateRoute('${esc(k.route)}')">🚀 Dashboard ${esc(k.nama.split(" ")[0])}</button>
+              <button type="button" class="btn btn-sm" onclick="AbbKedinasanUI ? AbbKedinasanUI.open('${esc(k.slug)}','buku') : app.navigateRoute('${esc(k.route)}')">📖 ${libCnt} Buku</button>
+              <button type="button" class="btn btn-sm" onclick="AbbKedinasanUI ? AbbKedinasanUI.open('${esc(k.slug)}','soal') : app.navigateRoute('${esc(k.route)}')">💡 Soal</button>
             </div>
-          </div>`).join("")}
+          </div>`;
+        }).join("")}
       </div>`;
   }
 
