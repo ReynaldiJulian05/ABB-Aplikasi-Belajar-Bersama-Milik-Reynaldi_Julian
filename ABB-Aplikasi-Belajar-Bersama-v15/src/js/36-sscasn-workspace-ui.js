@@ -138,12 +138,16 @@
           <button type="button" class="btn btn-primary btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cpns/kuis-harian')">⚡ Kuis Harian 10 Soal</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cpns/skb')">📋 Direktori SKB Resmi BKN</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cpns/kalkulator-passing-grade')">🧮 Kalkulator Passing Grade &amp; 40:60</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cheatsheet/cpns')">📄 Cheat Sheet CPNS</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/studio')">✍️ Tambah Soal</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pppk')">🤝 Buka Mode PPPK</button>
         </div>` : `
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pkn-stan/soal-skd')">🚀 Latihan SKD + TPA/TBI</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan/pkn-stan/buku')">📖 Perpustakaan (49 Buku/UU)</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan/pkn-stan/materi')">📚 8 Modul Materi STAN</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cheatsheet/pkn-stan')">📄 Cheat Sheet STAN</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/studio')">✍️ Tambah Soal</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pkn-stan/lanjutan')">🧠 Suite Psikotes &amp; Wawancara</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan')">📊 Bandingkan 8 Kedinasan</button>
         </div>`}

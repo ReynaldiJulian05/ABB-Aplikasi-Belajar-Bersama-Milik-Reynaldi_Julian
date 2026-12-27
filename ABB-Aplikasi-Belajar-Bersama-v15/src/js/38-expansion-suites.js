@@ -193,6 +193,8 @@
         </div>`).join("")}
       <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" onclick="app.gradePppkUi()">✅ Hitung Skor &amp; Tampilkan Pembahasan</button>
+        <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cheatsheet/pppk')">📄 Cheat Sheet PPPK</button>
+        <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/studio')">✍️ Tambah Soal PPPK</button>
         <span id="pppkResultOut" style="font-weight:800;"></span>
       </div>`;
   }
@@ -473,6 +475,9 @@
   }
 
   function renderStudioHtml() {
+    if (global.AbbQuestionStudio && typeof global.AbbQuestionStudio.renderStudioHtml === "function") {
+      return global.AbbQuestionStudio.renderStudioHtml();
+    }
     return `
       <h2 style="margin-top:0;">🎨 ABB Authoring Studio &amp; Validator <code>.abbpack.json</code></h2>
       <p style="font-size:0.86rem;color:var(--text-muted);">Validasi paket soal komunitas sesuai standar SE Kepala BKN No. 08/2023 sebelum digunakan di perangkat lokal Anda.</p>

@@ -241,49 +241,159 @@
       </div>`;
   }
 
-  function renderCheatSheetHtml() {
+  /* === 10 CHEAT SHEET 1-HALAMAN A4 KHUSUS SSCASN & 8 SEKOLAH KEDINASAN === */
+  const CHEATSHEET_PACKS = {
+    "cpns": {
+      slug: "cpns", icon: "🛡️", title: "SSCASN CPNS 2026", accent: "#dc2626",
+      subtitle: "KepmenPAN-RB 674/2026 — TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166 • Integrasi 40% SKD + 60% SKB",
+      sections: [
+        { head: "🎯 Ambang Batas Resmi 2026 (674/2026)", items: ["Umum: <strong>TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166</strong> (110 soal / 100 mnt)", "Cumlaude / Diaspora: Total ≥ 311 & TIU ≥ 85", "Disabilitas / Putra-Putri Papua: Total ≥ 286 & TIU ≥ 60 (opsi 130 mnt Netra)", "Skor maks: 550 (TWK 150, TIU 175, TKP 225) • Bobot akhir: 40% SKD + 60% SKB"] },
+        { head: "✨ 4 Fokus BARU SKD CPNS 2026", items: ["<strong>TIU Induktif:</strong> pola deret ganda, silogisme analitis & ekuivalensi logika", "<strong>Perbandingan 3 Data:</strong> relasi berantai A, B, C & perbandingan senilai/berbalik", "<strong>Matriks Figural 3×3:</strong> rotasi (45°/90°), pencerminan & penjumlahan elemen", "<strong>Adaptasi TIK (TKP):</strong> SPBE (Perpres 95/2018), UU PDP 27/2022 & etika AI aman"] },
+        { head: "⚖️ Pasal Kunci UUD 1945 & Regulasi ASN", items: ["Pasal 23(1): APBN tahunan dgn UU • 23(3): APBN tahun lalu jika RAPBN ditolak", "Pasal 24C: Wewenang MK • 27(3): Bela Negara • 33(3): Bumi & air dikuasai negara", "UU 20/2023 ASN: Pelaksana kebijakan, Pelayan publik, Perekat & pemersatu bangsa", "BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif"] },
+        { head: "✍️ Kaidah EYD Edisi V & Rumus Cepat TIU", items: ["Bentuk terikat serangkai: <em>antarkementerian, nonaktif, pascasarjana, subbagian</em>", "Kata baku: <em>analisis, sistem, praktik, izin, jadwal, risiko, kualitas, apotek</em>", "Pecahan istimewa: 12,5% = 1/8 • 37,5% = 3/8 • 62,5% = 5/8 • 87,5% = 7/8", "Berpapasan: t = Jarak/(v₁+v₂) • Proyek berbalik: p₁·h₁ = p₂·h₂"] }
+      ]
+    },
+    "pppk": {
+      slug: "pppk", icon: "🤝", title: "SSCASN PPPK 2026", accent: "#ea580c",
+      subtitle: "PermenPAN-RB 38/2017 & UU 20/2023 — Manajerial, Sosial Kultural, Wawancara (Skor 4–1) & Teknis",
+      sections: [
+        { head: "📌 8 Kompetensi Manajerial (Skor 4 → 1)", items: ["<strong>Integritas:</strong> patuh aturan, jujur & berani menolak kecurangan/gratifikasi", "<strong>Kerja Sama:</strong> fokus solusi tim, komunikasi terbuka & berbagi peran adil", "<strong>Komunikasi:</strong> mendengar aktif, bahasa ramah kelompok rentan (PermenPAN-RB 11/2024)", "<strong>Orientasi Hasil & Pelayanan Publik:</strong> berbasis data, terukur & kontinuitas layanan"] },
+        { head: "🌱 Pengembangan, Perubahan & Keputusan", items: ["<strong>Pengembangan Diri & Orang Lain:</strong> belajar cepat lalu berbagi SOP ke rekan tim", "<strong>Mengelola Perubahan:</strong> adaptif saat transisi & inovasi hemat anggaran", "<strong>Pengambilan Keputusan:</strong> patuh SOP, objektif, berbasis bukti & rencana kontinjensi", "<strong>Soskul (Perekat Bangsa):</strong> inklusif, menghargai adat lokal & anti-provokasi"] },
+        { head: "🗣️ Formula Wawancara STAR (120 Detik)", items: ["<strong>S (Situation • 0–18 dtk):</strong> konteks pengalaman kerja/organisasi singkat", "<strong>T (Task • 18–36 dtk):</strong> tantangan & peran tanggung jawab Anda", "<strong>A (Action • 36–96 dtk):</strong> langkah konkret memakai kata <strong>\"Saya\"</strong>", "<strong>R (Result • 96–120 dtk):</strong> dampak terukur (angka/%) & pelajaran etis"] },
+        { head: "⚖️ Netralitas & Moralitas ASN", items: ["UU 20/2023: ASN wajib netral di dalam & luar jam kerja termasuk media sosial", "Anti-Gratifikasi: tolak santun bingkisan layanan & laporkan bila berpotensi konflik", "UU PDP 27/2022: jaga kerahasiaan data pribadi warga & sistem kantor", "Kunci skor 4: proaktif + berbasis SOP + dampak kolektif bagi masyarakat"] }
+      ]
+    },
+    "pkn-stan": {
+      slug: "pkn-stan", icon: "🏛️", title: "SPMB PKN STAN", accent: "#1e3a8a",
+      subtitle: "Kemenkeu RI • KepmenPAN-RB 406/2026 (65/80/156) • SKD + TPA/TBI • APBN, SAP & Perpajakan",
+      sections: [
+        { head: "🎯 Passing Grade 406/2026 & Tahapan", items: ["Reguler & Pembibitan: <strong>TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 156</strong>", "Afirmasi: Total ≥ 281 & TIU ≥ 55", "Seleksi Lanjutan I: <strong>TPA</strong> (Verbal, Kuantitatif, Analitis) & <strong>TBI</strong> (Structure + Reading)", "Lanjutan II & III: Kesehatan, Kebugaran & Wawancara"] },
+        { head: "💰 APBN, Perbendaharaan & Audit", items: ["UU 17/2003 — 4 Asas: <strong>Tahunan, Universalitas (bruto), Kesatuan, Spesialitas</strong>", "UU 1/2004: pisahkan wewenang Otorisator (PA/KPA), Ordonator (PPK/PPSPM) & Bendahara", "UU 15/2004: Audit BPK (Keuangan, Kinerja, PDTT) • Tindak lanjut maks. 60 hari", "Opini BPK: WTP, WDP, TMP (Disclaimer), TW (Tidak Wajar)"] },
+        { head: "📊 SAP (PP 71/2010), SPIP & Pajak", items: ["Basis Kas: <strong>LRA, LPSAL</strong> • Basis Akrual: <strong>LO, LPE, Neraca, LAK</strong> • Naratif: <strong>CaLK</strong>", "5 Unsur SPIP (PP 60/2008): L-P-K-I-P (Lingkungan, Risiko, Kegiatan, Info, Pemantauan)", "UU HPP 7/2021: self-assessment, PPh 21 TER (A/B/C), Coretax DJP & GloBE 15%", "UU HKPD 1/2022: TKD (DBH, DAU, DAK, Otsus, Keistimewaan, Dana Desa)"] },
+        { head: "🧠 Strategi Cepat TPA & TBI", items: ["TPA: kuasai perbandingan senilai/berbalik, aljabar cepat & silogisme diagram Venn", "TBI Structure: cek <em>subject-verb agreement</em>, paralelisme & klausa relatif", "TBI Reading: pindai kalimat pertama/terakhir paragraf untuk ide pokok", "Coretan & eliminasi opsi ekstrem menghemat waktu 10–15 detik/soal"] }
+      ]
+    },
+    "ipdn": {
+      slug: "ipdn", icon: "🎖️", title: "SPCP IPDN", accent: "#881337",
+      subtitle: "Kemendagri RI • KepmenPAN-RB 406/2026 (65/80/156) • Kepamongprajaan, Pemda, Desa & Pantukhir",
+      sections: [
+        { head: "🎖️ Jarlatsuh & 3 Fakultas IPDN", items: ["<strong>Jarlatsuh:</strong> Pengajaran (akademik), Pelatihan (teknis), Pengasuhan (karakter)", "<strong>FPP:</strong> Fakultas Politik Pemerintahan • <strong>FMP:</strong> Manajemen Pemerintahan", "<strong>FPM:</strong> Fakultas Perlindungan Masyarakat", "<strong>Asthabrata:</strong> 8 watak pemimpin alam (bumi = teguh, adil & mengayomi)"] },
+        { head: "🏛️ Urusan Pemerintahan (UU 23/2014)", items: ["<strong>6 Urusan Absolut Pusat:</strong> Polugri, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, Agama", "<strong>6 Wajib Pelayanan Dasar:</strong> Pendidikan, Kesehatan, PU, Perkim, Trantibumlinmas, Sosial", "Desentralisasi (daerah otonom) vs Dekonsentrasi (gubernur wakil pusat) vs Tugas Pembantuan", "Otonomi daerah mempercepat pelayanan lokal dalam bingkai NKRI"] },
+        { head: "🌾 UU Desa 3/2024, Adminduk & APBD", items: ["UU 3/2024 & PP 16/2026: Masa jabatan Kades & BPD <strong>8 tahun (maks. 2 periode)</strong>", "Asas UU Desa: <strong>Rekognisi</strong> (hak asal-usul) & <strong>Subsidiaritas</strong> (kewenangan lokal)", "BPD (Permendagri 110/2016): legislasi Perdes, aspirasi & pengawasan Kades", "UU 24/2013 Pasal 79A: Dokumen kependudukan (KTP-el, KK, Akta) <strong>GRATIS</strong>"] },
+        { head: "⚖️ AUPB (UU 30/2014) & Pantukhir", items: ["Diskresi: solusi konkret saat aturan kosong, wajib sesuai AUPB & kepentingan umum", "PP 12/2019: PAD = Pajak Daerah + Retribusi Daerah + Hasil Kekayaan + Lain-lain PAD Sah", "Maladministrasi (Ombudsman): penundaan berlarut, pungli & diskriminasi layanan", "Pantukhir: Verifikasi dokumen asli + Kesehatan Tahap II + Kesamaptaan"] }
+      ]
+    },
+    "stis": {
+      slug: "stis", icon: "📊", title: "SPMB Polstat STIS", accent: "#0369a1",
+      subtitle: "BPS RI • KepmenPAN-RB 406/2026 (65/80/156) • Kalkulus, Aljabar Linear, Peluang, Statistika & SSN",
+      sections: [
+        { head: "∫ Kalkulus & Aljabar Linear", items: ["Bentuk 0/0 atau ∞/∞ → faktorisasi atau aturan L'Hôpital", "Aturan rantai: d/dx[f(g(x))] = f'(g(x))·g'(x) • Puncak parabola: x = −b/(2a)", "Determinan matriks n×n: <strong>det(kA) = kⁿ · det(A)</strong> • det(AB) = det(A)·det(B)", "Matriks punya invers jika & hanya jika det(A) ≠ 0 (non-singular)"] },
+        { head: "🎲 Kombinatorika & Probabilitas", items: ["Permutasi (urut penting): n!/(n−r)! • Kombinasi (urut tak penting): n!/[r!(n−r)!]", "Peluang bersyarat: P(A∩B) = P(A)·P(B|A) • Binomial: E=np, Var=np(1−p)", "Skor baku Normal: <strong>Z = (X − μ) / σ</strong>", "Negasi implikasi: <strong>~(p → q) ≡ p ∧ ~q</strong> • De Morgan: ~(p∧q) ≡ ~p∨~q"] },
+        { head: "📈 Statistika Inferensi & Regresi", items: ["Data dengan pencilan ekstrem (outlier): gunakan <strong>Median & IQR</strong> (lebih robust)", "Kesalahan <strong>Tipe I (α)</strong>: tolak H₀ padahal benar • <strong>Tipe II (β)</strong>: gagal tolak H₀ padahal salah", "Tolak H₀ jika p-value &lt; α", "<strong>R²</strong> = proporsi variasi Y yang dijelaskan oleh model regresi X"] },
+        { head: "🏛️ UU Statistik 16/1997 & Indikator BPS", items: ["3 Jenis Statistik: <strong>Dasar</strong> (BPS), <strong>Sektoral</strong> (K/L/Pemda), <strong>Khusus</strong> (Masyarakat)", "4 Pilar Satu Data (UU 28/2026): Standar Data, Metadata, Interoperabilitas, Kode Referensi", "IPM 3 dimensi: Kesehatan (UHH), Pengetahuan (HLS & RLS), Standar Hidup Layak", "TPT = (Pengangguran/Angkatan Kerja)×100% • Pertumbuhan pakai PDB harga konstan"] }
+      ]
+    },
+    "stmkg": {
+      slug: "stmkg", icon: "🌦️", title: "PTB STMKG", accent: "#0f766e",
+      subtitle: "BMKG RI • KepmenPAN-RB 406/2026 (65/80/156) • Fisika, Matematika, B. Inggris Teknis & MKG WMO",
+      sections: [
+        { head: "⚡ SKB Fisika Inti STMKG", items: ["Jatuh bebas: <strong>v = √(2gh)</strong> • Tekanan hidrostatis: <strong>P = ρ·g·h</strong>", "Gelombang: <strong>v = λ · f</strong> • Gempa: P (longitudinal, cepat) &gt; S (transversal, lambat)", "Termodinamika: <strong>ΔU = Q − W</strong> • Adiabatik (Q=0): ekspansi → udara mendingin", "Gas ideal: PV = nRT • Hukum Boyle (T tetap): P₁V₁ = P₂V₂ • Ohm: V = I·R"] },
+        { head: "📐 Matematika & Lapse Rate", items: ["Dot product vektor: A·B = a₁b₁ + a₂b₂ = |A||B|cosθ", "Identitas dasar: <strong>sin²θ + cos²θ = 1</strong>", "Lapse rate rata-rata troposfer: penurunan ≈ <strong>0,6°C per kenaikan 100 m</strong>", "Turunan posisi → kecepatan (v = ds/dt) → percepatan (a = dv/dt)"] },
+        { head: "☁️ Meteorologi, Iklim & Sandi WMO", items: ["Awan <strong>Cumulonimbus (Cb)</strong> (WMO-407): petir, hujan lebat & turbulensi penerbangan", "<strong>WMO-306:</strong> SYNOP & <strong>METAR</strong> (cuaca bandara); kode biner BUFR/GRIB", "<strong>El Niño:</strong> kemarau panjang/kering di Indonesia • <strong>La Niña:</strong> curah hujan meningkat", "Alat WMO-8: Anemometer (angin), Barometer (tekanan), Hygrometer (kelembapan)"] },
+        { head: "🌍 Geofisika, Regulasi & English MKG", items: ["<strong>Hiposentrum:</strong> titik patahan di dalam bumi • <strong>Episentrum:</strong> proyeksi di permukaan", "Magnitudo = energi gempa (objektif) • Intensitas MMI = dampak guncangan dirasakan", "UU 31/2009: BMKG penyelenggara resmi MKG • PerBMKG 4/2022: akses data MKG", "English MKG: <em>precipitation</em> (hujan/presipitasi), passive voice (<em>is measured</em>)"] }
+      ]
+    },
+    "ssn": {
+      slug: "ssn", icon: "🔐", title: "SPMB Poltek SSN", accent: "#312e81",
+      subtitle: "BSSN RI • KepmenPAN-RB 406/2026 (65/80/156) • Mat Diskrit, Kriptografi, NIST CSF 2.0 & Regulasi Siber",
+      sections: [
+        { head: "🔢 Matematika Diskrit & Modular", items: ["a ≡ b (mod n) berarti (a−b) habis dibagi n • Invers mod n ada iff <strong>FPB(a,n) = 1</strong>", "Operasi <strong>XOR (⊕):</strong> (P ⊕ K) ⊕ K = P (dasar stream cipher)", "Fungsi Euler RSA: <strong>φ(p·q) = (p−1)(q−1)</strong> untuk p, q prima berbeda", "De Morgan: ~(A∧B) ≡ (~A)∨(~B) • Binary Search: <strong>O(log n)</strong>"] },
+        { head: "🔑 Kriptografi Modern & PQC (NIST)", items: ["Simetris: <strong>AES (FIPS 197)</strong> — 1 kunci rahasia (blok 128 bit; kunci 128/192/256)", "Hash satu arah: <strong>SHA-3 (FIPS 202)</strong> — digest tetap, anti-kolisi, cek integritas", "<strong>Prinsip Kerckhoffs:</strong> algoritma terbuka, keamanan bertumpu pada kunci", "Pasca-Kuantum (2024): <strong>ML-DSA (FIPS 204)</strong> & <strong>SLH-DSA (FIPS 205)</strong>"] },
+        { head: "🛡️ NIST CSF 2.0, Zero Trust & IR", items: ["<strong>CSF 2.0 (CSWP 29):</strong> <strong>GOVERN</strong> + Identify, Protect, Detect, Respond, Recover", "<strong>CIA Triad:</strong> Confidentiality, Integrity, Availability (DDoS serang Availability)", "<strong>Zero Trust (SP 800-207A):</strong> <em>never trust, always verify</em> tiap akses", "Incident Response (SP 800-61): segera <strong>Containment</strong> • Forensik: <em>chain of custody</em>"] },
+        { head: "⚖️ Regulasi Siber & Persandian RI", items: ["Perpres 28/2021: Mandat organisasi <strong>BSSN</strong> & pembina Poltek SSN", "Perpres 47/2023: <strong>Strategi Keamanan Siber Nasional (SKSN)</strong> & krisis siber", "UU PDP 27/2022 Pasal 46: notifikasi kebocoran data maks. <strong>3 × 24 jam</strong>", "Pentesting (SP 800-115): wajib izin tertulis & <em>rules of engagement</em>"] }
+      ]
+    },
+    "stin": {
+      slug: "stin", icon: "🕵️", title: "PTB STIN", accent: "#1e293b",
+      subtitle: "BIN RI • KepmenPAN-RB 406/2026 (65/80/156) • Intelijen Negara, Astagatra, Mental Ideologi & Garjas",
+      sections: [
+        { head: "🕵️ UU 17/2011 & Siklus Intelijen", items: ["3 Fungsi Intelijen (Pasal 6): <strong>Penyelidikan, Pengamanan, Penggalangan</strong>", "BIN = koordinator penyelenggaraan intelijen negara (Perpres 90/2012 jo. 79/2020)", "<strong>Siklus 5 Tahap:</strong> Perencanaan → Pengumpulan → Pengolahan → Analisis → Diseminasi", "Deteksi dini & cegah dini + prinsip kerahasiaan <em>need-to-know</em>"] },
+        { head: "🌏 Astagatra & Wawasan Nusantara", items: ["<strong>Trigatra (Alamiah):</strong> Geografi, Demografi, Sumber Kekayaan Alam", "<strong>Pancagatra (Sosial):</strong> Ideologi, Politik, Ekonomi, Sosbud, Hankam", "Wawasan Nusantara: laut sebagai pemersatu pulau (negara kepulauan)", "Politik luar negeri RI (UU 37/1999): <strong>Bebas Aktif</strong>"] },
+        { head: "🛡️ Bela Negara & Anti-Terorisme", items: ["Sishankamrata (UU 3/2002): TNI komponen utama + Komcad & Komduk (UU 23/2019)", "5 Nilai Bela Negara: Cinta Tanah Air, Sadar Berbangsa, Setia Pancasila, Rela Berkorban, Kemampuan Awal", "UU 5/2018: kesiapsiagaan nasional, kontra-radikalisasi & deradikalisasi", "Moderasi beragama: komitmen kebangsaan, toleransi, antikekerasan, akomodatif lokal"] },
+        { head: "🧠 Logika Analitik, Bias & Garjas A–B", items: ["<strong>Confirmation bias:</strong> hanya mencari bukti yang membenarkan asumsi awal", "<strong>Ad hominem:</strong> menyerang pribadi lawan alih-alih substansi argumen", "Ancaman hibrida: gabungan militer, siber, disinformasi & tekanan ekonomi", "Garjas A: lari 12 menit • Garjas B: pull-up/chinning, sit-up, push-up, shuttle run"] }
+      ]
+    },
+    "kemenhub": {
+      slug: "kemenhub", icon: "✈️", title: "SIPENCATAR Kemenhub", accent: "#1d4ed8",
+      subtitle: "BPSDMP (22 PT) • KepmenPAN-RB 406/2026 (65/80/156) • 4 Matra Transportasi, ICAO/IMO & Fisika-Mat",
+      sections: [
+        { head: "🚌 Matra Darat & Perkeretaapian", items: ["UU 22/2009 LLAJ: wajib uji berkala (KIR) • Prioritas #1: <strong>Pemadam Kebakaran</strong>", "PP 32/2011: <strong>ANDALALIN</strong> (Analisis Dampak Lalu Lintas) proyek skala besar", "UU 23/2007 KA: perlintasan sebidang WAJIB mendahulukan <strong>kereta api</strong>", "Prasarana (jalur, stasiun, sinyal) vs Sarana (lokomotif, kereta, gerbong)"] },
+        { head: "⚓ Matra Laut & Standar IMO", items: ["UU 17/2008 jo. <strong>UU 66/2024</strong> tentang Pelayaran", "<strong>SOLAS (IMO):</strong> standar keselamatan jiwa di laut, konstruksi & sekoci kapal", "<strong>COLREG (IMO):</strong> aturan pencegahan tubrukan di laut", "PP 5/2010: Kenavigasian & <strong>SBNP</strong> (mercusuar, rambu & pelampung suar)"] },
+        { head: "✈️ Matra Udara & Investigasi KNKT", items: ["UU 1/2009 Penerbangan • <strong>CASR:</strong> Civil Aviation Safety Regulations", "<strong>ICAO SMM (Doc 9859):</strong> manajemen risiko keselamatan proaktif", "<strong>KNKT (PP 62/2013):</strong> prinsip investigasi <strong>NO-BLAME</strong> (mencegah berulang)", "BPSDMP Kemenhub membina 22 PT Kedinasan Pola Pembibitan Pusat & Pemda"] },
+        { head: "⚙️ Rumus Cepat Akademik Transportasi", items: ["Konversi: <strong>1 m/s = 3,6 km/jam</strong> • <strong>1 knot ≈ 1,852 km/jam</strong>", "Jarak henti pengereman: <strong>s = v₀² / (2·|a|)</strong>", "Kapal baja mengapung: gaya apung <strong>Archimedes</strong> (Fa = ρ·g·V)", "Sayap pesawat: <strong>Bernoulli</strong> (aliran atas cepat → tekanan rendah → <em>lift</em>)"] }
+      ]
+    },
+    "poltekpin": {
+      slug: "poltekpin", icon: "⚖️", title: "SPMB Poltekpin", accent: "#6d28d9",
+      subtitle: "Poltekip & Poltekim • KepmenPAN-RB 406/2026 (65/80/156) • Pemasyarakatan, Keimigrasian & HAM",
+      sections: [
+        { head: "🏢 Pemasyarakatan (UU 22/2022)", items: ["Poltekpin = gabungan <strong>Poltekip</strong> (Pemasyarakatan) & <strong>Poltekim</strong> (Keimigrasian)", "6 Fungsi: Pelayanan, Pembinaan, Pembimbingan, Perawatan, Pengamanan, Pengamatan", "Tujuan utama: <strong>Reintegrasi sosial</strong> (bukan pembalasan fisik)", "Remisi = pengurangan pidana bagi narapidana berkelakuan baik & ikut pembinaan"] },
+        { head: "🔐 Keamanan Dinamis & Standar UNODC", items: ["<strong>Permenkumham 8/2024:</strong> keamanan & ketertiban satker pemasyarakatan", "<strong>Dynamic Security (UNODC):</strong> interaksi profesional staf–warga binaan & deteksi dini", "<strong>Nelson Mandela Rules:</strong> standar minimum PBB perlakuan manusiawi tahanan", "<strong>SDP Ditjenpas:</strong> digitalisasi registrasi, berkas & transparansi anti-pungli"] },
+        { head: "🛂 Keimigrasian (UU 6/2011 jo. 63/2024)", items: ["4 Fungsi: Pelayanan, Keamanan negara, Penegakan hukum, Fasilitator kesejahteraan", "<strong>Selective Policy:</strong> hanya WNA bermanfaat & tak membahayakan yang masuk", "Izin Tinggal: <strong>ITK</strong> (Kunjungan), <strong>ITAS</strong> (Terbatas), <strong>ITAP</strong> (Tetap)", "<strong>Pencegahan</strong> = larang keluar RI • <strong>Penangkalan</strong> = larang WNA masuk RI • Deportasi (TAK)"] },
+        { head: "⚖️ Hukum Pidana, Migrasi & HAM", items: ["UU 12/2006: <em>ius sanguinis</em> (keturunan) vs <em>ius soli</em> (tempat lahir)", "UU 11/2012 SPPA: <strong>Diversi</strong> (alih perkara anak ke luar pengadilan)", "UU 1/2023 KUHP: pidana alternatif (kerja sosial, pengawasan) & keadilan restoratif", "HAM Non-Derogable: hak hidup & bebas penyiksaan • IOM: World Migration Report 2026"] }
+      ]
+    }
+  };
+
+  function resolveDefaultCheatSlug() {
+    if (global._abbCsSlug && CHEATSHEET_PACKS[global._abbCsSlug]) return global._abbCsSlug;
+    if (typeof app !== "undefined" && app && app.activeMode) {
+      const m = app.activeMode;
+      if (m === "CPNS") return "cpns";
+      if (m === "PPPK") return "pppk";
+      if (m === "STAN") return "pkn-stan";
+      if (global.getKedinasanSchoolByModeKey) {
+        const s = global.getKedinasanSchoolByModeKey(m);
+        if (s && CHEATSHEET_PACKS[s.slug]) return s.slug;
+      }
+    }
+    return "cpns";
+  }
+
+  function renderCheatSheetHtml(slugOverride) {
+    const slug = (slugOverride && CHEATSHEET_PACKS[slugOverride]) ? slugOverride : resolveDefaultCheatSlug();
+    global._abbCsSlug = slug;
+    const pack = CHEATSHEET_PACKS[slug] || CHEATSHEET_PACKS.cpns;
+    const allKeys = Object.keys(CHEATSHEET_PACKS);
     return `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;" class="no-print">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;" class="no-print">
         <div>
-          <h2 style="margin:0;">📄 Cheat Sheet 1 Halaman A4 (Ringkasan H-1 Ujian)</h2>
-          <small style="color:var(--text-muted);">Siap cetak atau Simpan PDF — 100% ringkas &amp; akurat.</small>
+          <h2 style="margin:0;">📄 Cheat Sheet H-1 Khusus SSCASN &amp; Kedinasan (1 Halaman A4)</h2>
+          <small style="color:var(--text-muted);">Pilih mode di bawah — tiap mode SSCASN &amp; 8 Sekolah Kedinasan punya lembar ringkasan A4 sendiri siap cetak PDF.</small>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button type="button" class="btn btn-primary btn-sm" style="background:${pack.accent};border-color:${pack.accent};" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
       </div>
-      <div class="guru-a4-sheet cheatsheet-a4-wrap">
-        <div class="guru-a4-kop"><div style="font-size:1.15rem;font-weight:800;">RINGKASAN KILAT H-1 UJIAN — ABB (Aplikasi Belajar Bersama)</div><small>100% Gratis &bull; by Reynaldi Julian &bull; Terverifikasi 360 Daftar Pustaka IEEE</small></div>
-        <div class="grid-2" style="gap:12px;font-size:0.83rem;line-height:1.48;">
-          <div>
-            <h4 style="margin:0 0 4px;">📐 Rumus Cepat TIU &amp; Pecahan Istimewa</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>12,5% = 1/8 • 25% = 1/4 • 37,5% = 3/8 • 62,5% = 5/8 • 87,5% = 7/8</li>
-              <li>Selisih kuadrat: a² − b² = (a − b)(a + b)</li>
-              <li>Kecepatan berpapasan: t = Jarak / (v₁ + v₂)</li>
-              <li>Perbandingan berbalik (proyek): pekerja₁ × hari₁ = pekerja₂ × hari₂</li>
-            </ul>
-            <h4 style="margin:0 0 4px;">⚖️ Pasal Kunci UUD 1945 &amp; Regulasi ASN</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>Pasal 23(1): APBN tahunan dgn UU • 23(3): APBN tahun lalu</li>
-              <li>Pasal 24C: Wewenang MK • 27(3): Bela Negara • 33(3): Bumi &amp; air</li>
-              <li>CPNS 2026 (674/2026): <strong>65 / 80 / 166</strong> • STAN (406/2026): <strong>65 / 80 / 156</strong></li>
-              <li>BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif</li>
-            </ul>
-          </div>
-          <div>
-            <h4 style="margin:0 0 4px;">✍️ Kaidah EYD Edisi V</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>Terikat (serangkai): <em>antarkementerian, nonaktif, pascasarjana, subbagian</em></li>
-              <li>Kata baku: <em>analisis, sistem, praktik, izin, jadwal, risiko, kualitas</em></li>
-              <li>Partikel <em>pun</em> terpisah (<em>apa pun</em>), kecuali: <em>adapun, meskipun, walaupun</em></li>
-            </ul>
-            <h4 style="margin:0 0 4px;">🔬 Rumus Inti SMP–SMA &amp; SAP PKN STAN</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>Fisika: F = m·a • W = F·s • V = I·R • ρ = m/V</li>
-              <li>Matematika: c² = a² + b² • x_p = -b/(2a) • K = 2(p+l)</li>
-              <li>APBN (UU 17/2003): Tahunan, Universalitas, Kesatuan, Spesialitas</li>
-              <li>SAP (PP 71/2010): Kas (LRA/LPSAL/LAK), Akrual (LO/LPE/Neraca), CaLK</li>
-            </ul>
-          </div>
+      <div class="subnav-pills no-print" style="margin-bottom:12px;">
+        ${allKeys.map(k => {
+          const p = CHEATSHEET_PACKS[k];
+          const active = k === slug;
+          return `<button type="button" class="subnav-pill ${active ? "active" : ""}" style="${active ? `background:${p.accent};border-color:${p.accent};color:#fff;` : ""}" onclick="app.openCheatSheet('${k}')">${p.icon} ${esc(p.title.replace(/^(SSCASN |SPMB |SPCP |PTB |SIPENCATAR )/, ""))}</button>`;
+        }).join("")}
+      </div>
+      <div class="guru-a4-sheet cheatsheet-a4-wrap" style="border-top:5px solid ${pack.accent};">
+        <div class="guru-a4-kop" style="border-bottom-color:${pack.accent};">
+          <div style="font-size:1.18rem;font-weight:800;color:${pack.accent};">${pack.icon} RINGKASAN KILAT H-1 — ${esc(pack.title.toUpperCase())}</div>
+          <div style="font-size:0.84rem;font-weight:600;margin-top:2px;">${esc(pack.subtitle)}</div>
+          <small style="color:var(--text-muted);">ABB — Aplikasi Belajar Bersama • 100% Gratis • by Reynaldi Julian • Terverifikasi 596 Daftar Pustaka IEEE</small>
+        </div>
+        <div class="cheatsheet-grid-v21">
+          ${pack.sections.map(sec => `
+            <div class="cheatsheet-box-v21">
+              <h4 style="margin:0 0 6px;color:${pack.accent};">${sec.head}</h4>
+              <ul style="margin:0;padding-left:18px;font-size:0.83rem;line-height:1.52;">
+                ${sec.items.map(it => `<li>${it}</li>`).join("")}
+              </ul>
+            </div>`).join("")}
         </div>
       </div>`;
   }
@@ -291,6 +401,7 @@
   /* === 7. EXPOSE API & PATCH APP === */
   global.AbbBoosters = {
     FLASHCARD_DECKS,
+    CHEATSHEET_PACKS,
     DOC_CHECKLISTS,
     getPins,
     getStreak,
@@ -373,11 +484,21 @@
       openPinnedMode(key) {
         if (MODE_META[key] && typeof MODE_META[key].action === "function") MODE_META[key].action();
       },
-      openBoosterPanel(panel, fromRouter) {
-        const path = panel === "cheatsheet" ? "/cheatsheet" : "/flashcard";
+      openCheatSheet(slug, fromRouter) {
+        const clean = (slug && CHEATSHEET_PACKS[slug]) ? slug : resolveDefaultCheatSlug();
+        global._abbCsSlug = clean;
+        const path = `/cheatsheet/${clean}`;
         if (!fromRouter && global.AbbRouter) global.AbbRouter.navigate(path, { skipAction: true });
-        if (panel === "cheatsheet") openBoosterOverlay("Cheat Sheet 1 Halaman A4", path, renderCheatSheetHtml());
-        else openBoosterOverlay("Flashcard Kilat", path, renderFlashcardHtml());
+        openBoosterOverlay(`Cheat Sheet H-1 — ${CHEATSHEET_PACKS[clean].title}`, path, renderCheatSheetHtml(clean));
+      },
+      openBoosterPanel(panel, fromRouter) {
+        if (panel === "cheatsheet") {
+          this.openCheatSheet(resolveDefaultCheatSlug(), fromRouter);
+          return;
+        }
+        const path = "/flashcard";
+        if (!fromRouter && global.AbbRouter) global.AbbRouter.navigate(path, { skipAction: true });
+        openBoosterOverlay("Flashcard Kilat", path, renderFlashcardHtml());
       },
       markFlashcard(isKnown) {
         const deckNames = Object.keys(FLASHCARD_DECKS);

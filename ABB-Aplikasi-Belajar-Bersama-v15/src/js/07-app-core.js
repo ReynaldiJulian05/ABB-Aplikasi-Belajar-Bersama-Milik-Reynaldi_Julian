@@ -240,6 +240,56 @@ const app = {
         <option value="TPA">TPA (Seleksi Lanjutan I)</option>
         <option value="TBI">TBI (Bahasa Inggris Seleksi Lanjutan I)</option>
       `;
+    } else if (typeof window !== "undefined" && window.getKedinasanSchoolByModeKey && window.getKedinasanSchoolByModeKey(mode)) {
+      const ks = window.getKedinasanSchoolByModeKey(mode);
+      const badgeEl = document.getElementById("activeModeBadge");
+      if (badgeEl) {
+        badgeEl.textContent = `${ks.icon} ${ks.shortName}`;
+        badgeEl.style.background = ks.accent;
+        badgeEl.style.color = "#fff";
+      }
+      document.getElementById("activeModeSubtitle").textContent = `${ks.fullName} — ${ks.instansi} (${ks.modeSubtitle})`;
+      document.getElementById("studyModeTitle").textContent = `💡 Mode Belajar — ${ks.modeTitle} (${ks.modeSubtitle})`;
+      document.getElementById("libraryModeTitle").textContent = `📚 Materi Khusus (${ks.modules.length} Modul) — ${ks.shortName}`;
+      document.getElementById("libraryModeDesc").textContent = ks.fokus;
+      document.getElementById("libraryStanWrap").style.display = "none";
+      document.getElementById("librarySnbtWrap").style.display = "none";
+      const genBtn = document.getElementById("btnGenExtra");
+      if (genBtn) genBtn.style.display = "none";
+      const subLabelMap = {
+        KPAM: "KPAM — Kepamongprajaan & Etika Pemerintahan",
+        PEMDA: "PEMDA — Pemerintahan Daerah & Adminduk",
+        DESA: "DESA — Tata Kelola Desa & BPD",
+        MAT_STIS: "MAT_STIS — Matematika Lanjut STIS",
+        STAT: "STAT — Statistika & Inferensi",
+        SSN: "SSN — Sistem Statistik Nasional & BPS",
+        FIS_MKG: "FIS_MKG — Fisika & Termodinamika MKG",
+        MAT_MKG: "MAT_MKG — Matematika MKG",
+        ENG_MKG: "ENG_MKG — Bahasa Inggris Teknis MKG",
+        MKG: "MKG — Meteorologi, Klimatologi & Geofisika",
+        DISK: "DISK — Matematika Diskrit & Modular",
+        KRIPTO: "KRIPTO — Kriptografi & Manajemen Kunci",
+        SIBER: "SIBER — Keamanan Siber & Regulasi BSSN",
+        INTEL: "INTEL — Intelijen Negara & Siklus Intelijen",
+        MI: "MI — Mental Ideologi & Bela Negara",
+        GEO: "GEO — Geopolitik & Ketahanan Nasional",
+        DARAT: "DARAT — Matra Darat & UU LLAJ",
+        LAUT: "LAUT — Matra Laut, SOLAS & COLREG",
+        UDARA: "UDARA — Matra Udara, CASR & ICAO",
+        KA: "KA — Matra Perkeretaapian & DJKA",
+        PAS: "PAS — Pemasyarakatan & Nelson Mandela Rules",
+        IMIG: "IMIG — Keimigrasian & UU 63/2024",
+        HKM: "HKM — Hukum Pidana, SPPA & HAM"
+      };
+      const domOpts = (ks.domainSubtes || []).map(c => `<option value="${c}">${subLabelMap[c] || c}</option>`).join("");
+      document.getElementById("studySubtes").innerHTML = `
+        <option value="ALL">Semua Subtes ${ks.shortName} (Domain Khusus + SKD 406/2026)</option>
+        ${domOpts}
+        <option value="SKD">SKD Resmi ${ks.shortName} (TWK, TIU, TKP • PG 65/80/156)</option>
+        <option value="TWK">TWK (Wawasan Kebangsaan • PG ≥ 65)</option>
+        <option value="TIU">TIU (Intelegensi Umum • PG ≥ 80)</option>
+        <option value="TKP">TKP (Karakteristik Pribadi • PG ≥ 156)</option>
+      `;
     } else {
       document.getElementById("activeModeBadge").textContent = "MODE UTBK-SNBT";
       document.getElementById("activeModeSubtitle").textContent = "UTBK-SNBT — 7 Subtes Resmi SNPMB (TPS & Tes Literasi)";
@@ -274,7 +324,10 @@ const app = {
     const target = document.getElementById("view-" + tabId);
     if (target) target.classList.add("active");
     if (tabId === "pengaturan") this.updateHomeCards();
-    if (tabId === "referensi") this.renderReferences(this.activeMode || "ALL");
+    if (tabId === "referensi") {
+      const refFilter = String(this.activeMode || "").startsWith("KED_") ? "KEDINASAN" : (this.activeMode || "ALL");
+      this.renderReferences(refFilter);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 

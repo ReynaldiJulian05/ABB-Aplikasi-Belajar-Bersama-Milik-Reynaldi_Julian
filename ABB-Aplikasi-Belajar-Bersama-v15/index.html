@@ -2,15 +2,15 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <base href="/" />
-  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v18 Modular + PWA)</title>
-  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk Jalur Sekolah (SD, SMP, SMA, UTBK-SNBT), SSCASN (CPNS & PPPK), dan Kedinasan (SPMB PKN STAN). Dilengkapi 302 referensi IEEE terverifikasi." />
+  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v21 Modular + PWA)</title>
+  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk Jalur Sekolah (SD, SMP, SMA, UTBK-SNBT) serta SSCASN & 8 Sekolah Kedinasan. Dilengkapi 596 referensi IEEE terverifikasi, 10 Cheat Sheet A4, dan Universal Question Studio (14 mode)." />
   <meta name="author" content="Reynaldi Julian" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v18 Modular + PWA)" />
-  <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, SMP, SMA, UTBK-SNBT, SSCASN CPNS/PPPK, dan SPMB PKN STAN dengan 302 daftar pustaka IEEE terverifikasi." />
+  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v21 Modular + PWA)" />
+  <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, SMP, SMA, UTBK-SNBT, SSCASN CPNS/PPPK, dan 8 Sekolah Kedinasan dengan 596 daftar pustaka IEEE terverifikasi." />
   <meta property="og:url" content="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Crect x='10' y='14' width='20' height='36' rx='3' fill='%23f59e0b'/%3E%3Crect x='34' y='14' width='20' height='36' rx='3' fill='%23ffffff'/%3E%3Ctext x='32' y='40' font-family='Segoe UI,sans-serif' font-size='15' font-weight='900' text-anchor='middle' fill='%230f172a'%3EABB%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="./src/css/07-v17-labs-search-dark.css" />
   <link rel="stylesheet" href="./src/css/08-v18-sscasn-router-workspace.css" />
   <link rel="stylesheet" href="./src/css/09-v19-ui-polish.css" />
+  <link rel="stylesheet" href="./src/css/10-v21-fluid-responsive.css" />
 </head>
 <body>
 
@@ -418,7 +419,8 @@
     <!-- Akses Cepat Utilitas Global dari Beranda -->
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
       <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/flashcard')">🃏 Flashcard Kilat</button>
-      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cheatsheet')">📄 Cheat Sheet A4 (H-1)</button>
+      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cheatsheet')">📄 Cheat Sheet H-1 (SSCASN &amp; Kedinasan)</button>
+      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/studio')">✍️ Tambah / Impor Soal (14 Mode)</button>
       <button type="button" class="btn btn-sm" onclick="app.openGlobalTab('referensi')">📖 596 Daftar Pustaka IEEE ([1]–[596])</button>
       <button type="button" class="btn btn-sm" onclick="app.openGlobalTab('pengaturan')">⚙️ Pengaturan, Backup &amp; Aksesibilitas</button>
     </div>
@@ -1933,46 +1935,13 @@
         </div>
       </div>
 
-      <!-- Kartu Impor Bank Soal Hasil OCR PDF / Teks / JSON -->
+      <!-- Kartu Universal Question Studio (14 Mode — Input Satuan + Impor Massal + Kelola) -->
       <div class="card">
-        <div class="card-header"><h2 class="card-title">📥 Impor Bank Soal Pribadi (Teks / JSON)</h2></div>
+        <div class="card-header"><h2 class="card-title">✍️ Tambah &amp; Impor Bank Soal Pribadi (Semua 14 Mode)</h2></div>
         <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-          Punya file catatan atau bank soal latihan pribadi milik Anda sendiri (<code>.txt</code> atau <code>.json</code>)? Unggah atau tempel di sini agar otomatis masuk ke bank soal &amp; tersimpan permanen di browser.
+          Tambahkan soal satuan lewat form visual atau impor massal (<code>.txt</code> 4/5 opsi, <code>.json</code>, atau <code>.abbpack.json</code>) ke <strong>seluruh 14 mode</strong> (SD, SMP, SMA, SNBT, CPNS, PPPK &amp; 8 Sekolah Kedinasan). Tersimpan permanen di browser &amp; ikut backup JSON.
         </p>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div>
-            <label class="field-label">Target Mode</label>
-            <select id="importTargetMode">
-              <option value="SNBT">🎓 Mode UTBK-SNBT</option>
-              <option value="STAN">🏛️ Mode SPMB PKN STAN</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label">Subtes Default (untuk teks OCR)</label>
-            <select id="importDefaultSubtes">
-              <option value="PU">PU (Penalaran Umum)</option>
-              <option value="PPU">PPU (Pengetahuan &amp; Pemahaman Umum)</option>
-              <option value="PBM">PBM (Pemahaman Bacaan &amp; Menulis)</option>
-              <option value="PK">PK (Pengetahuan Kuantitatif)</option>
-              <option value="LBI">LBI (Literasi Bahasa Indonesia)</option>
-              <option value="LBE">LBE (Literasi Bahasa Inggris)</option>
-              <option value="PM">PM (Penalaran Matematika)</option>
-              <option value="TWK">TWK (PKN STAN)</option>
-              <option value="TIU">TIU (PKN STAN)</option>
-              <option value="TKP">TKP (PKN STAN)</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-bottom:8px;">
-          <label class="field-label">Unggah File (.txt / .json) atau Tempel Teks di Bawah</label>
-          <input type="file" id="importFileInput" accept=".txt,.json" onchange="app.handleImportFile(event)" style="font-size:0.85rem;" />
-        </div>
-        <textarea id="importTextArea" rows="4" placeholder="Contoh format teks OCR:&#10;1. Jika 2x + 3 = 11, maka nilai x adalah...&#10;A. 2&#10;B. 3&#10;C. 4&#10;D. 5&#10;E. 6&#10;Kunci: C&#10;Pembahasan: 2x = 8, maka x = 4."></textarea>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
-          <button class="btn btn-success btn-sm" onclick="app.importCustomQuestions()">📥 Impor ke Bank Soal</button>
-          <button class="btn btn-danger btn-sm" onclick="app.clearImportedQuestions()">🗑️ Hapus Soal Impor</button>
-          <span id="importStatus" style="font-size:0.84rem; font-weight:600;"></span>
-        </div>
+        <div id="settingsUqsMount"></div>
       </div>
 
       <!-- Kartu Efek Suara (Web Audio API — 100% Offline) -->
@@ -2395,6 +2364,7 @@
 <script src="./src/js/41-kedinasan-refs-ieee.js"></script>
 <script src="./src/js/42-kedinasan-banks-data.js"></script>
 <script src="./src/js/43-kedinasan-workspaces-ui.js"></script>
+<script src="./src/js/44-universal-question-studio.js"></script>
 <script src="./src/js/19-pwa-runtime.js"></script>
 
 <!-- Modal Pemberitahuan 100% Gratis & Dukungan Opsional Terpadu (Single Welcome Modal) -->

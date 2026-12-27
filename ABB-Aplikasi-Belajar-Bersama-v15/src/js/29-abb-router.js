@@ -54,7 +54,7 @@
 
     /* Utilitas Global */
     { path: "/flashcard", title: "Flashcard Kilat Active Recall (UUD 1945, BerAKHLAK, EYD V, SMP–SMA & SAP) | ABB", desc: "Mode kartu bolak-balik cepat 3–5 menit untuk menghafal konsep kunci.", action: { type: "booster", panel: "flashcard" } },
-    { path: "/cheatsheet", title: "Cheat Sheet 1 Halaman A4 (H-1 Ujian) Siap Cetak PDF | ABB", desc: "Ringkasan padat rumus TIU, UUD 1945, EYD V, SMP–SMA, dan SAP PKN STAN.", action: { type: "booster", panel: "cheatsheet" } },
+    { path: "/cheatsheet", title: "Cheat Sheet 1 Halaman A4 (H-1) — Khusus SSCASN & 8 Sekolah Kedinasan | ABB", desc: "10 lembar ringkasan padat A4 siap cetak PDF khusus SSCASN (CPNS, PPPK) & 8 Sekolah Kedinasan.", action: { type: "booster", panel: "cheatsheet" } },
     { path: "/referensi", title: "Daftar Pustaka Terverifikasi Standar IEEE ([1]–[596]) | ABB", desc: "Katalog 596 referensi resmi: regulasi hukum JDIH BPK, buku SIBI SD/SMP/SMA, 8 Sekolah Kedinasan (WMO/NIST/ICAO/IMO/UNODC/IOM), dan OpenStax OER.", action: { type: "globalTab", tab: "referensi" } },
     { path: "/pengaturan", title: "Pengaturan, Profil Pembuat & Manajemen Progres | ABB", desc: "Kelola progres terpisah CPNS, PPPK, 8 Sekolah Kedinasan, SNBT, SD/SMP/SMA, backup, dan aksesibilitas.", action: { type: "globalTab", tab: "pengaturan" } }
   ];
@@ -97,6 +97,21 @@
         title: `${label} — ${section === "dashboard" ? "Dashboard, Materi & Perpustakaan" : section.toUpperCase()} | ABB`,
         desc: school ? `${school.fullName} (${school.instansi}): ${school.fokus}.` : `Workspace khusus ${slug.toUpperCase()}.`,
         action: { type: "kedinasanWorkspace", slug, section }
+      };
+    }
+    // Dynamic 10 SSCASN & Kedinasan Cheat Sheet routes: /cheatsheet/<slug>
+    const csMatch = clean.match(/^\/cheatsheet\/(cpns|pppk|pkn-stan|ipdn|stis|stmkg|ssn|stin|kemenhub|poltekpin)$/);
+    if (csMatch) {
+      const slug = csMatch[1];
+      const pack = (global.AbbBoosters && global.AbbBoosters.CHEATSHEET_PACKS)
+        ? global.AbbBoosters.CHEATSHEET_PACKS[slug]
+        : null;
+      const label = pack ? pack.title : slug.toUpperCase();
+      return {
+        path: clean,
+        title: `${label} — Cheat Sheet A4 (H-1) | ABB`,
+        desc: `Ringkasan padat 1 halaman A4 siap cetak PDF khusus ${label}.`,
+        action: { type: "cheatsheet", slug }
       };
     }
     const found = ROUTE_TABLE.find(r => r.path === clean);
@@ -196,6 +211,9 @@
         if (typeof app.openExpansionPanel === "function") app.openExpansionPanel(act.panel, true);
       } else if (act.type === "booster") {
         if (typeof app.openBoosterPanel === "function") app.openBoosterPanel(act.panel, true);
+      } else if (act.type === "cheatsheet") {
+        if (typeof app.openCheatSheet === "function") app.openCheatSheet(act.slug, true);
+        else if (typeof app.openBoosterPanel === "function") app.openBoosterPanel("cheatsheet", true);
       } else if (act.type === "globalTab") {
         if (typeof app.closeWorkspaceOverlay === "function") app.closeWorkspaceOverlay();
         if (typeof app.openGlobalTab === "function") app.openGlobalTab(act.tab);

@@ -113,16 +113,19 @@
   function syncModeBadge(school) {
     if (typeof document === "undefined") return;
     const badge = document.getElementById("activeModeBadge");
+    const sub = document.getElementById("activeModeSubtitle");
     if (!badge) return;
     if (!school) {
       badge.textContent = "Pilih Jalur Belajar";
       badge.style.background = "";
       badge.style.color = "";
+      if (sub) sub.textContent = "Platform Belajar Mandiri 100% Gratis & Offline — SD, SMP, SMA, SNBT, SSCASN & 8 Kedinasan";
       return;
     }
     badge.textContent = `${school.icon} ${school.shortName}`;
     badge.style.background = school.accent;
     badge.style.color = "#fff";
+    if (sub) sub.textContent = `${school.fullName} — ${school.instansi} (${school.modeSubtitle})`;
   }
 
   function copyLinkBtn(path) {
@@ -473,6 +476,8 @@
             ${navItems.map(([k, lbl]) => `
               <button type="button" class="abb-ws-nav-btn ${sec === k ? "active" : ""}" style="${sec === k ? `background:${school.accent};color:#fff;border-color:${school.accent};` : ""}" onclick="AbbKedinasanUI.open('${school.slug}','${k}')">${lbl}</button>`).join("")}
             <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
+            <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/cheatsheet/${school.slug}')">📄 Cheat Sheet H-1</button>
+            <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/studio')">✍️ Tambah Soal</button>
             <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/kedinasan')">📊 Bandingkan 8 Kedinasan</button>
             <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/cpns')">🛡️ Pindah ke CPNS</button>
           </aside>

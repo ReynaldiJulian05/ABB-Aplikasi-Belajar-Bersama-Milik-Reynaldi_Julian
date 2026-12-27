@@ -1,0 +1,427 @@
+/* ============================================================================
+   ABB — Aplikasi Belajar Bersama v21.0 | 10-v21-fluid-responsive.css
+   1. Full-width fluid desktop layout (removes narrow 1280px cap)
+   2. Responsive Android, iPhone (incl. Dynamic Island / safe-area), iPad & tablet
+   3. Dedicated 10-Mode SSCASN & Kedinasan Cheat Sheet (A4 1-page print-safe)
+   4. Universal Question Studio (14 Modes: single + bulk + manage)
+   ============================================================================ */
+
+/* --- Base fluid & overflow safety --- */
+html {
+  width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Remove narrow centered column caps across desktop & ultrawide */
+.header-inner,
+.tabs-inner,
+.pomo-inner,
+.v12-breadcrumb,
+main,
+body.abb-exam-focus main,
+#view-home,
+#view-belajar,
+#view-tryout,
+#view-materi,
+#view-statistik,
+#view-referensi,
+#view-pengaturan,
+#view-sd,
+#view-smpsma,
+#abbWorkspaceOverlay .abb-ws-shell,
+#abbKedinasanOverlay .abb-ws-shell {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.header-inner,
+.tabs-inner,
+.pomo-inner,
+.v12-breadcrumb,
+main,
+body.abb-exam-focus main {
+  padding-inline: clamp(12px, 2.2vw, 36px) !important;
+}
+
+/* Crisp safe-area header */
+header.app-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Desktop 1-row clean header */
+@media (min-width: 1024px) {
+  .header-inner {
+    flex-wrap: nowrap !important;
+    gap: 14px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .brand-area {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .header-actions,
+  .toolbar-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  .abb-ws-shell {
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+  .study-layout,
+  .cat-shell-grid {
+    gap: 18px !important;
+  }
+}
+
+/* Roomier cards & balanced grids on wide desktop */
+@media (min-width: 1200px) {
+  .home-hero {
+    padding: 26px 32px !important;
+  }
+  .grid-2 {
+    gap: 18px;
+  }
+  .grid-3 {
+    gap: 16px;
+  }
+  .ked-lib-grid,
+  #kedLibGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .cat-layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 18px;
+    align-items: start;
+  }
+}
+
+/* Symmetrical 4x2 grid for the 8 Sekolah Kedinasan on large desktops */
+@media (min-width: 1360px) {
+  .kedinasan-mode-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .home-booster-strip,
+  .home-stats-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1359px) {
+  .kedinasan-mode-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .ked-lib-grid,
+  #kedLibGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* --- Tablet & Mobile Polish (Android, iPhone, iPad) --- */
+@media (max-width: 860px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .header-actions,
+  .toolbar-actions,
+  .tabs-inner {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding-bottom: 2px;
+  }
+  .header-actions::-webkit-scrollbar,
+  .toolbar-actions::-webkit-scrollbar,
+  .tabs-inner::-webkit-scrollbar,
+  .abb-ws-sidebar::-webkit-scrollbar,
+  .subnav-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .header-actions > *,
+  .toolbar-actions > *,
+  .tabs-inner > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Workspace sidebars collapse into horizontal pill strip */
+  .abb-ws-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .abb-ws-sidebar {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px !important;
+    padding: 8px !important;
+    scrollbar-width: none;
+  }
+  .abb-ws-sidebar > *,
+  .abb-ws-sidebar .abb-ws-nav-btn,
+  .abb-ws-sidebar button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    width: auto !important;
+  }
+  .abb-ws-main {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .subnav-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .subnav-pills > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .kedinasan-mode-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .ked-lib-grid,
+  #kedLibGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .home-section-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px;
+  }
+  .home-section-shortcuts {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .home-section-shortcuts > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on form focus & improve tap targets */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="email"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .btn {
+    min-height: 38px;
+  }
+  .btn-sm {
+    min-height: 36px;
+  }
+  .card {
+    padding: 14px !important;
+    border-radius: 12px;
+  }
+  .uqs-shell {
+    padding: 12px !important;
+  }
+  .uqs-options-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Safe wrapping for long titles, links, code, badges */
+.card h1, .card h2, .card h3, .card p,
+.mode-card h3, .mode-card p,
+.abb-ws-breadcrumb, .v12-breadcrumb {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.abb-ws-shell table,
+.card table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --- Pilar 3: 10 Dedicated SSCASN & Kedinasan Cheat Sheets --- */
+.cheatsheet-a4-wrap {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cheatsheet-grid-v21 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.cheatsheet-box-v21 {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+.cheatsheet-box-v21 h4 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  color: var(--primary);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 4px;
+}
+.cheatsheet-box-v21 ul,
+.cheatsheet-box-v21 ol {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.cheatsheet-box-v21 li {
+  margin-bottom: 3px;
+}
+@media (max-width: 760px) {
+  .cheatsheet-grid-v21 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .cheatsheet-a4-wrap {
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .cheatsheet-grid-v21 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+  }
+  .cheatsheet-box-v21 {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 8px 10px !important;
+    font-size: 8.5pt !important;
+    line-height: 1.32 !important;
+    page-break-inside: avoid !important;
+  }
+  .cheatsheet-box-v21 h4 {
+    font-size: 9.2pt !important;
+    color: #0f172a !important;
+    margin-bottom: 3px !important;
+  }
+}
+
+/* --- Pilar 2: Universal Question Studio (14 Modes) --- */
+.uqs-shell {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.uqs-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.uqs-opt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 8px;
+}
+.uqs-opt-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  color: var(--text);
+}
+.uqs-opt-row input[type="text"]:focus {
+  outline: none;
+}
+.uqs-opt-badge {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  background: var(--primary);
+  color: #ffffff;
+}
+.uqs-opt-row.is-correct {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.08);
+}
+.uqs-opt-row.is-correct .uqs-opt-badge {
+  background: #16a34a;
+}
+
+@media (max-width: 900px) {
+  .uqs-options-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Fix dark-mode contrast for new v21 components */
+[data-theme="dark"] .cheatsheet-box-v21,
+body.dark .cheatsheet-box-v21 {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+[data-theme="dark"] .uqs-opt-row,
+body.dark .uqs-opt-row {
+  background: rgba(15, 23, 42, 0.5);
+}

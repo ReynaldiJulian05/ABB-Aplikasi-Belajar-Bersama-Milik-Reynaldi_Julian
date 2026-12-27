@@ -35,11 +35,33 @@
     return out;
   }
 
+  function isSkdCatMode(mode) {
+    return mode === "CPNS" || mode === "STAN" || String(mode || "").startsWith("KED_");
+  }
+
+  function getResumeKey(mode) {
+    return `abb_cat_resume_${String(mode || "stan").toLowerCase()}`;
+  }
+
+  function getSchoolMeta(mode) {
+    if (global.getKedinasanSchoolByModeKey) {
+      const s = global.getKedinasanSchoolByModeKey(mode);
+      if (s) return s;
+    }
+    return {
+      slug: "pkn-stan",
+      modeKey: "STAN",
+      shortName: "PKN STAN",
+      modeTitle: "Mode SPMB PKN STAN",
+      icon: "🏛️",
+      accent: "#1e3a8a"
+    };
+  }
+
   function saveCatResume(state) {
     if (!state || state.finished || state.isSd) return;
     try {
-      const key = state.mode === "CPNS" ? "abb_cat_resume_cpns" : "abb_cat_resume_stan";
-      localStorage.setItem(key, JSON.stringify({
+      localStorage.setItem(getResumeKey(state.mode), JSON.stringify({
         savedAt: Date.now(),
         mode: state.mode,
         track: state.track,
@@ -55,10 +77,10 @@
   }
 
   function clearCatResume(mode) {
-    try { localStorage.removeItem(mode === "CPNS" ? "abb_cat_resume_cpns" : "abb_cat_resume_stan"); } catch (_) {}
+    try { localStorage.removeItem(getResumeKey(mode)); } catch (_) {}
   }
 
-  global.ABB_TRYOUT_CAT_2026 = { stratifiedSampleNoDup, saveCatResume, clearCatResume };
+  global.ABB_TRYOUT_CAT_2026 = { stratifiedSampleNoDup, saveCatResume, clearCatResume, isSkdCatMode, getResumeKey };
 
   if (typeof app === "undefined" || !app) return;
   const _prevSetup = app.renderTryOutSetup ? app.renderTryOutSetup.bind(app) : null;
@@ -72,11 +94,17 @@
         return _prevSetup ? _prevSetup() : undefined;
       }
       const isCpns = this.activeMode === "CPNS";
+      const school = isCpns ? null : getSchoolMeta(this.activeMode);
+      const shortName = isCpns ? "CPNS" : school.shortName;
+      const modeHeading = isCpns
+        ? "SSCASN CPNS (KepmenPAN-RB 674/2026)"
+        : `${school.modeTitle} (KepmenPAN-RB 406/2026)`;
+
       document.getElementById("tryoutActive").style.display = "none";
       document.getElementById("tryoutResult").style.display = "none";
       const setup = document.getElementById("tryoutSetup");
       setup.style.display = "block";
-      const resumeKey = isCpns ? "abb_cat_resume_cpns" : "abb_cat_resume_stan";
+      const resumeKey = getResumeKey(this.activeMode);
       let hasResume = false;
       try { hasResume = !!localStorage.getItem(resumeKey); } catch (_) {}
 
@@ -85,14 +113,14 @@
            <option value="CPNS_CUMLAUDE">Cumlaude / Diaspora — Total ≥ 311 &amp; TIU ≥ 85</option>
            <option value="CPNS_DISABILITAS">Disabilitas — Total ≥ 286 &amp; TIU ≥ 60</option>
            <option value="CPNS_PAPUA">Putra/Putri Papua — Total ≥ 286 &amp; TIU ≥ 60</option>`
-        : `<option value="STAN_REGULER">PKN STAN Reguler — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156 (406/2026)</option>
-           <option value="PEMBIBITAN">PKN STAN Pembibitan — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156</option>
-           <option value="AFIRMASI">PKN STAN Afirmasi — Total ≥ 281 &amp; TIU ≥ 55</option>`;
+        : `<option value="STAN_REGULER">${shortName} Reguler — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156 (406/2026)</option>
+           <option value="PEMBIBITAN">${shortName} Pembibitan — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156</option>
+           <option value="AFIRMASI">${shortName} Afirmasi — Total ≥ 281 &amp; TIU ≥ 55</option>`;
 
       setup.innerHTML = `
         <div class="card-header">
           <div>
-            <h2 class="card-title">⏱️ Try-Out CAT BKN 2026 — ${isCpns ? "SSCASN CPNS (KepmenPAN-RB 674/2026)" : "SPMB PKN STAN (KepmenPAN-RB 406/2026)"}</h2>
+            <h2 class="card-title">⏱️ Try-Out CAT BKN 2026 — ${modeHeading}</h2>
             <small style="color:var(--text-muted);">Sampling berstrata 0 duplikat • Tab lompat TWK | TIU | TKP • Auto-Save &amp; Resume • Pembahasan 5 Lapis.</small>
           </div>
           ${hasResume ? `<button type="button" class="btn btn-warning btn-sm" onclick="app.resumeSavedCat('${this.activeMode}')">⏯️ Lanjutkan Sesi Tersimpan</button>` : ""}
@@ -100,10 +128,10 @@
         <div class="skd-pg-info-strip">
           ${isCpns
             ? `<span>🛡️ <strong>Umum:</strong> 65/80/<strong>166</strong></span><span>🎓 <strong>Cumlaude:</strong> Total ≥ 311 &amp; TIU ≥ 85</span><span>♿ <strong>Disabilitas/Papua:</strong> Total ≥ 286 &amp; TIU ≥ 60</span>`
-            : `<span>🏛️ <strong>Reguler:</strong> 65/80/<strong>156</strong></span><span>🤝 <strong>Pembibitan:</strong> 65/80/<strong>156</strong></span><span>🌱 <strong>Afirmasi:</strong> Total ≥ 281 &amp; TIU ≥ 55</span>`}
+            : `<span>${school.icon} <strong>Reguler:</strong> 65/80/<strong>156</strong></span><span>🤝 <strong>Pembibitan:</strong> 65/80/<strong>156</strong></span><span>🌱 <strong>Afirmasi:</strong> Total ≥ 281 &amp; TIU ≥ 55</span>`}
         </div>
         <div class="grid-3" style="margin-bottom:14px;">
-          <div><label class="field-label" for="toParticipant">Nama Peserta</label><input type="text" id="toParticipant" value="${isCpns ? "Pejuang CPNS 2026" : "Pejuang PKN STAN 2026"}" /></div>
+          <div><label class="field-label" for="toParticipant">Nama Peserta</label><input type="text" id="toParticipant" value="Pejuang ${shortName} 2026" /></div>
           <div><label class="field-label" for="toTrack">Jalur &amp; Ambang Batas Resmi</label><select id="toTrack">${trackOpts}</select></div>
           <div><label class="field-label" for="toStanPack">Paket Simulasi</label>
             <select id="toStanPack">
@@ -117,7 +145,7 @@
             </select>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="app.startTryOut()">🚀 Mulai Simulasi CAT BKN 2026</button>
+        <button type="button" class="btn btn-primary" style="${school ? `background:${school.accent};border-color:${school.accent};` : ""}" onclick="app.startTryOut()">🚀 Mulai Simulasi CAT ${shortName} 2026</button>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:0.82rem;color:var(--text-muted);">
           <button type="button" class="btn btn-sm" onclick="app.runBreathCue && app.runBreathCue()">🧘 Napas Fokus 12 Detik</button>
           <span id="breathCueText">Tips anti-cemas: tarik napas tenang sebelum menekan Mulai.</span>
@@ -127,7 +155,7 @@
 
     resumeSavedCat(mode) {
       try {
-        const raw = localStorage.getItem(mode === "CPNS" ? "abb_cat_resume_cpns" : "abb_cat_resume_stan");
+        const raw = localStorage.getItem(getResumeKey(mode));
         if (!raw) return;
         const saved = JSON.parse(raw);
         this.toState = Object.assign({ finished: false, timeSpent: {} }, saved);
@@ -135,7 +163,9 @@
         document.getElementById("tryoutResult").style.display = "none";
         document.getElementById("tryoutActive").style.display = "block";
         document.getElementById("catParticipantLabel").textContent = saved.participant;
-        document.getElementById("catTrackLabel").textContent = saved.track;
+        const school = mode === "CPNS" ? null : getSchoolMeta(mode);
+        const rawLbl = global.ABB_OFFICIAL_TRYOUT?.SKD_THRESHOLDS[saved.track]?.label || saved.track;
+        document.getElementById("catTrackLabel").textContent = school ? rawLbl.replace(/PKN STAN/g, school.shortName) : rawLbl;
         document.getElementById("catTotalCount").textContent = saved.questions.length;
         this.renderCatNumGrid();
         this.renderCatQuestion();
@@ -148,8 +178,9 @@
         return _prevStart ? _prevStart() : undefined;
       }
       const isCpns = this.activeMode === "CPNS";
+      const school = isCpns ? null : getSchoolMeta(this.activeMode);
       const trackCtx = isCpns ? "CPNS" : "STAN";
-      const srcPool = isCpns ? this.cpnsPool : this.stanPool;
+      const srcPool = isCpns ? this.cpnsPool : (this.getCurrentPool ? this.getCurrentPool() : this.stanPool);
       const participant = (document.getElementById("toParticipant")?.value || "").trim() || "Peserta";
       const track = document.getElementById("toTrack")?.value || (isCpns ? "CPNS_UMUM" : "STAN_REGULER");
       const pack = document.getElementById("toStanPack")?.value || "FULL_100";
@@ -187,7 +218,8 @@
       document.getElementById("tryoutResult").style.display = "none";
       document.getElementById("tryoutActive").style.display = "block";
       document.getElementById("catParticipantLabel").textContent = participant;
-      document.getElementById("catTrackLabel").textContent = (global.ABB_OFFICIAL_TRYOUT?.SKD_THRESHOLDS[track]?.label || track);
+      const rawLbl = global.ABB_OFFICIAL_TRYOUT?.SKD_THRESHOLDS[track]?.label || track;
+      document.getElementById("catTrackLabel").textContent = school ? rawLbl.replace(/PKN STAN/g, school.shortName) : rawLbl;
       document.getElementById("catTotalCount").textContent = questions.length;
       this.renderCatNumGrid();
       this.renderCatQuestion();
@@ -197,7 +229,7 @@
     renderCatQuestion() {
       if (_prevRenderCat) _prevRenderCat();
       const st = this.toState;
-      if (!st || st.isSd || (st.mode !== "CPNS" && st.mode !== "STAN")) return;
+      if (!st || st.isSd || !isSkdCatMode(st.mode)) return;
       saveCatResume(st);
       const card = document.getElementById("catQuestionCard");
       if (!card || card.querySelector(".cat-jump-tabs")) return;
@@ -215,11 +247,11 @@
 
     finishTryOut() {
       const st = this.toState;
-      if (st && (st.mode === "CPNS" || st.mode === "STAN")) {
+      if (st && isSkdCatMode(st.mode)) {
         clearCatResume(st.mode);
       }
       if (_prevFinish) _prevFinish();
-      if (!st || (st.mode !== "CPNS" && st.mode !== "STAN")) return;
+      if (!st || !isSkdCatMode(st.mode)) return;
       const resDiv = document.getElementById("tryoutResult");
       if (!resDiv || resDiv.querySelector(".cat-review-filters")) return;
 
@@ -240,11 +272,14 @@
         ? global.ABB_OFFICIAL_TRYOUT.evaluateSkdResult({ TWK: twk, TIU: tiu, TKP: tkp }, st.track, st.skdCounts)
         : null;
       if (ev) {
+        const school = st.mode === "CPNS" ? null : getSchoolMeta(st.mode);
+        const label = school ? String(ev.trackLabel || "").replace(/PKN STAN/g, school.shortName) : ev.trackLabel;
         const prog = this.getCurrentProgress();
         if (prog && Array.isArray(prog.history) && prog.history.length) {
           prog.history[0].passed = ev.passed;
           prog.history[0].total = ev.scores.total;
           prog.history[0].track = st.track;
+          prog.history[0].label = `CAT SKD ${school ? school.shortName : "CPNS"}`;
           this.saveModeProgress();
         }
         const badgeStrip = document.createElement("div");
@@ -252,7 +287,7 @@
         badgeStrip.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <strong style="color:${ev.passed ? "var(--success)" : "var(--danger)"};">
-              ${ev.passed ? "🎉 LULUS AMBANG BATAS" : "⚠️ BELUM LULUS"} — ${ev.trackLabel} (TWK ${ev.scores.TWK}/${ev.required.TWK} • TIU ${ev.scores.TIU}/${ev.required.TIU} • TKP ${ev.scores.TKP}/${ev.required.TKP})
+              ${ev.passed ? "🎉 LULUS AMBANG BATAS" : "⚠️ BELUM LULUS"} — ${label} (TWK ${ev.scores.TWK}/${ev.required.TWK} • TIU ${ev.scores.TIU}/${ev.required.TIU} • TKP ${ev.scores.TKP}/${ev.required.TKP})
             </strong>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn btn-sm" onclick="app.filterTryOutReview('ALL')">Semua</button>

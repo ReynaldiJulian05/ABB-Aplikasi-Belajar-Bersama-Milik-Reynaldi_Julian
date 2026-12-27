@@ -2,14 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v18 Modular + PWA)</title>
-  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk Jalur Sekolah (SD, SMP, SMA, UTBK-SNBT), SSCASN (CPNS & PPPK), dan Kedinasan (SPMB PKN STAN). Dilengkapi 302 referensi IEEE terverifikasi." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v21 Modular + PWA)</title>
+  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk Jalur Sekolah (SD, SMP, SMA, UTBK-SNBT) serta SSCASN & 8 Sekolah Kedinasan. Dilengkapi 596 referensi IEEE terverifikasi, 10 Cheat Sheet A4, dan Universal Question Studio (14 mode)." />
   <meta name="author" content="Reynaldi Julian" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v18 Modular + PWA)" />
-  <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, SMP, SMA, UTBK-SNBT, SSCASN CPNS/PPPK, dan SPMB PKN STAN dengan 302 daftar pustaka IEEE terverifikasi." />
+  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v21 Modular + PWA)" />
+  <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, SMP, SMA, UTBK-SNBT, SSCASN CPNS/PPPK, dan 8 Sekolah Kedinasan dengan 596 daftar pustaka IEEE terverifikasi." />
   <meta property="og:url" content="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Crect x='10' y='14' width='20' height='36' rx='3' fill='%23f59e0b'/%3E%3Crect x='34' y='14' width='20' height='36' rx='3' fill='%23ffffff'/%3E%3Ctext x='32' y='40' font-family='Segoe UI,sans-serif' font-size='15' font-weight='900' text-anchor='middle' fill='%230f172a'%3EABB%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
@@ -4204,6 +4204,434 @@ body.abb-reduced-motion *::after {
   color: #fff;
   border-color: var(--primary);
 }
+
+/* ============================================================================
+   ABB — Aplikasi Belajar Bersama v21.0 | 10-v21-fluid-responsive.css
+   1. Full-width fluid desktop layout (removes narrow 1280px cap)
+   2. Responsive Android, iPhone (incl. Dynamic Island / safe-area), iPad & tablet
+   3. Dedicated 10-Mode SSCASN & Kedinasan Cheat Sheet (A4 1-page print-safe)
+   4. Universal Question Studio (14 Modes: single + bulk + manage)
+   ============================================================================ */
+
+/* --- Base fluid & overflow safety --- */
+html {
+  width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Remove narrow centered column caps across desktop & ultrawide */
+.header-inner,
+.tabs-inner,
+.pomo-inner,
+.v12-breadcrumb,
+main,
+body.abb-exam-focus main,
+#view-home,
+#view-belajar,
+#view-tryout,
+#view-materi,
+#view-statistik,
+#view-referensi,
+#view-pengaturan,
+#view-sd,
+#view-smpsma,
+#abbWorkspaceOverlay .abb-ws-shell,
+#abbKedinasanOverlay .abb-ws-shell {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.header-inner,
+.tabs-inner,
+.pomo-inner,
+.v12-breadcrumb,
+main,
+body.abb-exam-focus main {
+  padding-inline: clamp(12px, 2.2vw, 36px) !important;
+}
+
+/* Crisp safe-area header */
+header.app-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Desktop 1-row clean header */
+@media (min-width: 1024px) {
+  .header-inner {
+    flex-wrap: nowrap !important;
+    gap: 14px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .brand-area {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .header-actions,
+  .toolbar-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  .abb-ws-shell {
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+  .study-layout,
+  .cat-shell-grid {
+    gap: 18px !important;
+  }
+}
+
+/* Roomier cards & balanced grids on wide desktop */
+@media (min-width: 1200px) {
+  .home-hero {
+    padding: 26px 32px !important;
+  }
+  .grid-2 {
+    gap: 18px;
+  }
+  .grid-3 {
+    gap: 16px;
+  }
+  .ked-lib-grid,
+  #kedLibGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .cat-layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 18px;
+    align-items: start;
+  }
+}
+
+/* Symmetrical 4x2 grid for the 8 Sekolah Kedinasan on large desktops */
+@media (min-width: 1360px) {
+  .kedinasan-mode-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .home-booster-strip,
+  .home-stats-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1359px) {
+  .kedinasan-mode-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .ked-lib-grid,
+  #kedLibGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* --- Tablet & Mobile Polish (Android, iPhone, iPad) --- */
+@media (max-width: 860px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .header-actions,
+  .toolbar-actions,
+  .tabs-inner {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding-bottom: 2px;
+  }
+  .header-actions::-webkit-scrollbar,
+  .toolbar-actions::-webkit-scrollbar,
+  .tabs-inner::-webkit-scrollbar,
+  .abb-ws-sidebar::-webkit-scrollbar,
+  .subnav-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .header-actions > *,
+  .toolbar-actions > *,
+  .tabs-inner > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Workspace sidebars collapse into horizontal pill strip */
+  .abb-ws-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .abb-ws-sidebar {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px !important;
+    padding: 8px !important;
+    scrollbar-width: none;
+  }
+  .abb-ws-sidebar > *,
+  .abb-ws-sidebar .abb-ws-nav-btn,
+  .abb-ws-sidebar button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    width: auto !important;
+  }
+  .abb-ws-main {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .subnav-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .subnav-pills > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .kedinasan-mode-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .ked-lib-grid,
+  #kedLibGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .home-section-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px;
+  }
+  .home-section-shortcuts {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .home-section-shortcuts > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on form focus & improve tap targets */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="email"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .btn {
+    min-height: 38px;
+  }
+  .btn-sm {
+    min-height: 36px;
+  }
+  .card {
+    padding: 14px !important;
+    border-radius: 12px;
+  }
+  .uqs-shell {
+    padding: 12px !important;
+  }
+  .uqs-options-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Safe wrapping for long titles, links, code, badges */
+.card h1, .card h2, .card h3, .card p,
+.mode-card h3, .mode-card p,
+.abb-ws-breadcrumb, .v12-breadcrumb {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.abb-ws-shell table,
+.card table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --- Pilar 3: 10 Dedicated SSCASN & Kedinasan Cheat Sheets --- */
+.cheatsheet-a4-wrap {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cheatsheet-grid-v21 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.cheatsheet-box-v21 {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+.cheatsheet-box-v21 h4 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  color: var(--primary);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 4px;
+}
+.cheatsheet-box-v21 ul,
+.cheatsheet-box-v21 ol {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.cheatsheet-box-v21 li {
+  margin-bottom: 3px;
+}
+@media (max-width: 760px) {
+  .cheatsheet-grid-v21 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .cheatsheet-a4-wrap {
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .cheatsheet-grid-v21 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+  }
+  .cheatsheet-box-v21 {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 8px 10px !important;
+    font-size: 8.5pt !important;
+    line-height: 1.32 !important;
+    page-break-inside: avoid !important;
+  }
+  .cheatsheet-box-v21 h4 {
+    font-size: 9.2pt !important;
+    color: #0f172a !important;
+    margin-bottom: 3px !important;
+  }
+}
+
+/* --- Pilar 2: Universal Question Studio (14 Modes) --- */
+.uqs-shell {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.uqs-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.uqs-opt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 8px;
+}
+.uqs-opt-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  color: var(--text);
+}
+.uqs-opt-row input[type="text"]:focus {
+  outline: none;
+}
+.uqs-opt-badge {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  background: var(--primary);
+  color: #ffffff;
+}
+.uqs-opt-row.is-correct {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.08);
+}
+.uqs-opt-row.is-correct .uqs-opt-badge {
+  background: #16a34a;
+}
+
+@media (max-width: 900px) {
+  .uqs-options-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Fix dark-mode contrast for new v21 components */
+[data-theme="dark"] .cheatsheet-box-v21,
+body.dark .cheatsheet-box-v21 {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+[data-theme="dark"] .uqs-opt-row,
+body.dark .uqs-opt-row {
+  background: rgba(15, 23, 42, 0.5);
+}
   </style>
 </head>
 <body>
@@ -4596,7 +5024,8 @@ body.abb-reduced-motion *::after {
     <!-- Akses Cepat Utilitas Global dari Beranda -->
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
       <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/flashcard')">🃏 Flashcard Kilat</button>
-      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cheatsheet')">📄 Cheat Sheet A4 (H-1)</button>
+      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cheatsheet')">📄 Cheat Sheet H-1 (SSCASN &amp; Kedinasan)</button>
+      <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/studio')">✍️ Tambah / Impor Soal (14 Mode)</button>
       <button type="button" class="btn btn-sm" onclick="app.openGlobalTab('referensi')">📖 596 Daftar Pustaka IEEE ([1]–[596])</button>
       <button type="button" class="btn btn-sm" onclick="app.openGlobalTab('pengaturan')">⚙️ Pengaturan, Backup &amp; Aksesibilitas</button>
     </div>
@@ -6111,46 +6540,13 @@ body.abb-reduced-motion *::after {
         </div>
       </div>
 
-      <!-- Kartu Impor Bank Soal Hasil OCR PDF / Teks / JSON -->
+      <!-- Kartu Universal Question Studio (14 Mode — Input Satuan + Impor Massal + Kelola) -->
       <div class="card">
-        <div class="card-header"><h2 class="card-title">📥 Impor Bank Soal Pribadi (Teks / JSON)</h2></div>
+        <div class="card-header"><h2 class="card-title">✍️ Tambah &amp; Impor Bank Soal Pribadi (Semua 14 Mode)</h2></div>
         <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-          Punya file catatan atau bank soal latihan pribadi milik Anda sendiri (<code>.txt</code> atau <code>.json</code>)? Unggah atau tempel di sini agar otomatis masuk ke bank soal &amp; tersimpan permanen di browser.
+          Tambahkan soal satuan lewat form visual atau impor massal (<code>.txt</code> 4/5 opsi, <code>.json</code>, atau <code>.abbpack.json</code>) ke <strong>seluruh 14 mode</strong> (SD, SMP, SMA, SNBT, CPNS, PPPK &amp; 8 Sekolah Kedinasan). Tersimpan permanen di browser &amp; ikut backup JSON.
         </p>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div>
-            <label class="field-label">Target Mode</label>
-            <select id="importTargetMode">
-              <option value="SNBT">🎓 Mode UTBK-SNBT</option>
-              <option value="STAN">🏛️ Mode SPMB PKN STAN</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label">Subtes Default (untuk teks OCR)</label>
-            <select id="importDefaultSubtes">
-              <option value="PU">PU (Penalaran Umum)</option>
-              <option value="PPU">PPU (Pengetahuan &amp; Pemahaman Umum)</option>
-              <option value="PBM">PBM (Pemahaman Bacaan &amp; Menulis)</option>
-              <option value="PK">PK (Pengetahuan Kuantitatif)</option>
-              <option value="LBI">LBI (Literasi Bahasa Indonesia)</option>
-              <option value="LBE">LBE (Literasi Bahasa Inggris)</option>
-              <option value="PM">PM (Penalaran Matematika)</option>
-              <option value="TWK">TWK (PKN STAN)</option>
-              <option value="TIU">TIU (PKN STAN)</option>
-              <option value="TKP">TKP (PKN STAN)</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-bottom:8px;">
-          <label class="field-label">Unggah File (.txt / .json) atau Tempel Teks di Bawah</label>
-          <input type="file" id="importFileInput" accept=".txt,.json" onchange="app.handleImportFile(event)" style="font-size:0.85rem;" />
-        </div>
-        <textarea id="importTextArea" rows="4" placeholder="Contoh format teks OCR:&#10;1. Jika 2x + 3 = 11, maka nilai x adalah...&#10;A. 2&#10;B. 3&#10;C. 4&#10;D. 5&#10;E. 6&#10;Kunci: C&#10;Pembahasan: 2x = 8, maka x = 4."></textarea>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
-          <button class="btn btn-success btn-sm" onclick="app.importCustomQuestions()">📥 Impor ke Bank Soal</button>
-          <button class="btn btn-danger btn-sm" onclick="app.clearImportedQuestions()">🗑️ Hapus Soal Impor</button>
-          <span id="importStatus" style="font-size:0.84rem; font-weight:600;"></span>
-        </div>
+        <div id="settingsUqsMount"></div>
       </div>
 
       <!-- Kartu Efek Suara (Web Audio API — 100% Offline) -->
@@ -13099,6 +13495,56 @@ const app = {
         <option value="TPA">TPA (Seleksi Lanjutan I)</option>
         <option value="TBI">TBI (Bahasa Inggris Seleksi Lanjutan I)</option>
       `;
+    } else if (typeof window !== "undefined" && window.getKedinasanSchoolByModeKey && window.getKedinasanSchoolByModeKey(mode)) {
+      const ks = window.getKedinasanSchoolByModeKey(mode);
+      const badgeEl = document.getElementById("activeModeBadge");
+      if (badgeEl) {
+        badgeEl.textContent = `${ks.icon} ${ks.shortName}`;
+        badgeEl.style.background = ks.accent;
+        badgeEl.style.color = "#fff";
+      }
+      document.getElementById("activeModeSubtitle").textContent = `${ks.fullName} — ${ks.instansi} (${ks.modeSubtitle})`;
+      document.getElementById("studyModeTitle").textContent = `💡 Mode Belajar — ${ks.modeTitle} (${ks.modeSubtitle})`;
+      document.getElementById("libraryModeTitle").textContent = `📚 Materi Khusus (${ks.modules.length} Modul) — ${ks.shortName}`;
+      document.getElementById("libraryModeDesc").textContent = ks.fokus;
+      document.getElementById("libraryStanWrap").style.display = "none";
+      document.getElementById("librarySnbtWrap").style.display = "none";
+      const genBtn = document.getElementById("btnGenExtra");
+      if (genBtn) genBtn.style.display = "none";
+      const subLabelMap = {
+        KPAM: "KPAM — Kepamongprajaan & Etika Pemerintahan",
+        PEMDA: "PEMDA — Pemerintahan Daerah & Adminduk",
+        DESA: "DESA — Tata Kelola Desa & BPD",
+        MAT_STIS: "MAT_STIS — Matematika Lanjut STIS",
+        STAT: "STAT — Statistika & Inferensi",
+        SSN: "SSN — Sistem Statistik Nasional & BPS",
+        FIS_MKG: "FIS_MKG — Fisika & Termodinamika MKG",
+        MAT_MKG: "MAT_MKG — Matematika MKG",
+        ENG_MKG: "ENG_MKG — Bahasa Inggris Teknis MKG",
+        MKG: "MKG — Meteorologi, Klimatologi & Geofisika",
+        DISK: "DISK — Matematika Diskrit & Modular",
+        KRIPTO: "KRIPTO — Kriptografi & Manajemen Kunci",
+        SIBER: "SIBER — Keamanan Siber & Regulasi BSSN",
+        INTEL: "INTEL — Intelijen Negara & Siklus Intelijen",
+        MI: "MI — Mental Ideologi & Bela Negara",
+        GEO: "GEO — Geopolitik & Ketahanan Nasional",
+        DARAT: "DARAT — Matra Darat & UU LLAJ",
+        LAUT: "LAUT — Matra Laut, SOLAS & COLREG",
+        UDARA: "UDARA — Matra Udara, CASR & ICAO",
+        KA: "KA — Matra Perkeretaapian & DJKA",
+        PAS: "PAS — Pemasyarakatan & Nelson Mandela Rules",
+        IMIG: "IMIG — Keimigrasian & UU 63/2024",
+        HKM: "HKM — Hukum Pidana, SPPA & HAM"
+      };
+      const domOpts = (ks.domainSubtes || []).map(c => `<option value="${c}">${subLabelMap[c] || c}</option>`).join("");
+      document.getElementById("studySubtes").innerHTML = `
+        <option value="ALL">Semua Subtes ${ks.shortName} (Domain Khusus + SKD 406/2026)</option>
+        ${domOpts}
+        <option value="SKD">SKD Resmi ${ks.shortName} (TWK, TIU, TKP • PG 65/80/156)</option>
+        <option value="TWK">TWK (Wawasan Kebangsaan • PG ≥ 65)</option>
+        <option value="TIU">TIU (Intelegensi Umum • PG ≥ 80)</option>
+        <option value="TKP">TKP (Karakteristik Pribadi • PG ≥ 156)</option>
+      `;
     } else {
       document.getElementById("activeModeBadge").textContent = "MODE UTBK-SNBT";
       document.getElementById("activeModeSubtitle").textContent = "UTBK-SNBT — 7 Subtes Resmi SNPMB (TPS & Tes Literasi)";
@@ -13133,7 +13579,10 @@ const app = {
     const target = document.getElementById("view-" + tabId);
     if (target) target.classList.add("active");
     if (tabId === "pengaturan") this.updateHomeCards();
-    if (tabId === "referensi") this.renderReferences(this.activeMode || "ALL");
+    if (tabId === "referensi") {
+      const refFilter = String(this.activeMode || "").startsWith("KED_") ? "KEDINASAN" : (this.activeMode || "ALL");
+      this.renderReferences(refFilter);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
@@ -18099,29 +18548,45 @@ const KidsVisualEngine = {
 
     switchTab(tabId) {
       AbbTTS.stop();
+      const kedSchool = (typeof window !== "undefined" && window.getKedinasanSchoolByModeKey && this.activeMode !== "STAN")
+        ? window.getKedinasanSchoolByModeKey(this.activeMode)
+        : null;
+      if (tabId === "materi" && kedSchool && typeof window !== "undefined" && window.AbbKedinasanUI) {
+        window.AbbKedinasanUI.open(kedSchool.slug, "materi");
+        return;
+      }
       _v11SwitchTab(tabId);
-      if (tabId === "referensi") this.renderReferences(this.activeRefFilter || "ALL");
+      if (tabId === "referensi") {
+        const refFilter = kedSchool ? "KEDINASAN" : (this.activeRefFilter || "ALL");
+        this.renderReferences(refFilter);
+      }
       if (tabId === "pengaturan") this.renderSdSettingsStorage();
       const tabNames = {
         belajar: "💡 Mode Belajar",
         materi: "📚 Perpustakaan Materi & LKS",
         tryout: "⏱️ Mode Try-Out",
         analitik: "📊 Analitik & Buku Salah",
-        referensi: "📖 Daftar Pustaka IEEE (360)",
+        referensi: "📖 Daftar Pustaka IEEE (596)",
         pengaturan: "⚙️ Pengaturan & Profil"
       };
-      const modeLbl = this.activeMode === "SNBT"
-        ? "🎓 Mode UTBK-SNBT"
-        : this.activeMode === "CPNS"
-          ? "🛡️ Mode SSCASN CPNS"
-          : this.activeMode === "PPPK"
-            ? "🤝 Mode SSCASN PPPK"
-            : "🏛️ Mode SPMB PKN STAN";
+      const modeLbl = kedSchool
+        ? `${kedSchool.icon} ${kedSchool.modeTitle}`
+        : this.activeMode === "SNBT"
+          ? "🎓 Mode UTBK-SNBT"
+          : this.activeMode === "CPNS"
+            ? "🛡️ Mode SSCASN CPNS"
+            : this.activeMode === "PPPK"
+              ? "🤝 Mode SSCASN PPPK"
+              : "🏛️ Mode SPMB PKN STAN";
       const backBtn = document.getElementById("wsBackToDashBtn");
       if (backBtn) {
-        const showDash = (this.activeMode === "CPNS" || this.activeMode === "STAN");
+        const showDash = (this.activeMode === "CPNS" || this.activeMode === "STAN" || !!kedSchool);
         backBtn.style.display = showDash ? "inline-flex" : "none";
-        backBtn.textContent = this.activeMode === "CPNS" ? "← Dashboard CPNS" : "← Dashboard STAN";
+        backBtn.textContent = kedSchool
+          ? `← Dashboard ${kedSchool.shortName}`
+          : this.activeMode === "CPNS"
+            ? "← Dashboard CPNS"
+            : "← Dashboard PKN STAN";
       }
       this.updateBreadcrumb([
         { label: "🏠 Beranda", action: "app.goHome()" },
@@ -18897,7 +19362,8 @@ const KidsVisualEngine = {
           platform_theme: localStorage.getItem("platform_theme") || "light",
           platform_font: localStorage.getItem("platform_font") || "16",
           rj_daily_goal: localStorage.getItem("rj_daily_goal") || "15",
-          rj_if_then_plan: localStorage.getItem("rj_if_then_plan") || ""
+          rj_if_then_plan: localStorage.getItem("rj_if_then_plan") || "",
+          abb_custom_questions_v21: JSON.parse(localStorage.getItem("abb_custom_questions_v21") || "{}")
         };
         for (let k = 1; k <= 6; k++) {
           const key = "progress_sd_k" + k;
@@ -18908,13 +19374,13 @@ const KidsVisualEngine = {
         const a = document.createElement("a");
         const d = new Date().toISOString().slice(0, 10);
         a.href = url;
-        a.download = "backup-abb-v12-reynaldi-" + d + ".json";
+        a.download = "backup-abb-v21-reynaldi-" + d + ".json";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         if (typeof SoundEffectEngine !== "undefined" && SoundEffectEngine.chime) SoundEffectEngine.chime();
-        this.showToast("⬇️ Backup v13 (STAN + SNBT + SD K1–K6) berhasil diunduh!");
+        this.showToast("⬇️ Backup v21 (Semua Mode + Bank Soal Kustom) berhasil diunduh!");
       } catch (err) {
         this.showToast("⚠️ Gagal membuat backup: " + err.message);
       }
@@ -18931,6 +19397,12 @@ const KidsVisualEngine = {
             const key = "progress_sd_k" + k;
             if (data[key] && typeof data[key] === "object") {
               localStorage.setItem(key, JSON.stringify(Object.assign(defaultSdProgress(), data[key])));
+            }
+          }
+          if (data.abb_custom_questions_v21 && typeof data.abb_custom_questions_v21 === "object") {
+            localStorage.setItem("abb_custom_questions_v21", JSON.stringify(data.abb_custom_questions_v21));
+            if (typeof AbbQuestionStudio !== "undefined" && AbbQuestionStudio.injectAllCustomQuestions) {
+              AbbQuestionStudio.injectAllCustomQuestions();
             }
           }
           this.updateSdHomeSummary();
@@ -29301,7 +29773,7 @@ Simpulan yang PASTI BENAR adalah...`,
 
     /* Utilitas Global */
     { path: "/flashcard", title: "Flashcard Kilat Active Recall (UUD 1945, BerAKHLAK, EYD V, SMP–SMA & SAP) | ABB", desc: "Mode kartu bolak-balik cepat 3–5 menit untuk menghafal konsep kunci.", action: { type: "booster", panel: "flashcard" } },
-    { path: "/cheatsheet", title: "Cheat Sheet 1 Halaman A4 (H-1 Ujian) Siap Cetak PDF | ABB", desc: "Ringkasan padat rumus TIU, UUD 1945, EYD V, SMP–SMA, dan SAP PKN STAN.", action: { type: "booster", panel: "cheatsheet" } },
+    { path: "/cheatsheet", title: "Cheat Sheet 1 Halaman A4 (H-1) — Khusus SSCASN & 8 Sekolah Kedinasan | ABB", desc: "10 lembar ringkasan padat A4 siap cetak PDF khusus SSCASN (CPNS, PPPK) & 8 Sekolah Kedinasan.", action: { type: "booster", panel: "cheatsheet" } },
     { path: "/referensi", title: "Daftar Pustaka Terverifikasi Standar IEEE ([1]–[596]) | ABB", desc: "Katalog 596 referensi resmi: regulasi hukum JDIH BPK, buku SIBI SD/SMP/SMA, 8 Sekolah Kedinasan (WMO/NIST/ICAO/IMO/UNODC/IOM), dan OpenStax OER.", action: { type: "globalTab", tab: "referensi" } },
     { path: "/pengaturan", title: "Pengaturan, Profil Pembuat & Manajemen Progres | ABB", desc: "Kelola progres terpisah CPNS, PPPK, 8 Sekolah Kedinasan, SNBT, SD/SMP/SMA, backup, dan aksesibilitas.", action: { type: "globalTab", tab: "pengaturan" } }
   ];
@@ -29344,6 +29816,21 @@ Simpulan yang PASTI BENAR adalah...`,
         title: `${label} — ${section === "dashboard" ? "Dashboard, Materi & Perpustakaan" : section.toUpperCase()} | ABB`,
         desc: school ? `${school.fullName} (${school.instansi}): ${school.fokus}.` : `Workspace khusus ${slug.toUpperCase()}.`,
         action: { type: "kedinasanWorkspace", slug, section }
+      };
+    }
+    // Dynamic 10 SSCASN & Kedinasan Cheat Sheet routes: /cheatsheet/<slug>
+    const csMatch = clean.match(/^\/cheatsheet\/(cpns|pppk|pkn-stan|ipdn|stis|stmkg|ssn|stin|kemenhub|poltekpin)$/);
+    if (csMatch) {
+      const slug = csMatch[1];
+      const pack = (global.AbbBoosters && global.AbbBoosters.CHEATSHEET_PACKS)
+        ? global.AbbBoosters.CHEATSHEET_PACKS[slug]
+        : null;
+      const label = pack ? pack.title : slug.toUpperCase();
+      return {
+        path: clean,
+        title: `${label} — Cheat Sheet A4 (H-1) | ABB`,
+        desc: `Ringkasan padat 1 halaman A4 siap cetak PDF khusus ${label}.`,
+        action: { type: "cheatsheet", slug }
       };
     }
     const found = ROUTE_TABLE.find(r => r.path === clean);
@@ -29443,6 +29930,9 @@ Simpulan yang PASTI BENAR adalah...`,
         if (typeof app.openExpansionPanel === "function") app.openExpansionPanel(act.panel, true);
       } else if (act.type === "booster") {
         if (typeof app.openBoosterPanel === "function") app.openBoosterPanel(act.panel, true);
+      } else if (act.type === "cheatsheet") {
+        if (typeof app.openCheatSheet === "function") app.openCheatSheet(act.slug, true);
+        else if (typeof app.openBoosterPanel === "function") app.openBoosterPanel("cheatsheet", true);
       } else if (act.type === "globalTab") {
         if (typeof app.closeWorkspaceOverlay === "function") app.closeWorkspaceOverlay();
         if (typeof app.openGlobalTab === "function") app.openGlobalTab(act.tab);
@@ -30760,12 +31250,16 @@ Simpulan yang PASTI BENAR adalah...`,
           <button type="button" class="btn btn-primary btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cpns/kuis-harian')">⚡ Kuis Harian 10 Soal</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cpns/skb')">📋 Direktori SKB Resmi BKN</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cpns/kalkulator-passing-grade')">🧮 Kalkulator Passing Grade &amp; 40:60</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cheatsheet/cpns')">📄 Cheat Sheet CPNS</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/studio')">✍️ Tambah Soal</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pppk')">🤝 Buka Mode PPPK</button>
         </div>` : `
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pkn-stan/soal-skd')">🚀 Latihan SKD + TPA/TBI</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan/pkn-stan/buku')">📖 Perpustakaan (49 Buku/UU)</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan/pkn-stan/materi')">📚 8 Modul Materi STAN</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/cheatsheet/pkn-stan')">📄 Cheat Sheet STAN</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/studio')">✍️ Tambah Soal</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/pkn-stan/lanjutan')">🧠 Suite Psikotes &amp; Wawancara</button>
           <button type="button" class="btn btn-sm" onclick="AbbRouter && AbbRouter.navigate('/kedinasan')">📊 Bandingkan 8 Kedinasan</button>
         </div>`}
@@ -31287,11 +31781,33 @@ Simpulan yang PASTI BENAR adalah...`,
     return out;
   }
 
+  function isSkdCatMode(mode) {
+    return mode === "CPNS" || mode === "STAN" || String(mode || "").startsWith("KED_");
+  }
+
+  function getResumeKey(mode) {
+    return `abb_cat_resume_${String(mode || "stan").toLowerCase()}`;
+  }
+
+  function getSchoolMeta(mode) {
+    if (global.getKedinasanSchoolByModeKey) {
+      const s = global.getKedinasanSchoolByModeKey(mode);
+      if (s) return s;
+    }
+    return {
+      slug: "pkn-stan",
+      modeKey: "STAN",
+      shortName: "PKN STAN",
+      modeTitle: "Mode SPMB PKN STAN",
+      icon: "🏛️",
+      accent: "#1e3a8a"
+    };
+  }
+
   function saveCatResume(state) {
     if (!state || state.finished || state.isSd) return;
     try {
-      const key = state.mode === "CPNS" ? "abb_cat_resume_cpns" : "abb_cat_resume_stan";
-      localStorage.setItem(key, JSON.stringify({
+      localStorage.setItem(getResumeKey(state.mode), JSON.stringify({
         savedAt: Date.now(),
         mode: state.mode,
         track: state.track,
@@ -31307,10 +31823,10 @@ Simpulan yang PASTI BENAR adalah...`,
   }
 
   function clearCatResume(mode) {
-    try { localStorage.removeItem(mode === "CPNS" ? "abb_cat_resume_cpns" : "abb_cat_resume_stan"); } catch (_) {}
+    try { localStorage.removeItem(getResumeKey(mode)); } catch (_) {}
   }
 
-  global.ABB_TRYOUT_CAT_2026 = { stratifiedSampleNoDup, saveCatResume, clearCatResume };
+  global.ABB_TRYOUT_CAT_2026 = { stratifiedSampleNoDup, saveCatResume, clearCatResume, isSkdCatMode, getResumeKey };
 
   if (typeof app === "undefined" || !app) return;
   const _prevSetup = app.renderTryOutSetup ? app.renderTryOutSetup.bind(app) : null;
@@ -31324,11 +31840,17 @@ Simpulan yang PASTI BENAR adalah...`,
         return _prevSetup ? _prevSetup() : undefined;
       }
       const isCpns = this.activeMode === "CPNS";
+      const school = isCpns ? null : getSchoolMeta(this.activeMode);
+      const shortName = isCpns ? "CPNS" : school.shortName;
+      const modeHeading = isCpns
+        ? "SSCASN CPNS (KepmenPAN-RB 674/2026)"
+        : `${school.modeTitle} (KepmenPAN-RB 406/2026)`;
+
       document.getElementById("tryoutActive").style.display = "none";
       document.getElementById("tryoutResult").style.display = "none";
       const setup = document.getElementById("tryoutSetup");
       setup.style.display = "block";
-      const resumeKey = isCpns ? "abb_cat_resume_cpns" : "abb_cat_resume_stan";
+      const resumeKey = getResumeKey(this.activeMode);
       let hasResume = false;
       try { hasResume = !!localStorage.getItem(resumeKey); } catch (_) {}
 
@@ -31337,14 +31859,14 @@ Simpulan yang PASTI BENAR adalah...`,
            <option value="CPNS_CUMLAUDE">Cumlaude / Diaspora — Total ≥ 311 &amp; TIU ≥ 85</option>
            <option value="CPNS_DISABILITAS">Disabilitas — Total ≥ 286 &amp; TIU ≥ 60</option>
            <option value="CPNS_PAPUA">Putra/Putri Papua — Total ≥ 286 &amp; TIU ≥ 60</option>`
-        : `<option value="STAN_REGULER">PKN STAN Reguler — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156 (406/2026)</option>
-           <option value="PEMBIBITAN">PKN STAN Pembibitan — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156</option>
-           <option value="AFIRMASI">PKN STAN Afirmasi — Total ≥ 281 &amp; TIU ≥ 55</option>`;
+        : `<option value="STAN_REGULER">${shortName} Reguler — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156 (406/2026)</option>
+           <option value="PEMBIBITAN">${shortName} Pembibitan — TWK ≥ 65, TIU ≥ 80, TKP ≥ 156</option>
+           <option value="AFIRMASI">${shortName} Afirmasi — Total ≥ 281 &amp; TIU ≥ 55</option>`;
 
       setup.innerHTML = `
         <div class="card-header">
           <div>
-            <h2 class="card-title">⏱️ Try-Out CAT BKN 2026 — ${isCpns ? "SSCASN CPNS (KepmenPAN-RB 674/2026)" : "SPMB PKN STAN (KepmenPAN-RB 406/2026)"}</h2>
+            <h2 class="card-title">⏱️ Try-Out CAT BKN 2026 — ${modeHeading}</h2>
             <small style="color:var(--text-muted);">Sampling berstrata 0 duplikat • Tab lompat TWK | TIU | TKP • Auto-Save &amp; Resume • Pembahasan 5 Lapis.</small>
           </div>
           ${hasResume ? `<button type="button" class="btn btn-warning btn-sm" onclick="app.resumeSavedCat('${this.activeMode}')">⏯️ Lanjutkan Sesi Tersimpan</button>` : ""}
@@ -31352,10 +31874,10 @@ Simpulan yang PASTI BENAR adalah...`,
         <div class="skd-pg-info-strip">
           ${isCpns
             ? `<span>🛡️ <strong>Umum:</strong> 65/80/<strong>166</strong></span><span>🎓 <strong>Cumlaude:</strong> Total ≥ 311 &amp; TIU ≥ 85</span><span>♿ <strong>Disabilitas/Papua:</strong> Total ≥ 286 &amp; TIU ≥ 60</span>`
-            : `<span>🏛️ <strong>Reguler:</strong> 65/80/<strong>156</strong></span><span>🤝 <strong>Pembibitan:</strong> 65/80/<strong>156</strong></span><span>🌱 <strong>Afirmasi:</strong> Total ≥ 281 &amp; TIU ≥ 55</span>`}
+            : `<span>${school.icon} <strong>Reguler:</strong> 65/80/<strong>156</strong></span><span>🤝 <strong>Pembibitan:</strong> 65/80/<strong>156</strong></span><span>🌱 <strong>Afirmasi:</strong> Total ≥ 281 &amp; TIU ≥ 55</span>`}
         </div>
         <div class="grid-3" style="margin-bottom:14px;">
-          <div><label class="field-label" for="toParticipant">Nama Peserta</label><input type="text" id="toParticipant" value="${isCpns ? "Pejuang CPNS 2026" : "Pejuang PKN STAN 2026"}" /></div>
+          <div><label class="field-label" for="toParticipant">Nama Peserta</label><input type="text" id="toParticipant" value="Pejuang ${shortName} 2026" /></div>
           <div><label class="field-label" for="toTrack">Jalur &amp; Ambang Batas Resmi</label><select id="toTrack">${trackOpts}</select></div>
           <div><label class="field-label" for="toStanPack">Paket Simulasi</label>
             <select id="toStanPack">
@@ -31369,7 +31891,7 @@ Simpulan yang PASTI BENAR adalah...`,
             </select>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="app.startTryOut()">🚀 Mulai Simulasi CAT BKN 2026</button>
+        <button type="button" class="btn btn-primary" style="${school ? `background:${school.accent};border-color:${school.accent};` : ""}" onclick="app.startTryOut()">🚀 Mulai Simulasi CAT ${shortName} 2026</button>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:0.82rem;color:var(--text-muted);">
           <button type="button" class="btn btn-sm" onclick="app.runBreathCue && app.runBreathCue()">🧘 Napas Fokus 12 Detik</button>
           <span id="breathCueText">Tips anti-cemas: tarik napas tenang sebelum menekan Mulai.</span>
@@ -31379,7 +31901,7 @@ Simpulan yang PASTI BENAR adalah...`,
 
     resumeSavedCat(mode) {
       try {
-        const raw = localStorage.getItem(mode === "CPNS" ? "abb_cat_resume_cpns" : "abb_cat_resume_stan");
+        const raw = localStorage.getItem(getResumeKey(mode));
         if (!raw) return;
         const saved = JSON.parse(raw);
         this.toState = Object.assign({ finished: false, timeSpent: {} }, saved);
@@ -31387,7 +31909,9 @@ Simpulan yang PASTI BENAR adalah...`,
         document.getElementById("tryoutResult").style.display = "none";
         document.getElementById("tryoutActive").style.display = "block";
         document.getElementById("catParticipantLabel").textContent = saved.participant;
-        document.getElementById("catTrackLabel").textContent = saved.track;
+        const school = mode === "CPNS" ? null : getSchoolMeta(mode);
+        const rawLbl = global.ABB_OFFICIAL_TRYOUT?.SKD_THRESHOLDS[saved.track]?.label || saved.track;
+        document.getElementById("catTrackLabel").textContent = school ? rawLbl.replace(/PKN STAN/g, school.shortName) : rawLbl;
         document.getElementById("catTotalCount").textContent = saved.questions.length;
         this.renderCatNumGrid();
         this.renderCatQuestion();
@@ -31400,8 +31924,9 @@ Simpulan yang PASTI BENAR adalah...`,
         return _prevStart ? _prevStart() : undefined;
       }
       const isCpns = this.activeMode === "CPNS";
+      const school = isCpns ? null : getSchoolMeta(this.activeMode);
       const trackCtx = isCpns ? "CPNS" : "STAN";
-      const srcPool = isCpns ? this.cpnsPool : this.stanPool;
+      const srcPool = isCpns ? this.cpnsPool : (this.getCurrentPool ? this.getCurrentPool() : this.stanPool);
       const participant = (document.getElementById("toParticipant")?.value || "").trim() || "Peserta";
       const track = document.getElementById("toTrack")?.value || (isCpns ? "CPNS_UMUM" : "STAN_REGULER");
       const pack = document.getElementById("toStanPack")?.value || "FULL_100";
@@ -31439,7 +31964,8 @@ Simpulan yang PASTI BENAR adalah...`,
       document.getElementById("tryoutResult").style.display = "none";
       document.getElementById("tryoutActive").style.display = "block";
       document.getElementById("catParticipantLabel").textContent = participant;
-      document.getElementById("catTrackLabel").textContent = (global.ABB_OFFICIAL_TRYOUT?.SKD_THRESHOLDS[track]?.label || track);
+      const rawLbl = global.ABB_OFFICIAL_TRYOUT?.SKD_THRESHOLDS[track]?.label || track;
+      document.getElementById("catTrackLabel").textContent = school ? rawLbl.replace(/PKN STAN/g, school.shortName) : rawLbl;
       document.getElementById("catTotalCount").textContent = questions.length;
       this.renderCatNumGrid();
       this.renderCatQuestion();
@@ -31449,7 +31975,7 @@ Simpulan yang PASTI BENAR adalah...`,
     renderCatQuestion() {
       if (_prevRenderCat) _prevRenderCat();
       const st = this.toState;
-      if (!st || st.isSd || (st.mode !== "CPNS" && st.mode !== "STAN")) return;
+      if (!st || st.isSd || !isSkdCatMode(st.mode)) return;
       saveCatResume(st);
       const card = document.getElementById("catQuestionCard");
       if (!card || card.querySelector(".cat-jump-tabs")) return;
@@ -31467,11 +31993,11 @@ Simpulan yang PASTI BENAR adalah...`,
 
     finishTryOut() {
       const st = this.toState;
-      if (st && (st.mode === "CPNS" || st.mode === "STAN")) {
+      if (st && isSkdCatMode(st.mode)) {
         clearCatResume(st.mode);
       }
       if (_prevFinish) _prevFinish();
-      if (!st || (st.mode !== "CPNS" && st.mode !== "STAN")) return;
+      if (!st || !isSkdCatMode(st.mode)) return;
       const resDiv = document.getElementById("tryoutResult");
       if (!resDiv || resDiv.querySelector(".cat-review-filters")) return;
 
@@ -31492,11 +32018,14 @@ Simpulan yang PASTI BENAR adalah...`,
         ? global.ABB_OFFICIAL_TRYOUT.evaluateSkdResult({ TWK: twk, TIU: tiu, TKP: tkp }, st.track, st.skdCounts)
         : null;
       if (ev) {
+        const school = st.mode === "CPNS" ? null : getSchoolMeta(st.mode);
+        const label = school ? String(ev.trackLabel || "").replace(/PKN STAN/g, school.shortName) : ev.trackLabel;
         const prog = this.getCurrentProgress();
         if (prog && Array.isArray(prog.history) && prog.history.length) {
           prog.history[0].passed = ev.passed;
           prog.history[0].total = ev.scores.total;
           prog.history[0].track = st.track;
+          prog.history[0].label = `CAT SKD ${school ? school.shortName : "CPNS"}`;
           this.saveModeProgress();
         }
         const badgeStrip = document.createElement("div");
@@ -31504,7 +32033,7 @@ Simpulan yang PASTI BENAR adalah...`,
         badgeStrip.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <strong style="color:${ev.passed ? "var(--success)" : "var(--danger)"};">
-              ${ev.passed ? "🎉 LULUS AMBANG BATAS" : "⚠️ BELUM LULUS"} — ${ev.trackLabel} (TWK ${ev.scores.TWK}/${ev.required.TWK} • TIU ${ev.scores.TIU}/${ev.required.TIU} • TKP ${ev.scores.TKP}/${ev.required.TKP})
+              ${ev.passed ? "🎉 LULUS AMBANG BATAS" : "⚠️ BELUM LULUS"} — ${label} (TWK ${ev.scores.TWK}/${ev.required.TWK} • TIU ${ev.scores.TIU}/${ev.required.TIU} • TKP ${ev.scores.TKP}/${ev.required.TKP})
             </strong>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn btn-sm" onclick="app.filterTryOutReview('ALL')">Semua</button>
@@ -31727,6 +32256,8 @@ Simpulan yang PASTI BENAR adalah...`,
         </div>`).join("")}
       <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" onclick="app.gradePppkUi()">✅ Hitung Skor &amp; Tampilkan Pembahasan</button>
+        <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/cheatsheet/pppk')">📄 Cheat Sheet PPPK</button>
+        <button type="button" class="btn btn-sm" onclick="app.navigateRoute('/studio')">✍️ Tambah Soal PPPK</button>
         <span id="pppkResultOut" style="font-weight:800;"></span>
       </div>`;
   }
@@ -32007,6 +32538,9 @@ Simpulan yang PASTI BENAR adalah...`,
   }
 
   function renderStudioHtml() {
+    if (global.AbbQuestionStudio && typeof global.AbbQuestionStudio.renderStudioHtml === "function") {
+      return global.AbbQuestionStudio.renderStudioHtml();
+    }
     return `
       <h2 style="margin-top:0;">🎨 ABB Authoring Studio &amp; Validator <code>.abbpack.json</code></h2>
       <p style="font-size:0.86rem;color:var(--text-muted);">Validasi paket soal komunitas sesuai standar SE Kepala BKN No. 08/2023 sebelum digunakan di perangkat lokal Anda.</p>
@@ -32532,49 +33066,159 @@ Simpulan yang PASTI BENAR adalah...`,
       </div>`;
   }
 
-  function renderCheatSheetHtml() {
+  /* === 10 CHEAT SHEET 1-HALAMAN A4 KHUSUS SSCASN & 8 SEKOLAH KEDINASAN === */
+  const CHEATSHEET_PACKS = {
+    "cpns": {
+      slug: "cpns", icon: "🛡️", title: "SSCASN CPNS 2026", accent: "#dc2626",
+      subtitle: "KepmenPAN-RB 674/2026 — TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166 • Integrasi 40% SKD + 60% SKB",
+      sections: [
+        { head: "🎯 Ambang Batas Resmi 2026 (674/2026)", items: ["Umum: <strong>TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166</strong> (110 soal / 100 mnt)", "Cumlaude / Diaspora: Total ≥ 311 & TIU ≥ 85", "Disabilitas / Putra-Putri Papua: Total ≥ 286 & TIU ≥ 60 (opsi 130 mnt Netra)", "Skor maks: 550 (TWK 150, TIU 175, TKP 225) • Bobot akhir: 40% SKD + 60% SKB"] },
+        { head: "✨ 4 Fokus BARU SKD CPNS 2026", items: ["<strong>TIU Induktif:</strong> pola deret ganda, silogisme analitis & ekuivalensi logika", "<strong>Perbandingan 3 Data:</strong> relasi berantai A, B, C & perbandingan senilai/berbalik", "<strong>Matriks Figural 3×3:</strong> rotasi (45°/90°), pencerminan & penjumlahan elemen", "<strong>Adaptasi TIK (TKP):</strong> SPBE (Perpres 95/2018), UU PDP 27/2022 & etika AI aman"] },
+        { head: "⚖️ Pasal Kunci UUD 1945 & Regulasi ASN", items: ["Pasal 23(1): APBN tahunan dgn UU • 23(3): APBN tahun lalu jika RAPBN ditolak", "Pasal 24C: Wewenang MK • 27(3): Bela Negara • 33(3): Bumi & air dikuasai negara", "UU 20/2023 ASN: Pelaksana kebijakan, Pelayan publik, Perekat & pemersatu bangsa", "BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif"] },
+        { head: "✍️ Kaidah EYD Edisi V & Rumus Cepat TIU", items: ["Bentuk terikat serangkai: <em>antarkementerian, nonaktif, pascasarjana, subbagian</em>", "Kata baku: <em>analisis, sistem, praktik, izin, jadwal, risiko, kualitas, apotek</em>", "Pecahan istimewa: 12,5% = 1/8 • 37,5% = 3/8 • 62,5% = 5/8 • 87,5% = 7/8", "Berpapasan: t = Jarak/(v₁+v₂) • Proyek berbalik: p₁·h₁ = p₂·h₂"] }
+      ]
+    },
+    "pppk": {
+      slug: "pppk", icon: "🤝", title: "SSCASN PPPK 2026", accent: "#ea580c",
+      subtitle: "PermenPAN-RB 38/2017 & UU 20/2023 — Manajerial, Sosial Kultural, Wawancara (Skor 4–1) & Teknis",
+      sections: [
+        { head: "📌 8 Kompetensi Manajerial (Skor 4 → 1)", items: ["<strong>Integritas:</strong> patuh aturan, jujur & berani menolak kecurangan/gratifikasi", "<strong>Kerja Sama:</strong> fokus solusi tim, komunikasi terbuka & berbagi peran adil", "<strong>Komunikasi:</strong> mendengar aktif, bahasa ramah kelompok rentan (PermenPAN-RB 11/2024)", "<strong>Orientasi Hasil & Pelayanan Publik:</strong> berbasis data, terukur & kontinuitas layanan"] },
+        { head: "🌱 Pengembangan, Perubahan & Keputusan", items: ["<strong>Pengembangan Diri & Orang Lain:</strong> belajar cepat lalu berbagi SOP ke rekan tim", "<strong>Mengelola Perubahan:</strong> adaptif saat transisi & inovasi hemat anggaran", "<strong>Pengambilan Keputusan:</strong> patuh SOP, objektif, berbasis bukti & rencana kontinjensi", "<strong>Soskul (Perekat Bangsa):</strong> inklusif, menghargai adat lokal & anti-provokasi"] },
+        { head: "🗣️ Formula Wawancara STAR (120 Detik)", items: ["<strong>S (Situation • 0–18 dtk):</strong> konteks pengalaman kerja/organisasi singkat", "<strong>T (Task • 18–36 dtk):</strong> tantangan & peran tanggung jawab Anda", "<strong>A (Action • 36–96 dtk):</strong> langkah konkret memakai kata <strong>\"Saya\"</strong>", "<strong>R (Result • 96–120 dtk):</strong> dampak terukur (angka/%) & pelajaran etis"] },
+        { head: "⚖️ Netralitas & Moralitas ASN", items: ["UU 20/2023: ASN wajib netral di dalam & luar jam kerja termasuk media sosial", "Anti-Gratifikasi: tolak santun bingkisan layanan & laporkan bila berpotensi konflik", "UU PDP 27/2022: jaga kerahasiaan data pribadi warga & sistem kantor", "Kunci skor 4: proaktif + berbasis SOP + dampak kolektif bagi masyarakat"] }
+      ]
+    },
+    "pkn-stan": {
+      slug: "pkn-stan", icon: "🏛️", title: "SPMB PKN STAN", accent: "#1e3a8a",
+      subtitle: "Kemenkeu RI • KepmenPAN-RB 406/2026 (65/80/156) • SKD + TPA/TBI • APBN, SAP & Perpajakan",
+      sections: [
+        { head: "🎯 Passing Grade 406/2026 & Tahapan", items: ["Reguler & Pembibitan: <strong>TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 156</strong>", "Afirmasi: Total ≥ 281 & TIU ≥ 55", "Seleksi Lanjutan I: <strong>TPA</strong> (Verbal, Kuantitatif, Analitis) & <strong>TBI</strong> (Structure + Reading)", "Lanjutan II & III: Kesehatan, Kebugaran & Wawancara"] },
+        { head: "💰 APBN, Perbendaharaan & Audit", items: ["UU 17/2003 — 4 Asas: <strong>Tahunan, Universalitas (bruto), Kesatuan, Spesialitas</strong>", "UU 1/2004: pisahkan wewenang Otorisator (PA/KPA), Ordonator (PPK/PPSPM) & Bendahara", "UU 15/2004: Audit BPK (Keuangan, Kinerja, PDTT) • Tindak lanjut maks. 60 hari", "Opini BPK: WTP, WDP, TMP (Disclaimer), TW (Tidak Wajar)"] },
+        { head: "📊 SAP (PP 71/2010), SPIP & Pajak", items: ["Basis Kas: <strong>LRA, LPSAL</strong> • Basis Akrual: <strong>LO, LPE, Neraca, LAK</strong> • Naratif: <strong>CaLK</strong>", "5 Unsur SPIP (PP 60/2008): L-P-K-I-P (Lingkungan, Risiko, Kegiatan, Info, Pemantauan)", "UU HPP 7/2021: self-assessment, PPh 21 TER (A/B/C), Coretax DJP & GloBE 15%", "UU HKPD 1/2022: TKD (DBH, DAU, DAK, Otsus, Keistimewaan, Dana Desa)"] },
+        { head: "🧠 Strategi Cepat TPA & TBI", items: ["TPA: kuasai perbandingan senilai/berbalik, aljabar cepat & silogisme diagram Venn", "TBI Structure: cek <em>subject-verb agreement</em>, paralelisme & klausa relatif", "TBI Reading: pindai kalimat pertama/terakhir paragraf untuk ide pokok", "Coretan & eliminasi opsi ekstrem menghemat waktu 10–15 detik/soal"] }
+      ]
+    },
+    "ipdn": {
+      slug: "ipdn", icon: "🎖️", title: "SPCP IPDN", accent: "#881337",
+      subtitle: "Kemendagri RI • KepmenPAN-RB 406/2026 (65/80/156) • Kepamongprajaan, Pemda, Desa & Pantukhir",
+      sections: [
+        { head: "🎖️ Jarlatsuh & 3 Fakultas IPDN", items: ["<strong>Jarlatsuh:</strong> Pengajaran (akademik), Pelatihan (teknis), Pengasuhan (karakter)", "<strong>FPP:</strong> Fakultas Politik Pemerintahan • <strong>FMP:</strong> Manajemen Pemerintahan", "<strong>FPM:</strong> Fakultas Perlindungan Masyarakat", "<strong>Asthabrata:</strong> 8 watak pemimpin alam (bumi = teguh, adil & mengayomi)"] },
+        { head: "🏛️ Urusan Pemerintahan (UU 23/2014)", items: ["<strong>6 Urusan Absolut Pusat:</strong> Polugri, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, Agama", "<strong>6 Wajib Pelayanan Dasar:</strong> Pendidikan, Kesehatan, PU, Perkim, Trantibumlinmas, Sosial", "Desentralisasi (daerah otonom) vs Dekonsentrasi (gubernur wakil pusat) vs Tugas Pembantuan", "Otonomi daerah mempercepat pelayanan lokal dalam bingkai NKRI"] },
+        { head: "🌾 UU Desa 3/2024, Adminduk & APBD", items: ["UU 3/2024 & PP 16/2026: Masa jabatan Kades & BPD <strong>8 tahun (maks. 2 periode)</strong>", "Asas UU Desa: <strong>Rekognisi</strong> (hak asal-usul) & <strong>Subsidiaritas</strong> (kewenangan lokal)", "BPD (Permendagri 110/2016): legislasi Perdes, aspirasi & pengawasan Kades", "UU 24/2013 Pasal 79A: Dokumen kependudukan (KTP-el, KK, Akta) <strong>GRATIS</strong>"] },
+        { head: "⚖️ AUPB (UU 30/2014) & Pantukhir", items: ["Diskresi: solusi konkret saat aturan kosong, wajib sesuai AUPB & kepentingan umum", "PP 12/2019: PAD = Pajak Daerah + Retribusi Daerah + Hasil Kekayaan + Lain-lain PAD Sah", "Maladministrasi (Ombudsman): penundaan berlarut, pungli & diskriminasi layanan", "Pantukhir: Verifikasi dokumen asli + Kesehatan Tahap II + Kesamaptaan"] }
+      ]
+    },
+    "stis": {
+      slug: "stis", icon: "📊", title: "SPMB Polstat STIS", accent: "#0369a1",
+      subtitle: "BPS RI • KepmenPAN-RB 406/2026 (65/80/156) • Kalkulus, Aljabar Linear, Peluang, Statistika & SSN",
+      sections: [
+        { head: "∫ Kalkulus & Aljabar Linear", items: ["Bentuk 0/0 atau ∞/∞ → faktorisasi atau aturan L'Hôpital", "Aturan rantai: d/dx[f(g(x))] = f'(g(x))·g'(x) • Puncak parabola: x = −b/(2a)", "Determinan matriks n×n: <strong>det(kA) = kⁿ · det(A)</strong> • det(AB) = det(A)·det(B)", "Matriks punya invers jika & hanya jika det(A) ≠ 0 (non-singular)"] },
+        { head: "🎲 Kombinatorika & Probabilitas", items: ["Permutasi (urut penting): n!/(n−r)! • Kombinasi (urut tak penting): n!/[r!(n−r)!]", "Peluang bersyarat: P(A∩B) = P(A)·P(B|A) • Binomial: E=np, Var=np(1−p)", "Skor baku Normal: <strong>Z = (X − μ) / σ</strong>", "Negasi implikasi: <strong>~(p → q) ≡ p ∧ ~q</strong> • De Morgan: ~(p∧q) ≡ ~p∨~q"] },
+        { head: "📈 Statistika Inferensi & Regresi", items: ["Data dengan pencilan ekstrem (outlier): gunakan <strong>Median & IQR</strong> (lebih robust)", "Kesalahan <strong>Tipe I (α)</strong>: tolak H₀ padahal benar • <strong>Tipe II (β)</strong>: gagal tolak H₀ padahal salah", "Tolak H₀ jika p-value &lt; α", "<strong>R²</strong> = proporsi variasi Y yang dijelaskan oleh model regresi X"] },
+        { head: "🏛️ UU Statistik 16/1997 & Indikator BPS", items: ["3 Jenis Statistik: <strong>Dasar</strong> (BPS), <strong>Sektoral</strong> (K/L/Pemda), <strong>Khusus</strong> (Masyarakat)", "4 Pilar Satu Data (UU 28/2026): Standar Data, Metadata, Interoperabilitas, Kode Referensi", "IPM 3 dimensi: Kesehatan (UHH), Pengetahuan (HLS & RLS), Standar Hidup Layak", "TPT = (Pengangguran/Angkatan Kerja)×100% • Pertumbuhan pakai PDB harga konstan"] }
+      ]
+    },
+    "stmkg": {
+      slug: "stmkg", icon: "🌦️", title: "PTB STMKG", accent: "#0f766e",
+      subtitle: "BMKG RI • KepmenPAN-RB 406/2026 (65/80/156) • Fisika, Matematika, B. Inggris Teknis & MKG WMO",
+      sections: [
+        { head: "⚡ SKB Fisika Inti STMKG", items: ["Jatuh bebas: <strong>v = √(2gh)</strong> • Tekanan hidrostatis: <strong>P = ρ·g·h</strong>", "Gelombang: <strong>v = λ · f</strong> • Gempa: P (longitudinal, cepat) &gt; S (transversal, lambat)", "Termodinamika: <strong>ΔU = Q − W</strong> • Adiabatik (Q=0): ekspansi → udara mendingin", "Gas ideal: PV = nRT • Hukum Boyle (T tetap): P₁V₁ = P₂V₂ • Ohm: V = I·R"] },
+        { head: "📐 Matematika & Lapse Rate", items: ["Dot product vektor: A·B = a₁b₁ + a₂b₂ = |A||B|cosθ", "Identitas dasar: <strong>sin²θ + cos²θ = 1</strong>", "Lapse rate rata-rata troposfer: penurunan ≈ <strong>0,6°C per kenaikan 100 m</strong>", "Turunan posisi → kecepatan (v = ds/dt) → percepatan (a = dv/dt)"] },
+        { head: "☁️ Meteorologi, Iklim & Sandi WMO", items: ["Awan <strong>Cumulonimbus (Cb)</strong> (WMO-407): petir, hujan lebat & turbulensi penerbangan", "<strong>WMO-306:</strong> SYNOP & <strong>METAR</strong> (cuaca bandara); kode biner BUFR/GRIB", "<strong>El Niño:</strong> kemarau panjang/kering di Indonesia • <strong>La Niña:</strong> curah hujan meningkat", "Alat WMO-8: Anemometer (angin), Barometer (tekanan), Hygrometer (kelembapan)"] },
+        { head: "🌍 Geofisika, Regulasi & English MKG", items: ["<strong>Hiposentrum:</strong> titik patahan di dalam bumi • <strong>Episentrum:</strong> proyeksi di permukaan", "Magnitudo = energi gempa (objektif) • Intensitas MMI = dampak guncangan dirasakan", "UU 31/2009: BMKG penyelenggara resmi MKG • PerBMKG 4/2022: akses data MKG", "English MKG: <em>precipitation</em> (hujan/presipitasi), passive voice (<em>is measured</em>)"] }
+      ]
+    },
+    "ssn": {
+      slug: "ssn", icon: "🔐", title: "SPMB Poltek SSN", accent: "#312e81",
+      subtitle: "BSSN RI • KepmenPAN-RB 406/2026 (65/80/156) • Mat Diskrit, Kriptografi, NIST CSF 2.0 & Regulasi Siber",
+      sections: [
+        { head: "🔢 Matematika Diskrit & Modular", items: ["a ≡ b (mod n) berarti (a−b) habis dibagi n • Invers mod n ada iff <strong>FPB(a,n) = 1</strong>", "Operasi <strong>XOR (⊕):</strong> (P ⊕ K) ⊕ K = P (dasar stream cipher)", "Fungsi Euler RSA: <strong>φ(p·q) = (p−1)(q−1)</strong> untuk p, q prima berbeda", "De Morgan: ~(A∧B) ≡ (~A)∨(~B) • Binary Search: <strong>O(log n)</strong>"] },
+        { head: "🔑 Kriptografi Modern & PQC (NIST)", items: ["Simetris: <strong>AES (FIPS 197)</strong> — 1 kunci rahasia (blok 128 bit; kunci 128/192/256)", "Hash satu arah: <strong>SHA-3 (FIPS 202)</strong> — digest tetap, anti-kolisi, cek integritas", "<strong>Prinsip Kerckhoffs:</strong> algoritma terbuka, keamanan bertumpu pada kunci", "Pasca-Kuantum (2024): <strong>ML-DSA (FIPS 204)</strong> & <strong>SLH-DSA (FIPS 205)</strong>"] },
+        { head: "🛡️ NIST CSF 2.0, Zero Trust & IR", items: ["<strong>CSF 2.0 (CSWP 29):</strong> <strong>GOVERN</strong> + Identify, Protect, Detect, Respond, Recover", "<strong>CIA Triad:</strong> Confidentiality, Integrity, Availability (DDoS serang Availability)", "<strong>Zero Trust (SP 800-207A):</strong> <em>never trust, always verify</em> tiap akses", "Incident Response (SP 800-61): segera <strong>Containment</strong> • Forensik: <em>chain of custody</em>"] },
+        { head: "⚖️ Regulasi Siber & Persandian RI", items: ["Perpres 28/2021: Mandat organisasi <strong>BSSN</strong> & pembina Poltek SSN", "Perpres 47/2023: <strong>Strategi Keamanan Siber Nasional (SKSN)</strong> & krisis siber", "UU PDP 27/2022 Pasal 46: notifikasi kebocoran data maks. <strong>3 × 24 jam</strong>", "Pentesting (SP 800-115): wajib izin tertulis & <em>rules of engagement</em>"] }
+      ]
+    },
+    "stin": {
+      slug: "stin", icon: "🕵️", title: "PTB STIN", accent: "#1e293b",
+      subtitle: "BIN RI • KepmenPAN-RB 406/2026 (65/80/156) • Intelijen Negara, Astagatra, Mental Ideologi & Garjas",
+      sections: [
+        { head: "🕵️ UU 17/2011 & Siklus Intelijen", items: ["3 Fungsi Intelijen (Pasal 6): <strong>Penyelidikan, Pengamanan, Penggalangan</strong>", "BIN = koordinator penyelenggaraan intelijen negara (Perpres 90/2012 jo. 79/2020)", "<strong>Siklus 5 Tahap:</strong> Perencanaan → Pengumpulan → Pengolahan → Analisis → Diseminasi", "Deteksi dini & cegah dini + prinsip kerahasiaan <em>need-to-know</em>"] },
+        { head: "🌏 Astagatra & Wawasan Nusantara", items: ["<strong>Trigatra (Alamiah):</strong> Geografi, Demografi, Sumber Kekayaan Alam", "<strong>Pancagatra (Sosial):</strong> Ideologi, Politik, Ekonomi, Sosbud, Hankam", "Wawasan Nusantara: laut sebagai pemersatu pulau (negara kepulauan)", "Politik luar negeri RI (UU 37/1999): <strong>Bebas Aktif</strong>"] },
+        { head: "🛡️ Bela Negara & Anti-Terorisme", items: ["Sishankamrata (UU 3/2002): TNI komponen utama + Komcad & Komduk (UU 23/2019)", "5 Nilai Bela Negara: Cinta Tanah Air, Sadar Berbangsa, Setia Pancasila, Rela Berkorban, Kemampuan Awal", "UU 5/2018: kesiapsiagaan nasional, kontra-radikalisasi & deradikalisasi", "Moderasi beragama: komitmen kebangsaan, toleransi, antikekerasan, akomodatif lokal"] },
+        { head: "🧠 Logika Analitik, Bias & Garjas A–B", items: ["<strong>Confirmation bias:</strong> hanya mencari bukti yang membenarkan asumsi awal", "<strong>Ad hominem:</strong> menyerang pribadi lawan alih-alih substansi argumen", "Ancaman hibrida: gabungan militer, siber, disinformasi & tekanan ekonomi", "Garjas A: lari 12 menit • Garjas B: pull-up/chinning, sit-up, push-up, shuttle run"] }
+      ]
+    },
+    "kemenhub": {
+      slug: "kemenhub", icon: "✈️", title: "SIPENCATAR Kemenhub", accent: "#1d4ed8",
+      subtitle: "BPSDMP (22 PT) • KepmenPAN-RB 406/2026 (65/80/156) • 4 Matra Transportasi, ICAO/IMO & Fisika-Mat",
+      sections: [
+        { head: "🚌 Matra Darat & Perkeretaapian", items: ["UU 22/2009 LLAJ: wajib uji berkala (KIR) • Prioritas #1: <strong>Pemadam Kebakaran</strong>", "PP 32/2011: <strong>ANDALALIN</strong> (Analisis Dampak Lalu Lintas) proyek skala besar", "UU 23/2007 KA: perlintasan sebidang WAJIB mendahulukan <strong>kereta api</strong>", "Prasarana (jalur, stasiun, sinyal) vs Sarana (lokomotif, kereta, gerbong)"] },
+        { head: "⚓ Matra Laut & Standar IMO", items: ["UU 17/2008 jo. <strong>UU 66/2024</strong> tentang Pelayaran", "<strong>SOLAS (IMO):</strong> standar keselamatan jiwa di laut, konstruksi & sekoci kapal", "<strong>COLREG (IMO):</strong> aturan pencegahan tubrukan di laut", "PP 5/2010: Kenavigasian & <strong>SBNP</strong> (mercusuar, rambu & pelampung suar)"] },
+        { head: "✈️ Matra Udara & Investigasi KNKT", items: ["UU 1/2009 Penerbangan • <strong>CASR:</strong> Civil Aviation Safety Regulations", "<strong>ICAO SMM (Doc 9859):</strong> manajemen risiko keselamatan proaktif", "<strong>KNKT (PP 62/2013):</strong> prinsip investigasi <strong>NO-BLAME</strong> (mencegah berulang)", "BPSDMP Kemenhub membina 22 PT Kedinasan Pola Pembibitan Pusat & Pemda"] },
+        { head: "⚙️ Rumus Cepat Akademik Transportasi", items: ["Konversi: <strong>1 m/s = 3,6 km/jam</strong> • <strong>1 knot ≈ 1,852 km/jam</strong>", "Jarak henti pengereman: <strong>s = v₀² / (2·|a|)</strong>", "Kapal baja mengapung: gaya apung <strong>Archimedes</strong> (Fa = ρ·g·V)", "Sayap pesawat: <strong>Bernoulli</strong> (aliran atas cepat → tekanan rendah → <em>lift</em>)"] }
+      ]
+    },
+    "poltekpin": {
+      slug: "poltekpin", icon: "⚖️", title: "SPMB Poltekpin", accent: "#6d28d9",
+      subtitle: "Poltekip & Poltekim • KepmenPAN-RB 406/2026 (65/80/156) • Pemasyarakatan, Keimigrasian & HAM",
+      sections: [
+        { head: "🏢 Pemasyarakatan (UU 22/2022)", items: ["Poltekpin = gabungan <strong>Poltekip</strong> (Pemasyarakatan) & <strong>Poltekim</strong> (Keimigrasian)", "6 Fungsi: Pelayanan, Pembinaan, Pembimbingan, Perawatan, Pengamanan, Pengamatan", "Tujuan utama: <strong>Reintegrasi sosial</strong> (bukan pembalasan fisik)", "Remisi = pengurangan pidana bagi narapidana berkelakuan baik & ikut pembinaan"] },
+        { head: "🔐 Keamanan Dinamis & Standar UNODC", items: ["<strong>Permenkumham 8/2024:</strong> keamanan & ketertiban satker pemasyarakatan", "<strong>Dynamic Security (UNODC):</strong> interaksi profesional staf–warga binaan & deteksi dini", "<strong>Nelson Mandela Rules:</strong> standar minimum PBB perlakuan manusiawi tahanan", "<strong>SDP Ditjenpas:</strong> digitalisasi registrasi, berkas & transparansi anti-pungli"] },
+        { head: "🛂 Keimigrasian (UU 6/2011 jo. 63/2024)", items: ["4 Fungsi: Pelayanan, Keamanan negara, Penegakan hukum, Fasilitator kesejahteraan", "<strong>Selective Policy:</strong> hanya WNA bermanfaat & tak membahayakan yang masuk", "Izin Tinggal: <strong>ITK</strong> (Kunjungan), <strong>ITAS</strong> (Terbatas), <strong>ITAP</strong> (Tetap)", "<strong>Pencegahan</strong> = larang keluar RI • <strong>Penangkalan</strong> = larang WNA masuk RI • Deportasi (TAK)"] },
+        { head: "⚖️ Hukum Pidana, Migrasi & HAM", items: ["UU 12/2006: <em>ius sanguinis</em> (keturunan) vs <em>ius soli</em> (tempat lahir)", "UU 11/2012 SPPA: <strong>Diversi</strong> (alih perkara anak ke luar pengadilan)", "UU 1/2023 KUHP: pidana alternatif (kerja sosial, pengawasan) & keadilan restoratif", "HAM Non-Derogable: hak hidup & bebas penyiksaan • IOM: World Migration Report 2026"] }
+      ]
+    }
+  };
+
+  function resolveDefaultCheatSlug() {
+    if (global._abbCsSlug && CHEATSHEET_PACKS[global._abbCsSlug]) return global._abbCsSlug;
+    if (typeof app !== "undefined" && app && app.activeMode) {
+      const m = app.activeMode;
+      if (m === "CPNS") return "cpns";
+      if (m === "PPPK") return "pppk";
+      if (m === "STAN") return "pkn-stan";
+      if (global.getKedinasanSchoolByModeKey) {
+        const s = global.getKedinasanSchoolByModeKey(m);
+        if (s && CHEATSHEET_PACKS[s.slug]) return s.slug;
+      }
+    }
+    return "cpns";
+  }
+
+  function renderCheatSheetHtml(slugOverride) {
+    const slug = (slugOverride && CHEATSHEET_PACKS[slugOverride]) ? slugOverride : resolveDefaultCheatSlug();
+    global._abbCsSlug = slug;
+    const pack = CHEATSHEET_PACKS[slug] || CHEATSHEET_PACKS.cpns;
+    const allKeys = Object.keys(CHEATSHEET_PACKS);
     return `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;" class="no-print">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;" class="no-print">
         <div>
-          <h2 style="margin:0;">📄 Cheat Sheet 1 Halaman A4 (Ringkasan H-1 Ujian)</h2>
-          <small style="color:var(--text-muted);">Siap cetak atau Simpan PDF — 100% ringkas &amp; akurat.</small>
+          <h2 style="margin:0;">📄 Cheat Sheet H-1 Khusus SSCASN &amp; Kedinasan (1 Halaman A4)</h2>
+          <small style="color:var(--text-muted);">Pilih mode di bawah — tiap mode SSCASN &amp; 8 Sekolah Kedinasan punya lembar ringkasan A4 sendiri siap cetak PDF.</small>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button type="button" class="btn btn-primary btn-sm" style="background:${pack.accent};border-color:${pack.accent};" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
       </div>
-      <div class="guru-a4-sheet cheatsheet-a4-wrap">
-        <div class="guru-a4-kop"><div style="font-size:1.15rem;font-weight:800;">RINGKASAN KILAT H-1 UJIAN — ABB (Aplikasi Belajar Bersama)</div><small>100% Gratis &bull; by Reynaldi Julian &bull; Terverifikasi 360 Daftar Pustaka IEEE</small></div>
-        <div class="grid-2" style="gap:12px;font-size:0.83rem;line-height:1.48;">
-          <div>
-            <h4 style="margin:0 0 4px;">📐 Rumus Cepat TIU &amp; Pecahan Istimewa</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>12,5% = 1/8 • 25% = 1/4 • 37,5% = 3/8 • 62,5% = 5/8 • 87,5% = 7/8</li>
-              <li>Selisih kuadrat: a² − b² = (a − b)(a + b)</li>
-              <li>Kecepatan berpapasan: t = Jarak / (v₁ + v₂)</li>
-              <li>Perbandingan berbalik (proyek): pekerja₁ × hari₁ = pekerja₂ × hari₂</li>
-            </ul>
-            <h4 style="margin:0 0 4px;">⚖️ Pasal Kunci UUD 1945 &amp; Regulasi ASN</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>Pasal 23(1): APBN tahunan dgn UU • 23(3): APBN tahun lalu</li>
-              <li>Pasal 24C: Wewenang MK • 27(3): Bela Negara • 33(3): Bumi &amp; air</li>
-              <li>CPNS 2026 (674/2026): <strong>65 / 80 / 166</strong> • STAN (406/2026): <strong>65 / 80 / 156</strong></li>
-              <li>BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif</li>
-            </ul>
-          </div>
-          <div>
-            <h4 style="margin:0 0 4px;">✍️ Kaidah EYD Edisi V</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>Terikat (serangkai): <em>antarkementerian, nonaktif, pascasarjana, subbagian</em></li>
-              <li>Kata baku: <em>analisis, sistem, praktik, izin, jadwal, risiko, kualitas</em></li>
-              <li>Partikel <em>pun</em> terpisah (<em>apa pun</em>), kecuali: <em>adapun, meskipun, walaupun</em></li>
-            </ul>
-            <h4 style="margin:0 0 4px;">🔬 Rumus Inti SMP–SMA &amp; SAP PKN STAN</h4>
-            <ul style="margin:0 0 10px 16px;">
-              <li>Fisika: F = m·a • W = F·s • V = I·R • ρ = m/V</li>
-              <li>Matematika: c² = a² + b² • x_p = -b/(2a) • K = 2(p+l)</li>
-              <li>APBN (UU 17/2003): Tahunan, Universalitas, Kesatuan, Spesialitas</li>
-              <li>SAP (PP 71/2010): Kas (LRA/LPSAL/LAK), Akrual (LO/LPE/Neraca), CaLK</li>
-            </ul>
-          </div>
+      <div class="subnav-pills no-print" style="margin-bottom:12px;">
+        ${allKeys.map(k => {
+          const p = CHEATSHEET_PACKS[k];
+          const active = k === slug;
+          return `<button type="button" class="subnav-pill ${active ? "active" : ""}" style="${active ? `background:${p.accent};border-color:${p.accent};color:#fff;` : ""}" onclick="app.openCheatSheet('${k}')">${p.icon} ${esc(p.title.replace(/^(SSCASN |SPMB |SPCP |PTB |SIPENCATAR )/, ""))}</button>`;
+        }).join("")}
+      </div>
+      <div class="guru-a4-sheet cheatsheet-a4-wrap" style="border-top:5px solid ${pack.accent};">
+        <div class="guru-a4-kop" style="border-bottom-color:${pack.accent};">
+          <div style="font-size:1.18rem;font-weight:800;color:${pack.accent};">${pack.icon} RINGKASAN KILAT H-1 — ${esc(pack.title.toUpperCase())}</div>
+          <div style="font-size:0.84rem;font-weight:600;margin-top:2px;">${esc(pack.subtitle)}</div>
+          <small style="color:var(--text-muted);">ABB — Aplikasi Belajar Bersama • 100% Gratis • by Reynaldi Julian • Terverifikasi 596 Daftar Pustaka IEEE</small>
+        </div>
+        <div class="cheatsheet-grid-v21">
+          ${pack.sections.map(sec => `
+            <div class="cheatsheet-box-v21">
+              <h4 style="margin:0 0 6px;color:${pack.accent};">${sec.head}</h4>
+              <ul style="margin:0;padding-left:18px;font-size:0.83rem;line-height:1.52;">
+                ${sec.items.map(it => `<li>${it}</li>`).join("")}
+              </ul>
+            </div>`).join("")}
         </div>
       </div>`;
   }
@@ -32582,6 +33226,7 @@ Simpulan yang PASTI BENAR adalah...`,
   /* === 7. EXPOSE API & PATCH APP === */
   global.AbbBoosters = {
     FLASHCARD_DECKS,
+    CHEATSHEET_PACKS,
     DOC_CHECKLISTS,
     getPins,
     getStreak,
@@ -32664,11 +33309,21 @@ Simpulan yang PASTI BENAR adalah...`,
       openPinnedMode(key) {
         if (MODE_META[key] && typeof MODE_META[key].action === "function") MODE_META[key].action();
       },
-      openBoosterPanel(panel, fromRouter) {
-        const path = panel === "cheatsheet" ? "/cheatsheet" : "/flashcard";
+      openCheatSheet(slug, fromRouter) {
+        const clean = (slug && CHEATSHEET_PACKS[slug]) ? slug : resolveDefaultCheatSlug();
+        global._abbCsSlug = clean;
+        const path = `/cheatsheet/${clean}`;
         if (!fromRouter && global.AbbRouter) global.AbbRouter.navigate(path, { skipAction: true });
-        if (panel === "cheatsheet") openBoosterOverlay("Cheat Sheet 1 Halaman A4", path, renderCheatSheetHtml());
-        else openBoosterOverlay("Flashcard Kilat", path, renderFlashcardHtml());
+        openBoosterOverlay(`Cheat Sheet H-1 — ${CHEATSHEET_PACKS[clean].title}`, path, renderCheatSheetHtml(clean));
+      },
+      openBoosterPanel(panel, fromRouter) {
+        if (panel === "cheatsheet") {
+          this.openCheatSheet(resolveDefaultCheatSlug(), fromRouter);
+          return;
+        }
+        const path = "/flashcard";
+        if (!fromRouter && global.AbbRouter) global.AbbRouter.navigate(path, { skipAction: true });
+        openBoosterOverlay("Flashcard Kilat", path, renderFlashcardHtml());
       },
       markFlashcard(isKnown) {
         const deckNames = Object.keys(FLASHCARD_DECKS);
@@ -35230,16 +35885,19 @@ Simpulan yang PASTI BENAR adalah...`,
   function syncModeBadge(school) {
     if (typeof document === "undefined") return;
     const badge = document.getElementById("activeModeBadge");
+    const sub = document.getElementById("activeModeSubtitle");
     if (!badge) return;
     if (!school) {
       badge.textContent = "Pilih Jalur Belajar";
       badge.style.background = "";
       badge.style.color = "";
+      if (sub) sub.textContent = "Platform Belajar Mandiri 100% Gratis & Offline — SD, SMP, SMA, SNBT, SSCASN & 8 Kedinasan";
       return;
     }
     badge.textContent = `${school.icon} ${school.shortName}`;
     badge.style.background = school.accent;
     badge.style.color = "#fff";
+    if (sub) sub.textContent = `${school.fullName} — ${school.instansi} (${school.modeSubtitle})`;
   }
 
   function copyLinkBtn(path) {
@@ -35590,6 +36248,8 @@ Simpulan yang PASTI BENAR adalah...`,
             ${navItems.map(([k, lbl]) => `
               <button type="button" class="abb-ws-nav-btn ${sec === k ? "active" : ""}" style="${sec === k ? `background:${school.accent};color:#fff;border-color:${school.accent};` : ""}" onclick="AbbKedinasanUI.open('${school.slug}','${k}')">${lbl}</button>`).join("")}
             <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
+            <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/cheatsheet/${school.slug}')">📄 Cheat Sheet H-1</button>
+            <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/studio')">✍️ Tambah Soal</button>
             <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/kedinasan')">📊 Bandingkan 8 Kedinasan</button>
             <button type="button" class="abb-ws-nav-btn" onclick="app.navigateRoute('/cpns')">🛡️ Pindah ke CPNS</button>
           </aside>
@@ -35872,6 +36532,693 @@ Simpulan yang PASTI BENAR adalah...`,
   if (typeof document !== "undefined") {
     const boot = () => {
       try { global.AbbKedinasanUI.renderHomeKedinasanGrid(); } catch (_) {}
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ABB — Aplikasi Belajar Bersama v21.0 | by Reynaldi Julian | src/js/44-universal-question-studio.js */
+/* ============================================================================
+   UNIVERSAL QUESTION STUDIO (INPUT SATUAN + IMPOR MASSAL + KELOLA & EKSPOR)
+   - Mendukung SEMUA 14 Target Mode:
+     SD (K1–6), SMP (K7–9), SMA (K10–12), SNBT, CPNS, PPPK, STAN,
+     IPDN, Polstat STIS, STMKG, Poltek SSN, STIN, SIPENCATAR Kemenhub, Poltekpin
+   - Parser teks OCR 4 Opsi (A–D) & 5 Opsi (A–E), JSON Array, & .abbpack.json
+   - Quality Gate SE Kepala BKN No. 08/2023 (anti-rujukan huruf opsi A–E)
+   - Penyimpanan terpusat localStorage: abb_custom_questions_v21 (+ migrasi v15)
+   ============================================================================ */
+(function initUniversalQuestionStudio(global) {
+  "use strict";
+
+  const LS_KEY = "abb_custom_questions_v21";
+  const LEGACY_KEYS = { STAN: "custom_questions_stan", SNBT: "custom_questions_snbt" };
+  const BAD_LETTER_RX = /\b(?:[Oo]psi\s+[A-E]|[Pp]ilihan\s+[A-E]|[Jj]awaban\s+[A-E])\b/;
+
+  const TARGET_MODES = [
+    { key: "SD", group: "Sekolah", label: "🎒 SD (Kelas 1–6)", grades: [1, 2, 3, 4, 5, 6], optCount: 4, subjects: ["Matematika", "Bahasa Indonesia", "IPAS", "Pendidikan Pancasila", "Bahasa Inggris", "PJOK", "Seni Budaya"] },
+    { key: "SMP", group: "Sekolah", label: "📗 SMP (Kelas 7–9)", grades: [7, 8, 9], optCount: 4, subjects: ["Matematika", "IPA", "Bahasa Indonesia", "Bahasa Inggris", "IPS", "Pendidikan Pancasila", "Informatika"] },
+    { key: "SMA", group: "Sekolah", label: "🎓 SMA (Kelas 10–12)", grades: [10, 11, 12], optCount: 5, subjects: ["Matematika", "Fisika", "Kimia", "Biologi", "Ekonomi", "Sejarah", "Geografi", "Sosiologi", "Bahasa Indonesia", "Bahasa Inggris", "Pendidikan Pancasila", "Informatika"] },
+    { key: "SNBT", group: "PTN", label: "🎯 UTBK-SNBT (7 Subtes)", grades: [], optCount: 5, subjects: ["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"] },
+    { key: "CPNS", group: "SSCASN", label: "🛡️ SSCASN CPNS 2026", grades: [], optCount: 5, subjects: ["TWK", "TIU", "TKP", "BARU_2026"] },
+    { key: "PPPK", group: "SSCASN", label: "🤝 SSCASN PPPK 2026", grades: [], optCount: 4, subjects: ["Integritas", "Kerja Sama", "Komunikasi", "Orientasi pada Hasil", "Pelayanan Publik", "Pengembangan Diri", "Mengelola Perubahan", "Pengambilan Keputusan", "Perekat Bangsa (Soskul)", "Wawancara"] },
+    { key: "STAN", group: "Kedinasan", label: "🏛️ SPMB PKN STAN", grades: [], optCount: 5, subjects: ["TWK", "TIU", "TKP", "TPA", "TBI"] },
+    { key: "KED_IPDN", group: "Kedinasan", label: "🎖️ SPCP IPDN", slug: "ipdn", grades: [], optCount: 4, subjects: ["KPAM", "PEMDA", "DESA", "TWK", "TIU", "TKP"] },
+    { key: "KED_STIS", group: "Kedinasan", label: "📊 SPMB Polstat STIS", slug: "stis", grades: [], optCount: 4, subjects: ["MAT_STIS", "STAT", "SSN", "TWK", "TIU", "TKP"] },
+    { key: "KED_STMKG", group: "Kedinasan", label: "🌦️ PTB STMKG", slug: "stmkg", grades: [], optCount: 4, subjects: ["FIS_MKG", "MAT_MKG", "ENG_MKG", "MKG", "TWK", "TIU", "TKP"] },
+    { key: "KED_SSN", group: "Kedinasan", label: "🔐 SPMB Poltek SSN", slug: "ssn", grades: [], optCount: 4, subjects: ["DISK", "KRIPTO", "SIBER", "TWK", "TIU", "TKP"] },
+    { key: "KED_STIN", group: "Kedinasan", label: "🕵️ PTB STIN", slug: "stin", grades: [], optCount: 4, subjects: ["INTEL", "MI", "GEO", "TWK", "TIU", "TKP"] },
+    { key: "KED_KEMENHUB", group: "Kedinasan", label: "✈️ SIPENCATAR Kemenhub", slug: "kemenhub", grades: [], optCount: 4, subjects: ["DARAT", "LAUT", "UDARA", "KA", "TWK", "TIU", "TKP"] },
+    { key: "KED_POLTEKPIN", group: "Kedinasan", label: "⚖️ SPMB Poltekpin", slug: "poltekpin", grades: [], optCount: 4, subjects: ["PAS", "IMIG", "HKM", "TWK", "TIU", "TKP"] }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function getMeta(modeKey) {
+    return TARGET_MODES.find(m => m.key === modeKey) || TARGET_MODES[4];
+  }
+
+  function loadStore() {
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (_) { data = {}; }
+    if (typeof data !== "object" || Array.isArray(data)) data = {};
+    // One-time migration from legacy custom_questions_stan / custom_questions_snbt
+    let migrated = false;
+    Object.keys(LEGACY_KEYS).forEach(mKey => {
+      try {
+        const raw = localStorage.getItem(LEGACY_KEYS[mKey]);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length) {
+            data[mKey] = Array.isArray(data[mKey]) ? data[mKey] : [];
+            const seen = new Set(data[mKey].map(q => q.id));
+            arr.forEach(q => {
+              if (q && q.id && !seen.has(q.id)) {
+                data[mKey].push(q);
+                seen.add(q.id);
+              }
+            });
+            migrated = true;
+          }
+          localStorage.removeItem(LEGACY_KEYS[mKey]);
+        }
+      } catch (_) {}
+    });
+    if (migrated) saveStore(data);
+    return data;
+  }
+
+  function saveStore(data) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (_) {}
+  }
+
+  function normalizeQuestion(raw, modeKey, defGrade, defSubtes) {
+    const meta = getMeta(modeKey);
+    const opsi = (Array.isArray(raw.opsi) ? raw.opsi : []).map(o => String(o || "").trim()).filter(Boolean);
+    if (!raw.soal || opsi.length < 4) return null;
+    const subtes = String(raw.subtes || raw.mapel || defSubtes || meta.subjects[0] || "UMUM").trim();
+    const isScored = (modeKey === "PPPK") || (subtes.toUpperCase() === "TKP");
+    const kunciNum = Number.isInteger(raw.kunci) ? Math.min(opsi.length - 1, Math.max(0, raw.kunci)) : 0;
+    let skorOpsi = null;
+    if (Array.isArray(raw.skorOpsi) && raw.skorOpsi.length === opsi.length) {
+      skorOpsi = raw.skorOpsi.map(n => Number(n) || 1);
+    } else if (Array.isArray(raw.skor) && raw.skor.length === opsi.length) {
+      skorOpsi = raw.skor.map(n => Number(n) || 1);
+    } else if (isScored) {
+      const top = modeKey === "PPPK" ? 4 : 5;
+      skorOpsi = opsi.map((_, i) => i === kunciNum ? top : Math.max(1, top - 1 - (i % Math.max(1, top - 1))));
+    }
+    const id = raw.id || `USR-${modeKey}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+    const kelas = meta.grades.length ? (Number(raw.kelas) || Number(defGrade) || meta.grades[0]) : 0;
+    const bahas = String(raw.pembahasan || raw.bahas || "Pembahasan berdasarkan catatan pribadi pengguna.").trim();
+    const out = {
+      id,
+      userCustom: true,
+      targetMode: modeKey,
+      kelas: kelas || undefined,
+      subtes,
+      mapel: subtes,
+      dim: modeKey === "PPPK" ? subtes : undefined,
+      topik: String(raw.topik || raw.materi || "Soal Buatan Pengguna").trim(),
+      materi: String(raw.materi || raw.topik || "Soal Buatan Pengguna").trim(),
+      kesulitan: String(raw.kesulitan || raw.difficulty || "Sedang"),
+      difficulty: String(raw.difficulty || raw.kesulitan || "sedang").toLowerCase(),
+      soal: String(raw.soal).trim(),
+      opsi: opsi.slice(0, 5),
+      kunci: kunciNum,
+      tips: String(raw.tips || "Cermati kalimat inti soal dan eliminasi pengecoh paling tidak relevan.").trim(),
+      pembahasan: bahas,
+      bahas,
+      sumberReferensi: String(raw.sumberReferensi || raw.sumber || "Bank Soal Pribadi Pengguna (ABB Studio)").trim(),
+      sumber: String(raw.sumber || raw.sumberReferensi || "Bank Soal Pribadi Pengguna (ABB Studio)").trim(),
+      tracks: [modeKey]
+    };
+    if (skorOpsi) {
+      out.skorOpsi = skorOpsi;
+      if (modeKey === "PPPK") out.skor = skorOpsi;
+      const maxPts = Math.max(...skorOpsi);
+      out.kunci = skorOpsi.indexOf(maxPts);
+    }
+    return out;
+  }
+
+  function validateQualityGate(q) {
+    const warnings = [];
+    if (!q || !q.soal) return ["Narasi soal kosong"];
+    if (!Array.isArray(q.opsi) || q.opsi.length < 4) warnings.push("Opsi minimal 4 pilihan (A–D)");
+    if (BAD_LETTER_RX.test(q.pembahasan || "")) warnings.push("Pembahasan menyebut huruf opsi (Opsi/Pilihan/Jawaban A–E) — kurang tahan acak (SE BKN 08/2023)");
+    if (String(q.pembahasan || "").length < 15) warnings.push("Pembahasan terlalu singkat (< 15 karakter)");
+    return warnings;
+  }
+
+  function parseBulkText(rawText, modeKey, defGrade, defSubtes) {
+    const trimmed = String(rawText || "").trim();
+    if (!trimmed) return { items: [], warnings: [], error: "Teks/file masih kosong." };
+    const items = [];
+    const warnings = [];
+
+    // 1. JSON Array or .abbpack.json object
+    if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.questions) ? parsed.questions : []);
+        const effMode = (!Array.isArray(parsed) && parsed.targetMode && TARGET_MODES.some(m => m.key === parsed.targetMode)) ? parsed.targetMode : modeKey;
+        arr.forEach((r, idx) => {
+          const nq = normalizeQuestion(r, effMode, defGrade, defSubtes);
+          if (nq) {
+            items.push(nq);
+            const ws = validateQualityGate(nq);
+            ws.forEach(w => warnings.push(`Soal #${idx + 1}: ${w}`));
+          } else {
+            warnings.push(`Soal #${idx + 1}: gagal diparsing (minimal butuh 'soal' & 4 'opsi').`);
+          }
+        });
+        return { items, warnings, modeUsed: effMode };
+      } catch (e) {
+        return { items: [], warnings: [], error: "Format JSON tidak valid: " + e.message };
+      }
+    }
+
+    // 2. Numbered text blocks (supports BOTH 4 options A–D AND 5 options A–E!)
+    const blocks = trimmed.split(/(?:^|\n)\s*\d+[\.\)]\s+/).map(b => b.trim()).filter(Boolean);
+    const letterMap = { A: 0, B: 1, C: 2, D: 3, E: 4 };
+    blocks.forEach((blk, idx) => {
+      const m5 = blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?:\n\s*E[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|Tips|Pembahasan|Subtes|Topik)\s*:|$)/i);
+      const m4 = !m5 ? blk.match(/(?:^|\n)\s*A[\.\)]\s+([\s\S]*?)(?:\n\s*B[\.\)]\s+)([\s\S]*?)(?:\n\s*C[\.\)]\s+)([\s\S]*?)(?:\n\s*D[\.\)]\s+)([\s\S]*?)(?=\n\s*(?:Kunci|Jawaban|Skor|Tips|Pembahasan|Subtes|Topik)\s*:|$)/i) : null;
+      const optMatch = m5 || m4;
+      if (!optMatch) {
+        if (blk.length > 10) warnings.push(`Blok #${idx + 1}: tidak ditemukan pola opsi A–D / A–E.`);
+        return;
+      }
+      const soalPart = blk.slice(0, optMatch.index).trim();
+      const opsi = m5
+        ? [optMatch[1], optMatch[2], optMatch[3], optMatch[4], optMatch[5]].map(s => s.trim())
+        : [optMatch[1], optMatch[2], optMatch[3], optMatch[4]].map(s => s.trim());
+      const kunciM = blk.match(/(?:Kunci|Jawaban)\s*:\s*([A-E])/i);
+      const skorM = blk.match(/Skor\s*:\s*([1-5](?:\s*,\s*[1-5]){3,4})/i);
+      const subM = blk.match(/Subtes\s*:\s*([^\n]+)/i);
+      const topM = blk.match(/Topik\s*:\s*([^\n]+)/i);
+      const tipM = blk.match(/Tips\s*:\s*([^\n]+)/i);
+      const pembM = blk.match(/Pembahasan\s*:\s*([\s\S]*?)(?=\n\s*(?:Subtes|Topik|Tips|Skor)\s*:|$)/i);
+      const kunci = kunciM ? (letterMap[kunciM[1].toUpperCase()] ?? 0) : 0;
+      const skorOpsi = skorM ? skorM[1].split(",").map(x => Number(x.trim())) : null;
+      const nq = normalizeQuestion({
+        soal: soalPart,
+        opsi,
+        kunci,
+        skorOpsi,
+        subtes: subM ? subM[1].trim() : defSubtes,
+        topik: topM ? topM[1].trim() : "Impor Massal Pengguna",
+        tips: tipM ? tipM[1].trim() : "",
+        pembahasan: pembM ? pembM[1].trim() : "Sesuai kunci jawaban hasil impor."
+      }, modeKey, defGrade, defSubtes);
+      if (nq) {
+        items.push(nq);
+        validateQualityGate(nq).forEach(w => warnings.push(`Soal #${items.length}: ${w}`));
+      }
+    });
+    return { items, warnings, modeUsed: modeKey };
+  }
+
+  // Inject stored user questions into all live global datasets & pools
+  function injectAllCustomQuestions() {
+    const store = loadStore();
+    const removeUser = (arr) => {
+      if (!Array.isArray(arr)) return;
+      for (let i = arr.length - 1; i >= 0; i--) {
+        if (arr[i] && arr[i].userCustom) arr.splice(i, 1);
+      }
+    };
+
+    // Clean previously injected userCustom items cleanly before re-injecting
+    if (typeof STATIC_QUESTIONS !== "undefined") removeUser(STATIC_QUESTIONS);
+    if (typeof SNBT_QUESTIONS !== "undefined") removeUser(SNBT_QUESTIONS);
+    if (typeof SD_DATA !== "undefined" && SD_DATA) {
+      for (let k = 1; k <= 6; k++) removeUser(SD_DATA["kelas" + k]);
+    }
+    if (global.ABB_SMPSMA_DATA) {
+      removeUser(global.ABB_SMPSMA_DATA.SMP_CURATED_QUESTIONS);
+      removeUser(global.ABB_SMPSMA_DATA.SMA_CURATED_QUESTIONS);
+    }
+    if (global.AbbExpansionSuites) removeUser(global.AbbExpansionSuites.PPPK_QUESTIONS);
+    if (global.KEDINASAN_QUESTIONS_BY_SLUG) {
+      Object.keys(global.KEDINASAN_QUESTIONS_BY_SLUG).forEach(sl => removeUser(global.KEDINASAN_QUESTIONS_BY_SLUG[sl]));
+    }
+
+    // Re-inject per target mode
+    Object.keys(store).forEach(modeKey => {
+      const list = Array.isArray(store[modeKey]) ? store[modeKey] : [];
+      const meta = getMeta(modeKey);
+      list.forEach(q => {
+        if (!q || !q.soal) return;
+        const item = Object.assign({}, q, { userCustom: true, targetMode: modeKey });
+        if (modeKey === "SD" && typeof SD_DATA !== "undefined") {
+          const k = Number(item.kelas) || 1;
+          SD_DATA["kelas" + k] = SD_DATA["kelas" + k] || [];
+          SD_DATA["kelas" + k].unshift(item);
+        } else if (modeKey === "SMP" && global.ABB_SMPSMA_DATA && Array.isArray(global.ABB_SMPSMA_DATA.SMP_CURATED_QUESTIONS)) {
+          global.ABB_SMPSMA_DATA.SMP_CURATED_QUESTIONS.unshift(item);
+        } else if (modeKey === "SMA" && global.ABB_SMPSMA_DATA && Array.isArray(global.ABB_SMPSMA_DATA.SMA_CURATED_QUESTIONS)) {
+          global.ABB_SMPSMA_DATA.SMA_CURATED_QUESTIONS.unshift(item);
+        } else if (modeKey === "SNBT" && typeof SNBT_QUESTIONS !== "undefined") {
+          SNBT_QUESTIONS.unshift(item);
+        } else if (modeKey === "PPPK" && global.AbbExpansionSuites && Array.isArray(global.AbbExpansionSuites.PPPK_QUESTIONS)) {
+          global.AbbExpansionSuites.PPPK_QUESTIONS.unshift(item);
+        } else if (modeKey === "CPNS" || modeKey === "STAN") {
+          if (typeof STATIC_QUESTIONS !== "undefined") STATIC_QUESTIONS.unshift(Object.assign({}, item, { tracks: [modeKey] }));
+        } else if (meta.slug && global.KEDINASAN_QUESTIONS_BY_SLUG && Array.isArray(global.KEDINASAN_QUESTIONS_BY_SLUG[meta.slug])) {
+          global.KEDINASAN_QUESTIONS_BY_SLUG[meta.slug].unshift(item);
+          if (typeof STATIC_QUESTIONS !== "undefined") STATIC_QUESTIONS.unshift(Object.assign({}, item, { tracks: [modeKey] }));
+        }
+      });
+    });
+
+    if (typeof app !== "undefined" && app && typeof app.initPools === "function") {
+      try { app.initPools(); } catch (_) {}
+      try { app.updateHomeCards(); } catch (_) {}
+    }
+  }
+
+  // UI State
+  const ui = {
+    tab: "single",
+    mode: "CPNS",
+    grade: 1,
+    subtes: "TWK",
+    optCount: 5,
+    manageFilter: "ALL",
+    manageQuery: ""
+  };
+
+  function getTotalCustomCount(store) {
+    const d = store || loadStore();
+    return Object.values(d).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
+  }
+
+  function renderModeOptions(selectedKey) {
+    const groups = ["SSCASN", "Kedinasan", "PTN", "Sekolah"];
+    return groups.map(g => {
+      const items = TARGET_MODES.filter(m => m.group === g);
+      return `<optgroup label="${g}">${items.map(m => `<option value="${m.key}" ${m.key === selectedKey ? "selected" : ""}>${esc(m.label)}</option>`).join("")}</optgroup>`;
+    }).join("");
+  }
+
+  function renderStudioWidget(hostId) {
+    const meta = getMeta(ui.mode);
+    const isScored = ui.mode === "PPPK" || ui.subtes === "TKP";
+    const store = loadStore();
+    const totCustom = getTotalCustomCount(store);
+    const effOptCount = ui.mode === "PPPK" ? 4 : (ui.optCount === 4 ? 4 : 5);
+    const letters = ["A", "B", "C", "D", "E"];
+    const pfx = hostId || "uqsMain";
+
+    let bodyHtml = "";
+    if (ui.tab === "single") {
+      bodyHtml = `
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div>
+            <label class="field-label">1. Target Mode (14 Jalur)</label>
+            <select id="${pfx}_mode" onchange="AbbQuestionStudio.setMode(this.value,'${pfx}')">${renderModeOptions(ui.mode)}</select>
+          </div>
+          <div style="${meta.grades.length ? "" : "opacity:0.45;"}">
+            <label class="field-label">2. Kelas ${meta.grades.length ? "" : "(Otomatis)"}</label>
+            <select id="${pfx}_grade" ${meta.grades.length ? "" : "disabled"} onchange="AbbQuestionStudio.setGrade(this.value)">
+              ${meta.grades.length ? meta.grades.map(k => `<option value="${k}" ${Number(ui.grade) === k ? "selected" : ""}>Kelas ${k}</option>`).join("") : `<option value="0">— Umum / Semua —</option>`}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">3. Subtes / Mapel</label>
+            <select id="${pfx}_subtes" onchange="AbbQuestionStudio.setSubtes(this.value,'${pfx}')">
+              ${meta.subjects.map(s => `<option value="${esc(s)}" ${ui.subtes === s ? "selected" : ""}>${esc(s)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">4. Kesulitan &amp; Opsi</label>
+            <div style="display:flex;gap:6px;">
+              <select id="${pfx}_diff" style="flex:1;"><option value="Mudah">Mudah</option><option value="Sedang" selected>Sedang</option><option value="Sulit">Sulit</option></select>
+              <select id="${pfx}_optCnt" style="width:92px;" onchange="AbbQuestionStudio.setOptCount(this.value,'${pfx}')">
+                <option value="4" ${effOptCount === 4 ? "selected" : ""}>4 Opsi</option>
+                <option value="5" ${effOptCount === 5 ? "selected" : ""}>5 Opsi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div><label class="field-label">Topik / Materi (opsional)</label><input type="text" id="${pfx}_topik" placeholder="Mis. UU 23/2014, Trigonometri, Matriks 3×3..." /></div>
+          <div><label class="field-label">Sumber / Referensi (opsional)</label><input type="text" id="${pfx}_sumber" placeholder="Mis. Catatan Mandiri / Buku Resmi / UU..." /></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label">Narasi Pertanyaan <span style="color:var(--danger);">*</span></label>
+          <textarea id="${pfx}_soal" rows="3" placeholder="Tulis pertanyaan lengkap di sini..."></textarea>
+        </div>
+        <div class="uqs-options-grid">
+          ${Array.from({ length: effOptCount }, (_, i) => `
+            <div class="uqs-opt-row">
+              <span class="uqs-opt-badge">${letters[i]}</span>
+              <input type="text" id="${pfx}_opt_${i}" placeholder="Isi pilihan jawaban ${letters[i]}..." style="flex:1;" />
+              ${isScored
+                ? `<select id="${pfx}_skor_${i}" style="width:74px;" title="Bobot skor opsi ${letters[i]}">${(ui.mode === "PPPK" ? [4, 3, 2, 1] : [5, 4, 3, 2, 1]).map((sc, si) => `<option value="${sc}" ${si === i ? "selected" : ""}>${sc} pt</option>`).join("")}</select>`
+                : `<label style="display:inline-flex;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;white-space:nowrap;cursor:pointer;"><input type="radio" name="${pfx}_kunci" value="${i}" ${i === 0 ? "checked" : ""} /> Kunci</label>`}
+            </div>`).join("")}
+        </div>
+        <div class="grid-2" style="margin:10px 0;">
+          <div>
+            <label class="field-label">Tips Cepat (opsional)</label>
+            <input type="text" id="${pfx}_tips" placeholder="Mis. Eliminasi opsi ekstrem terlebih dahulu..." />
+          </div>
+          <div>
+            <label class="field-label">Pembahasan (Tahan Acak A–E) <span style="color:var(--danger);">*</span></label>
+            <textarea id="${pfx}_bahas" rows="2" placeholder="Jelaskan alasan jawaban benar tanpa menulis 'Opsi A/B/C/D/E'..." oninput="AbbQuestionStudio.checkLiveWarning('${pfx}')"></textarea>
+            <div id="${pfx}_liveWarn" style="font-size:0.78rem;margin-top:3px;"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-success" onclick="AbbQuestionStudio.saveSingle('${pfx}')">➕ Simpan ke Bank Soal ${esc(meta.label.replace(/^[^\s]+\s/, ""))}</button>
+          <button type="button" class="btn btn-sm" onclick="AbbQuestionStudio.previewSingle('${pfx}')">👁️ Pratinjau Kartu</button>
+          <span id="${pfx}_status" style="font-size:0.85rem;font-weight:700;"></span>
+        </div>
+        <div id="${pfx}_preview" style="margin-top:10px;"></div>`;
+    } else if (ui.tab === "bulk") {
+      bodyHtml = `
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div>
+            <label class="field-label">1. Target Mode (14 Jalur)</label>
+            <select id="${pfx}_bmode" onchange="AbbQuestionStudio.setMode(this.value,'${pfx}')">${renderModeOptions(ui.mode)}</select>
+          </div>
+          <div style="${meta.grades.length ? "" : "opacity:0.45;"}">
+            <label class="field-label">2. Kelas Default</label>
+            <select id="${pfx}_bgrade" ${meta.grades.length ? "" : "disabled"} onchange="AbbQuestionStudio.setGrade(this.value)">
+              ${meta.grades.length ? meta.grades.map(k => `<option value="${k}" ${Number(ui.grade) === k ? "selected" : ""}>Kelas ${k}</option>`).join("") : `<option value="0">— Umum —</option>`}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">3. Subtes / Mapel Default</label>
+            <select id="${pfx}_bsubtes" onchange="AbbQuestionStudio.setSubtes(this.value,'${pfx}')">
+              ${meta.subjects.map(s => `<option value="${esc(s)}" ${ui.subtes === s ? "selected" : ""}>${esc(s)}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <input type="file" id="${pfx}_file" accept=".txt,.json" onchange="AbbQuestionStudio.handleFile(event,'${pfx}')" style="font-size:0.84rem;" />
+          <button type="button" class="btn btn-sm" onclick="AbbQuestionStudio.fillSample('${pfx}','txt')">📋 Contoh Teks (4/5 Opsi)</button>
+          <button type="button" class="btn btn-sm" onclick="AbbQuestionStudio.fillSample('${pfx}','json')">📋 Contoh .abbpack.json</button>
+        </div>
+        <textarea id="${pfx}_bulkText" rows="8" style="font-family:monospace;font-size:0.82rem;" placeholder="Tempel soal bernomor (4 opsi A–D atau 5 opsi A–E) atau JSON Array / .abbpack.json di sini..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="AbbQuestionStudio.validateBulk('${pfx}')">🛡️ Uji Quality Gate (SE BKN 08/2023)</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="AbbQuestionStudio.importBulk('${pfx}')">📥 Impor Massal ke Bank Soal</button>
+          <span id="${pfx}_bstatus" style="font-size:0.84rem;font-weight:700;"></span>
+        </div>
+        <div id="${pfx}_bresult" style="margin-top:10px;"></div>`;
+    } else {
+      const counts = TARGET_MODES.map(m => ({ ...m, cnt: (store[m.key] || []).length })).filter(x => x.cnt > 0);
+      const rows = [];
+      Object.keys(store).forEach(mk => {
+        if (ui.manageFilter !== "ALL" && mk !== ui.manageFilter) return;
+        (store[mk] || []).forEach((q, idx) => {
+          if (ui.manageQuery && !(q.soal + " " + q.subtes + " " + (q.topik || "")).toLowerCase().includes(ui.manageQuery.toLowerCase())) return;
+          rows.push({ modeKey: mk, idx, q });
+        });
+      });
+      bodyHtml = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select style="width:auto;" onchange="AbbQuestionStudio.setManageFilter(this.value,'${pfx}')">
+              <option value="ALL">Semua Jalur (${totCustom})</option>
+              ${TARGET_MODES.map(m => `<option value="${m.key}" ${ui.manageFilter === m.key ? "selected" : ""}>${esc(m.label)} (${(store[m.key] || []).length})</option>`).join("")}
+            </select>
+            <input type="search" style="width:220px;" placeholder="🔍 Cari soal kustom..." value="${esc(ui.manageQuery)}" oninput="AbbQuestionStudio.setManageQuery(this.value,'${pfx}')" />
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="AbbQuestionStudio.exportPack('${ui.manageFilter}')">📤 Ekspor .abbpack.json</button>
+            ${ui.manageFilter !== "ALL" ? `<button type="button" class="btn btn-danger btn-sm" onclick="AbbQuestionStudio.clearMode('${ui.manageFilter}','${pfx}')">🗑️ Hapus Jalur Ini</button>` : ""}
+          </div>
+        </div>
+        ${counts.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">${counts.map(c => `<span class="badge" style="background:var(--surface-alt);border:1px solid var(--border);">${esc(c.label)}: <strong>${c.cnt}</strong></span>`).join("")}</div>` : ""}
+        <div style="display:grid;gap:8px;">
+          ${rows.length ? rows.map(({ modeKey, q }) => `
+            <div class="abb-exp5-layer" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+              <div style="flex:1;min-width:220px;">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px;">
+                  <span class="badge" style="background:#dbeafe;color:#1e3a8a;">${esc(modeKey)}</span>
+                  <span class="badge">${esc(q.subtes || "")}${q.kelas ? " • K" + q.kelas : ""}</span>
+                </div>
+                <div style="font-size:0.88rem;font-weight:700;">${esc(q.soal)}</div>
+                <div style="font-size:0.79rem;color:var(--text-muted);margin-top:3px;">${(q.opsi || []).length} opsi • Kunci: ${letters[q.kunci] || "A"} • ${esc(String(q.pembahasan || "").slice(0, 90))}</div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="AbbQuestionStudio.deleteOne('${modeKey}','${esc(q.id)}','${pfx}')">🗑️</button>
+            </div>`).join("") : `<div class="stat-box">Belum ada soal buatan sendiri di filter ini. Tambahkan lewat tab <strong>✍️ Input Soal Satuan</strong> atau <strong>📥 Impor Massal</strong>!</div>`}
+        </div>`;
+    }
+
+    return `
+      <div class="uqs-shell" data-uqs-host="${pfx}">
+        <div class="subnav-pills" style="margin-bottom:12px;">
+          <button type="button" class="subnav-pill ${ui.tab === "single" ? "active" : ""}" onclick="AbbQuestionStudio.setTab('single','${pfx}')">✍️ Input Soal Satuan</button>
+          <button type="button" class="subnav-pill ${ui.tab === "bulk" ? "active" : ""}" onclick="AbbQuestionStudio.setTab('bulk','${pfx}')">📥 Impor Massal (.txt / .json)</button>
+          <button type="button" class="subnav-pill ${ui.tab === "manage" ? "active" : ""}" onclick="AbbQuestionStudio.setTab('manage','${pfx}')">📂 Kelola &amp; Ekspor (${totCustom})</button>
+        </div>
+        ${bodyHtml}
+      </div>`;
+  }
+
+  function rerenderHost(pfx) {
+    const el = document.querySelector(`[data-uqs-host="${pfx}"]`);
+    if (el && el.parentElement) {
+      el.parentElement.innerHTML = renderStudioWidget(pfx);
+    }
+    const settingsHost = document.getElementById("settingsUqsMount");
+    if (settingsHost && pfx !== "settingsUqs") {
+      settingsHost.innerHTML = renderStudioWidget("settingsUqs");
+    }
+  }
+
+  function collectSingle(pfx) {
+    const meta = getMeta(ui.mode);
+    const effOptCount = ui.mode === "PPPK" ? 4 : (ui.optCount === 4 ? 4 : 5);
+    const soal = document.getElementById(`${pfx}_soal`)?.value || "";
+    const opsi = Array.from({ length: effOptCount }, (_, i) => (document.getElementById(`${pfx}_opt_${i}`)?.value || "").trim());
+    const isScored = ui.mode === "PPPK" || ui.subtes === "TKP";
+    let kunci = 0;
+    let skorOpsi = null;
+    if (isScored) {
+      skorOpsi = Array.from({ length: effOptCount }, (_, i) => Number(document.getElementById(`${pfx}_skor_${i}`)?.value) || 1);
+      kunci = skorOpsi.indexOf(Math.max(...skorOpsi));
+    } else {
+      const checked = document.querySelector(`input[name="${pfx}_kunci"]:checked`);
+      kunci = checked ? Number(checked.value) : 0;
+    }
+    return {
+      soal,
+      opsi,
+      kunci,
+      skorOpsi,
+      subtes: ui.subtes || meta.subjects[0],
+      kelas: meta.grades.length ? (Number(document.getElementById(`${pfx}_grade`)?.value) || meta.grades[0]) : 0,
+      topik: document.getElementById(`${pfx}_topik`)?.value || "",
+      kesulitan: document.getElementById(`${pfx}_diff`)?.value || "Sedang",
+      tips: document.getElementById(`${pfx}_tips`)?.value || "",
+      pembahasan: document.getElementById(`${pfx}_bahas`)?.value || "",
+      sumberReferensi: document.getElementById(`${pfx}_sumber`)?.value || ""
+    };
+  }
+
+  global.AbbQuestionStudio = {
+    LS_KEY,
+    TARGET_MODES,
+    loadStore,
+    saveStore,
+    parseBulkText,
+    validateQualityGate,
+    injectAllCustomQuestions,
+    renderStudioHtml() {
+      return `
+        <h2 style="margin-top:0;">🎨 ABB Universal Question Studio — Tambah &amp; Impor Soal (14 Jalur)</h2>
+        <p style="font-size:0.87rem;color:var(--text-muted);margin-top:0;">Tambahkan soal <strong>satuan</strong> maupun <strong>massal</strong> (<code>.txt</code> 4/5 opsi, <code>.json</code>, <code>.abbpack.json</code>) ke <strong>SD, SMP, SMA, SNBT, CPNS, PPPK, dan seluruh 8 Sekolah Kedinasan</strong>. Tersimpan permanen di browser &amp; ikut Backup/Restore.</p>
+        <div id="studioUqsMount">${renderStudioWidget("studioUqs")}</div>`;
+    },
+    mountSettingsWidget() {
+      const host = document.getElementById("settingsUqsMount");
+      if (host) host.innerHTML = renderStudioWidget("settingsUqs");
+    },
+    setTab(t, pfx) { ui.tab = t; rerenderHost(pfx); },
+    setMode(m, pfx) {
+      ui.mode = m;
+      const meta = getMeta(m);
+      ui.grade = meta.grades.length ? meta.grades[0] : 0;
+      ui.subtes = meta.subjects[0] || "UMUM";
+      ui.optCount = meta.optCount || 5;
+      rerenderHost(pfx);
+    },
+    setGrade(g) { ui.grade = Number(g) || 0; },
+    setSubtes(s, pfx) { ui.subtes = s; rerenderHost(pfx); },
+    setOptCount(c, pfx) { ui.optCount = Number(c) || 5; rerenderHost(pfx); },
+    setManageFilter(f, pfx) { ui.manageFilter = f; rerenderHost(pfx); },
+    setManageQuery(q, pfx) { ui.manageQuery = q; rerenderHost(pfx); },
+    checkLiveWarning(pfx) {
+      const val = document.getElementById(`${pfx}_bahas`)?.value || "";
+      const el = document.getElementById(`${pfx}_liveWarn`);
+      if (!el) return;
+      if (BAD_LETTER_RX.test(val)) {
+        el.innerHTML = `<span style="color:var(--warning);font-weight:700;">⚠️ Quality Gate: hindari menyebut huruf opsi (A–E) agar pembahasan tetap akurat saat opsi diacak.</span>`;
+      } else {
+        el.innerHTML = val.length >= 15 ? `<span style="color:var(--success);font-weight:600;">✅ Aman diacak (SE BKN 08/2023).</span>` : "";
+      }
+    },
+    previewSingle(pfx) {
+      const raw = collectSingle(pfx);
+      const out = document.getElementById(`${pfx}_preview`);
+      if (!out) return;
+      const letters = ["A", "B", "C", "D", "E"];
+      out.innerHTML = `
+        <div class="abb-exp5-layer" style="border-left:4px solid var(--primary);">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:4px;">PRATINJAU • ${esc(ui.mode)} • ${esc(raw.subtes)}${raw.kelas ? " • K" + raw.kelas : ""}</div>
+          <div style="font-weight:700;margin-bottom:6px;">${esc(raw.soal || "(Belum ada narasi soal)")}</div>
+          ${raw.opsi.map((o, i) => `<div style="font-size:0.84rem;padding:3px 0;${i === raw.kunci ? "color:var(--success);font-weight:700;" : ""}">${letters[i]}. ${esc(o || "—")} ${raw.skorOpsi ? `(${raw.skorOpsi[i]} pt)` : (i === raw.kunci ? "✅" : "")}</div>`).join("")}
+          <div style="font-size:0.82rem;margin-top:6px;color:var(--text-muted);"><strong>Pembahasan:</strong> ${esc(raw.pembahasan || "—")}</div>
+        </div>`;
+    },
+    saveSingle(pfx) {
+      const st = document.getElementById(`${pfx}_status`);
+      const raw = collectSingle(pfx);
+      const nq = normalizeQuestion(raw, ui.mode, ui.grade, ui.subtes);
+      if (!nq || raw.opsi.some(o => !o)) {
+        if (st) { st.style.color = "var(--danger)"; st.textContent = "❌ Lengkapi narasi soal & seluruh pilihan jawaban."; }
+        return;
+      }
+      const store = loadStore();
+      store[ui.mode] = Array.isArray(store[ui.mode]) ? store[ui.mode] : [];
+      store[ui.mode].unshift(nq);
+      saveStore(store);
+      injectAllCustomQuestions();
+      const warns = validateQualityGate(nq);
+      if (st) {
+        st.style.color = warns.length ? "var(--warning)" : "var(--success)";
+        st.textContent = warns.length
+          ? `✅ Tersimpan ke ${ui.mode}! (Catatan: ${warns[0]})`
+          : `✅ Soal berhasil ditambahkan ke ${ui.mode} (${nq.subtes}) & langsung aktif!`;
+      }
+      if (typeof app !== "undefined" && app.showToast) app.showToast(`➕ Soal baru masuk ke ${ui.mode}!`);
+      ["soal", "topik", "tips", "bahas", "sumber"].forEach(id => { const el = document.getElementById(`${pfx}_${id}`); if (el) el.value = ""; });
+      for (let i = 0; i < 5; i++) { const el = document.getElementById(`${pfx}_opt_${i}`); if (el) el.value = ""; }
+    },
+    handleFile(event, pfx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const ta = document.getElementById(`${pfx}_bulkText`);
+        if (ta) ta.value = e.target.result || "";
+      };
+      reader.readAsText(file, "utf-8");
+    },
+    fillSample(pfx, kind) {
+      const ta = document.getElementById(`${pfx}_bulkText`);
+      if (!ta) return;
+      if (kind === "json") {
+        ta.value = JSON.stringify({
+          packName: `Paket Latihan ${ui.mode}`,
+          targetMode: ui.mode,
+          questions: [{
+            subtes: ui.subtes,
+            kelas: ui.grade || undefined,
+            topik: "Contoh Paket ABB",
+            soal: "Ibu kota Provinsi Jawa Barat tempat kampus utama IPDN berada adalah...",
+            opsi: ["Bandung / Sumedang (Jatinangor)", "Semarang", "Surabaya", "Medan"],
+            kunci: 0,
+            pembahasan: "Kampus pusat IPDN berlokasi di Jatinangor, Kabupaten Sumedang, Jawa Barat."
+          }]
+        }, null, 2);
+      } else {
+        ta.value = `1. Jika 2x + 3 = 11, maka nilai x adalah...\nA. 2\nB. 3\nC. 4\nD. 5\nKunci: C\nPembahasan: Kurangkan 3 lalu bagi 2 sehingga x = 4.\n\n2. Asas APBN yang mewajibkan anggaran disajikan secara bruto tanpa pengurangan langsung adalah...\nA. Tahunan\nB. Universalitas\nC. Kesatuan\nD. Spesialitas\nE. Desentralisasi\nKunci: B\nPembahasan: Asas universalitas mewajibkan penerimaan dan pengeluaran disajikan secara utuh (bruto).`;
+      }
+    },
+    validateBulk(pfx) {
+      const raw = document.getElementById(`${pfx}_bulkText`)?.value || "";
+      const out = document.getElementById(`${pfx}_bresult`);
+      const res = parseBulkText(raw, ui.mode, ui.grade, ui.subtes);
+      if (res.error) {
+        if (out) out.innerHTML = `<div class="stat-box" style="border-left:4px solid var(--danger);">❌ ${esc(res.error)}</div>`;
+        return;
+      }
+      if (out) {
+        out.innerHTML = `<div class="stat-box" style="border-left:4px solid ${res.warnings.length ? "#d97706" : "#16a34a"};">
+          <strong>${res.items.length} soal valid terdeteksi</strong> (target: <code>${esc(res.modeUsed)}</code>).
+          ${res.warnings.length ? `<ul style="margin:6px 0 0 18px;font-size:0.82rem;color:var(--warning);">${res.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : `<div style="font-size:0.83rem;color:var(--success);margin-top:4px;">✅ Seluruh soal lolos Quality Gate SE Kepala BKN 08/2023!</div>`}
+        </div>`;
+      }
+    },
+    importBulk(pfx) {
+      const raw = document.getElementById(`${pfx}_bulkText`)?.value || "";
+      const st = document.getElementById(`${pfx}_bstatus`);
+      const res = parseBulkText(raw, ui.mode, ui.grade, ui.subtes);
+      if (res.error || !res.items.length) {
+        if (st) { st.style.color = "var(--danger)"; st.textContent = `❌ ${res.error || "Tidak ada soal valid terdeteksi."}`; }
+        return;
+      }
+      const modeTarget = res.modeUsed || ui.mode;
+      const store = loadStore();
+      store[modeTarget] = Array.isArray(store[modeTarget]) ? store[modeTarget] : [];
+      store[modeTarget] = [...res.items, ...store[modeTarget]];
+      saveStore(store);
+      injectAllCustomQuestions();
+      if (st) { st.style.color = "var(--success)"; st.textContent = `✅ Berhasil mengimpor ${res.items.length} soal ke ${modeTarget}!`; }
+      if (typeof app !== "undefined" && app.showToast) app.showToast(`📥 ${res.items.length} soal ditambahkan ke ${modeTarget}!`);
+    },
+    deleteOne(modeKey, id, pfx) {
+      const store = loadStore();
+      if (!Array.isArray(store[modeKey])) return;
+      store[modeKey] = store[modeKey].filter(q => q.id !== id);
+      if (!store[modeKey].length) delete store[modeKey];
+      saveStore(store);
+      injectAllCustomQuestions();
+      rerenderHost(pfx);
+    },
+    clearMode(modeKey, pfx) {
+      if (!confirm(`Hapus seluruh soal buatan sendiri pada jalur ${modeKey}?`)) return;
+      const store = loadStore();
+      delete store[modeKey];
+      saveStore(store);
+      injectAllCustomQuestions();
+      rerenderHost(pfx);
+    },
+    exportPack(filterMode) {
+      const store = loadStore();
+      const questions = [];
+      Object.keys(store).forEach(mk => {
+        if (filterMode && filterMode !== "ALL" && mk !== filterMode) return;
+        (store[mk] || []).forEach(q => questions.push(q));
+      });
+      if (!questions.length) {
+        if (typeof app !== "undefined" && app.showToast) app.showToast("⚠️ Belum ada soal kustom untuk diekspor.");
+        return;
+      }
+      const payload = {
+        app: "ABB — Aplikasi Belajar Bersama",
+        packName: filterMode && filterMode !== "ALL" ? `ABB Pack ${filterMode}` : "ABB Full Custom Pack",
+        targetMode: filterMode && filterMode !== "ALL" ? filterMode : undefined,
+        exportedAt: new Date().toISOString(),
+        questions
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `abb-custom-${(filterMode || "all").toLowerCase()}.abbpack.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  };
+
+  // Boot: inject existing custom questions & mount inside Pengaturan when DOM ready
+  if (typeof document !== "undefined") {
+    const boot = () => {
+      try { injectAllCustomQuestions(); } catch (_) {}
+      try { global.AbbQuestionStudio.mountSettingsWidget(); } catch (_) {}
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();

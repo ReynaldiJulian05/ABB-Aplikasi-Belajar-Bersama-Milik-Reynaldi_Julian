@@ -625,29 +625,45 @@ const KidsVisualEngine = {
 
     switchTab(tabId) {
       AbbTTS.stop();
+      const kedSchool = (typeof window !== "undefined" && window.getKedinasanSchoolByModeKey && this.activeMode !== "STAN")
+        ? window.getKedinasanSchoolByModeKey(this.activeMode)
+        : null;
+      if (tabId === "materi" && kedSchool && typeof window !== "undefined" && window.AbbKedinasanUI) {
+        window.AbbKedinasanUI.open(kedSchool.slug, "materi");
+        return;
+      }
       _v11SwitchTab(tabId);
-      if (tabId === "referensi") this.renderReferences(this.activeRefFilter || "ALL");
+      if (tabId === "referensi") {
+        const refFilter = kedSchool ? "KEDINASAN" : (this.activeRefFilter || "ALL");
+        this.renderReferences(refFilter);
+      }
       if (tabId === "pengaturan") this.renderSdSettingsStorage();
       const tabNames = {
         belajar: "💡 Mode Belajar",
         materi: "📚 Perpustakaan Materi & LKS",
         tryout: "⏱️ Mode Try-Out",
         analitik: "📊 Analitik & Buku Salah",
-        referensi: "📖 Daftar Pustaka IEEE (360)",
+        referensi: "📖 Daftar Pustaka IEEE (596)",
         pengaturan: "⚙️ Pengaturan & Profil"
       };
-      const modeLbl = this.activeMode === "SNBT"
-        ? "🎓 Mode UTBK-SNBT"
-        : this.activeMode === "CPNS"
-          ? "🛡️ Mode SSCASN CPNS"
-          : this.activeMode === "PPPK"
-            ? "🤝 Mode SSCASN PPPK"
-            : "🏛️ Mode SPMB PKN STAN";
+      const modeLbl = kedSchool
+        ? `${kedSchool.icon} ${kedSchool.modeTitle}`
+        : this.activeMode === "SNBT"
+          ? "🎓 Mode UTBK-SNBT"
+          : this.activeMode === "CPNS"
+            ? "🛡️ Mode SSCASN CPNS"
+            : this.activeMode === "PPPK"
+              ? "🤝 Mode SSCASN PPPK"
+              : "🏛️ Mode SPMB PKN STAN";
       const backBtn = document.getElementById("wsBackToDashBtn");
       if (backBtn) {
-        const showDash = (this.activeMode === "CPNS" || this.activeMode === "STAN");
+        const showDash = (this.activeMode === "CPNS" || this.activeMode === "STAN" || !!kedSchool);
         backBtn.style.display = showDash ? "inline-flex" : "none";
-        backBtn.textContent = this.activeMode === "CPNS" ? "← Dashboard CPNS" : "← Dashboard STAN";
+        backBtn.textContent = kedSchool
+          ? `← Dashboard ${kedSchool.shortName}`
+          : this.activeMode === "CPNS"
+            ? "← Dashboard CPNS"
+            : "← Dashboard PKN STAN";
       }
       this.updateBreadcrumb([
         { label: "🏠 Beranda", action: "app.goHome()" },
@@ -1423,7 +1439,8 @@ const KidsVisualEngine = {
           platform_theme: localStorage.getItem("platform_theme") || "light",
           platform_font: localStorage.getItem("platform_font") || "16",
           rj_daily_goal: localStorage.getItem("rj_daily_goal") || "15",
-          rj_if_then_plan: localStorage.getItem("rj_if_then_plan") || ""
+          rj_if_then_plan: localStorage.getItem("rj_if_then_plan") || "",
+          abb_custom_questions_v21: JSON.parse(localStorage.getItem("abb_custom_questions_v21") || "{}")
         };
         for (let k = 1; k <= 6; k++) {
           const key = "progress_sd_k" + k;
@@ -1434,13 +1451,13 @@ const KidsVisualEngine = {
         const a = document.createElement("a");
         const d = new Date().toISOString().slice(0, 10);
         a.href = url;
-        a.download = "backup-abb-v12-reynaldi-" + d + ".json";
+        a.download = "backup-abb-v21-reynaldi-" + d + ".json";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         if (typeof SoundEffectEngine !== "undefined" && SoundEffectEngine.chime) SoundEffectEngine.chime();
-        this.showToast("⬇️ Backup v13 (STAN + SNBT + SD K1–K6) berhasil diunduh!");
+        this.showToast("⬇️ Backup v21 (Semua Mode + Bank Soal Kustom) berhasil diunduh!");
       } catch (err) {
         this.showToast("⚠️ Gagal membuat backup: " + err.message);
       }
@@ -1457,6 +1474,12 @@ const KidsVisualEngine = {
             const key = "progress_sd_k" + k;
             if (data[key] && typeof data[key] === "object") {
               localStorage.setItem(key, JSON.stringify(Object.assign(defaultSdProgress(), data[key])));
+            }
+          }
+          if (data.abb_custom_questions_v21 && typeof data.abb_custom_questions_v21 === "object") {
+            localStorage.setItem("abb_custom_questions_v21", JSON.stringify(data.abb_custom_questions_v21));
+            if (typeof AbbQuestionStudio !== "undefined" && AbbQuestionStudio.injectAllCustomQuestions) {
+              AbbQuestionStudio.injectAllCustomQuestions();
             }
           }
           this.updateSdHomeSummary();
