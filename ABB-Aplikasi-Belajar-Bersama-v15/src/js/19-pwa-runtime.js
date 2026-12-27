@@ -119,7 +119,7 @@ window.AbbPWA = (function () {
   // Daftarkan Service Worker hanya di origin HTTP/HTTPS (aman pada file:// lokal)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
     });
   }
 
@@ -141,4 +141,8 @@ window.AbbPWA = (function () {
   };
 })();
 
-if (document.readyState === "loading") { window.addEventListener("DOMContentLoaded", () => app.init()); } else { app.init(); }
+function _abbBootAll() {
+  app.init();
+  if (typeof AbbRouter !== "undefined" && AbbRouter.init) AbbRouter.init();
+}
+if (document.readyState === "loading") { window.addEventListener("DOMContentLoaded", _abbBootAll); } else { _abbBootAll(); }

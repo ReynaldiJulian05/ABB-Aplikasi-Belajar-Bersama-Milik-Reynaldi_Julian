@@ -10,20 +10,53 @@
   "use strict";
 
   const SKD_THRESHOLDS = {
+    /* Backward-compatible key (tested by abb-v16.test.js) */
     REGULER: {
-      label: "Reguler (Umum)",
+      label: "CPNS Umum / Reguler (KepmenPAN-RB 674/2026)",
       twk: 65, tiu: 80, tkp: 166,
       minTotal: 0,
       officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
     },
+    /* SSCASN CPNS — KepmenPAN-RB No. 674 Tahun 2026 */
+    CPNS_UMUM: {
+      label: "CPNS Umum (KepmenPAN-RB 674/2026)",
+      twk: 65, tiu: 80, tkp: 166,
+      minTotal: 0,
+      officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
+    },
+    CPNS_CUMLAUDE: {
+      label: "CPNS Cumlaude / Diaspora (KepmenPAN-RB 674/2026)",
+      twk: 0, tiu: 85, tkp: 0,
+      minTotal: 311,
+      officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
+    },
+    CPNS_DISABILITAS: {
+      label: "CPNS Disabilitas (KepmenPAN-RB 674/2026)",
+      twk: 0, tiu: 60, tkp: 0,
+      minTotal: 286,
+      officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
+    },
+    CPNS_PAPUA: {
+      label: "CPNS Putra/Putri Papua (KepmenPAN-RB 674/2026)",
+      twk: 0, tiu: 60, tkp: 0,
+      minTotal: 286,
+      officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
+    },
+    /* SPMB PKN STAN — KepmenPAN-RB No. 406 Tahun 2026 */
+    STAN_REGULER: {
+      label: "PKN STAN Reguler (KepmenPAN-RB 406/2026)",
+      twk: 65, tiu: 80, tkp: 156,
+      minTotal: 0,
+      officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
+    },
     PEMBIBITAN: {
-      label: "Pembibitan",
+      label: "PKN STAN Pembibitan (KepmenPAN-RB 406/2026)",
       twk: 65, tiu: 80, tkp: 156,
       minTotal: 0,
       officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
     },
     AFIRMASI: {
-      label: "Afirmasi",
+      label: "PKN STAN Afirmasi (KepmenPAN-RB 406/2026)",
       twk: 0, tiu: 55, tkp: 0,
       minTotal: 281,
       officialCounts: { TWK: 30, TIU: 35, TKP: 45 }
@@ -72,7 +105,8 @@
     const tkpPass = reqTkp === 0 ? true : tkp >= reqTkp;
     const totalPass = reqTotal === 0 ? true : total >= reqTotal;
 
-    const passed = trackKey === "AFIRMASI"
+    const isTotalPlusTiu = reqTotal > 0;
+    const passed = isTotalPlusTiu
       ? (totalPass && tiuPass)
       : (twkPass && tiuPass && tkpPass);
 

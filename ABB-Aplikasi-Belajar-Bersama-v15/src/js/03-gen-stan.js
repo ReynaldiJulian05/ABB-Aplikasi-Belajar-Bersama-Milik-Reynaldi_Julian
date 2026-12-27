@@ -129,21 +129,21 @@ class QuestionGenerator {
 
   static generateTwkBahasaNegara() {
     const bakuPairs = [
-      { baku: "risiko", salah: "resiko" },
-      { baku: "teknis", salah: "tehnis" },
-      { baku: "analisis", salah: "analisa" },
-      { baku: "praktik", salah: "praktek" },
-      { baku: "sistem", salah: "sistim" },
-      { baku: "kuitansi", salah: "kwitansi" },
-      { baku: "izin", salah: "ijin" },
-      { baku: "jadwal", salah: "jadual" },
-      { baku: "standar", salah: "standart" },
-      { baku: "antarkementerian", salah: "antar kementerian" },
-      { baku: "bertanggung jawab", salah: "bertanggungjawab" },
-      { baku: "objektif", salah: "obyektif" },
-      { baku: "kualitas", salah: "kwalitas" },
-      { baku: "hierarki", salah: "hirarki" },
-      { baku: "nasihat", salah: "nasehat" }
+      { baku: "risiko", salah: "resiko", kalBaku: "Tim manajemen telah memetakan risiko operasional proyek secara menyeluruh.", kalSalah: "Tim manajemen telah memetakan resiko operasional proyek secara menyeluruh." },
+      { baku: "teknis", salah: "tehnis", kalBaku: "Petunjuk teknis penyaluran anggaran telah diterbitkan pada awal tahun.", kalSalah: "Petunjuk tehnis penyaluran anggaran telah diterbitkan pada awal tahun." },
+      { baku: "analisis", salah: "analisa", kalBaku: "Laporan analisis kebijakan fiskal tersebut dipresentasikan di hadapan pimpinan.", kalSalah: "Laporan analisa kebijakan fiskal tersebut dipresentasikan di hadapan pimpinan." },
+      { baku: "praktik", salah: "praktek", kalBaku: "Seluruh unit pelayanan wajib menerapkan praktik tata kelola yang transparan.", kalSalah: "Seluruh unit pelayanan wajib menerapkan praktek tata kelola yang transparan." },
+      { baku: "sistem", salah: "sistim", kalBaku: "Integrasi sistem informasi kepegawaian mempercepat verifikasi layanan publik.", kalSalah: "Integrasi sistim informasi kepegawaian mempercepat verifikasi layanan publik." },
+      { baku: "kuitansi", salah: "kwitansi", kalBaku: "Bendahara memverifikasi kuitansi pembayaran barang sesuai bukti transaksi.", kalSalah: "Bendahara memverifikasi kwitansi pembayaran barang sesuai bukti transaksi." },
+      { baku: "izin", salah: "ijin", kalBaku: "Permohonan izin operasional diajukan secara daring melalui portal resmi.", kalSalah: "Permohonan ijin operasional diajukan secara daring melalui portal resmi." },
+      { baku: "jadwal", salah: "jadual", kalBaku: "Panitia mengumumkan jadwal pelaksanaan seleksi kompetensi secara terbuka.", kalSalah: "Panitia mengumumkan jadual pelaksanaan seleksi kompetensi secara terbuka." },
+      { baku: "standar", salah: "standart", kalBaku: "Setiap kantor pelayanan wajib mematuhi standar pelayanan minimal yang berlaku.", kalSalah: "Setiap kantor pelayanan wajib mematuhi standart pelayanan minimal yang berlaku." },
+      { baku: "antarkementerian", salah: "antar kementerian", kalBaku: "Rapat koordinasi antarkementerian menghasilkan kesepakatan sinkronisasi data nasional.", kalSalah: "Rapat koordinasi antar kementerian menghasilkan kesepakatan sinkronisasi data nasional." },
+      { baku: "bertanggung jawab", salah: "bertanggungjawab", kalBaku: "Pejabat pembuat komitmen bertanggung jawab atas ketepatan pelaksanaan kontrak.", kalSalah: "Pejabat pembuat komitmen bertanggungjawab atas ketepatan pelaksanaan kontrak." },
+      { baku: "objektif", salah: "obyektif", kalBaku: "Penilaian kinerja pegawai dilakukan secara objektif berdasarkan indikator terukur.", kalSalah: "Penilaian kinerja pegawai dilakukan secara obyektif berdasarkan indikator terukur." },
+      { baku: "kualitas", salah: "kwalitas", kalBaku: "Peningkatan kualitas pelayanan publik menjadi prioritas utama reformasi birokrasi.", kalSalah: "Peningkatan kwalitas pelayanan publik menjadi prioritas utama reformasi birokrasi." },
+      { baku: "hierarki", salah: "hirarki", kalBaku: "Penyusunan peraturan daerah wajib memperhatikan hierarki peraturan perundang-undangan.", kalSalah: "Penyusunan peraturan daerah wajib memperhatikan hirarki peraturan perundang-undangan." },
+      { baku: "nasihat", salah: "nasehat", kalBaku: "Atasan memberikan nasihat konstruktif terkait etika komunikasi pelayanan.", kalSalah: "Atasan memberikan nasehat konstruktif terkait etika komunikasi pelayanan." }
     ];
     const picked = this.shuffle(bakuPairs).slice(0, 5);
     const target = picked[0];
@@ -154,13 +154,23 @@ class QuestionGenerator {
       return {
         id: this.uid("GEN-TWK-BHS"),
         subtes: "TWK", aspek: "Bahasa Negara", topik: "Kata Baku Sesuai KBBI VI & EYD V (Generator)", kesulitan: "Mudah",
-        soal: `Manakah pasangan atau bentuk kata berikut yang seluruh penulisannya BAKU sesuai Kamus Besar Bahasa Indonesia (KBBI VI) dan EYD Edisi V?`,
+        tracks: ["CPNS", "STAN"],
+        docRefIds: ["DOC-EYD-V"],
+        ieeeRefNos: [219],
+        soal: "Manakah pasangan bentuk kata berikut yang seluruh penulisannya BAKU sesuai Kamus Besar Bahasa Indonesia (KBBI VI) dan EYD Edisi V?",
         opsi: [
           `${target.baku} dan ${wrongs[0].baku}`,
           `${target.salah} dan ${wrongs[0].baku}`,
           `${wrongs[1].salah} dan ${wrongs[2].baku}`,
           `${wrongs[2].baku} dan ${wrongs[3].salah}`,
           `${target.salah} dan ${wrongs[1].salah}`
+        ],
+        analisisOpsi: [
+          `BENAR — "${target.baku}" dan "${wrongs[0].baku}" seluruhnya baku sesuai KBBI VI & EYD V.`,
+          `Pengecoh — "${target.salah}" tidak baku (bentuk bakunya "${target.baku}").`,
+          `Pengecoh — "${wrongs[1].salah}" tidak baku (bentuk bakunya "${wrongs[1].baku}").`,
+          `Pengecoh — "${wrongs[3].salah}" tidak baku (bentuk bakunya "${wrongs[3].baku}").`,
+          `Pengecoh — "${target.salah}" dan "${wrongs[1].salah}" keduanya tidak baku.`
         ],
         kunci: 0,
         tips: "Periksa satu per satu kata serapan/gabungan. Jika satu kata saja tidak baku (misal 'resiko', 'analisa', 'sistim', 'praktek'), langsung eliminasi opsinya.",
@@ -169,22 +179,31 @@ class QuestionGenerator {
         isGenerated: true
       };
     } else {
-      const subjek = this.pick(["Pemeriksa pajak", "Auditor internal", "Bendahara pengeluaran", "Analis anggaran"]);
       return {
         id: this.uid("GEN-TWK-BHS"),
         subtes: "TWK", aspek: "Bahasa Negara", topik: "Penerapan EYD V dalam Kalimat Dinas (Generator)", kesulitan: "Sedang",
-        soal: `Perhatikan lima kalimat laporan kedinasan berikut. Kalimat yang seluruh penulisan katanya telah baku sesuai EYD Edisi V adalah...`,
+        tracks: ["CPNS", "STAN"],
+        docRefIds: ["DOC-EYD-V"],
+        ieeeRefNos: [219, 257],
+        soal: "Perhatikan lima kalimat laporan kedinasan berikut. Kalimat yang seluruh penulisan katanya telah efektif dan BAKU sesuai EYD Edisi V serta KBBI VI adalah...",
         opsi: [
-          `${subjek} menyusun laporan ${target.baku} secara menyeluruh sesuai ketentuan.`,
-          `${subjek} mengevaluasi ${wrongs[0].salah} anggaran pada akhir triwulan.`,
-          `Seluruh pegawai wajib menerapkan ${wrongs[1].salah} pengendalian intern.`,
-          `Dokumen ${wrongs[2].salah} tersebut telah diverifikasi oleh kepala seksi.`,
-          `Koordinasi ${wrongs[3].salah} berjalan efektif sepanjang tahun anggaran.`
+          target.kalBaku,
+          wrongs[0].kalSalah,
+          wrongs[1].kalSalah,
+          wrongs[2].kalSalah,
+          wrongs[3].kalSalah
+        ],
+        analisisOpsi: [
+          `BENAR — Seluruh ejaan baku, termasuk penulisan "${target.baku}".`,
+          `Pengecoh — Memuat bentuk tidak baku "${wrongs[0].salah}" (seharusnya "${wrongs[0].baku}").`,
+          `Pengecoh — Memuat bentuk tidak baku "${wrongs[1].salah}" (seharusnya "${wrongs[1].baku}").`,
+          `Pengecoh — Memuat bentuk tidak baku "${wrongs[2].salah}" (seharusnya "${wrongs[2].baku}").`,
+          `Pengecoh — Memuat bentuk tidak baku "${wrongs[3].salah}" (seharusnya "${wrongs[3].baku}").`
         ],
         kunci: 0,
-        tips: "Cari kata tidak baku yang disisipkan pada 4 opsi pengecoh.",
-        pembahasan: `Hanya opsi dengan kata "${target.baku}" yang seluruh ejaannya baku. Keempat opsi lainnya memuat bentuk tidak baku: "${wrongs[0].salah}", "${wrongs[1].salah}", "${wrongs[2].salah}", dan "${wrongs[3].salah}".`,
-        sumberReferensi: "EYD Edisi V & KBBI VI, Badan Bahasa",
+        tips: "Pindai kata serapan dan gabungan kata berimbuhan/bentuk terikat pada tiap kalimat.",
+        pembahasan: `Hanya kalimat dengan penulisan "${target.baku}" yang seluruh ejaan dan strukturnya baku. Empat kalimat lainnya memuat bentuk tidak baku: "${wrongs[0].salah}" (baku: "${wrongs[0].baku}"), "${wrongs[1].salah}" (baku: "${wrongs[1].baku}"), "${wrongs[2].salah}" (baku: "${wrongs[2].baku}"), dan "${wrongs[3].salah}" (baku: "${wrongs[3].baku}").`,
+        sumberReferensi: "EYD Edisi V & KBBI VI, Badan Pengembangan dan Pembinaan Bahasa",
         isGenerated: true
       };
     }
@@ -649,7 +668,7 @@ class QuestionGenerator {
         const cx = x + 41;
         const dotX = i === oddIdx ? x + 15 : cx;
         const dotY = i === oddIdx ? 75 : 48;
-        const dotColor = i === oddIdx ? "#dc2626" : "#0f172a";
+        const dotColor = "#0f172a";
         return `
           <rect x="${x}" y="8" width="82" height="82" rx="6" fill="#fff"/>
           ${fn(cx)}
@@ -678,82 +697,526 @@ class QuestionGenerator {
     }
   }
 
-  /* ===================== C. GENERATOR TKP (6 ASPEK RESMI) ===================== */
-  static generateTkpScenario() {
-    const unit = this.pick(["KPP Pratama (Pajak)", "KPPN (Perbendaharaan)", "KPPBC (Bea Cukai)", "KPKNL (Kekayaan Negara)"]);
-    const templates = [
+  /* ===================== B2. GENERATOR TIU BARU 2026 ===================== */
+  static generateTiuPenalaranInduktif() {
+    const scenarios = [
       {
-        aspek: "Pelayanan Publik",
-        topik: "Aksesibilitas & Kecepatan Layanan (Generator)",
-        level: "Sedang",
+        topik: "TIU Penalaran Induktif — Generalisasi Data Layanan (BARU 2026)",
+        soal: "Selama empat triwulan berturut-turut, lima kantor layanan yang mengaktifkan antrean daring mencatat penurunan rata-rata waktu tunggu sebesar 28%, sedangkan tiga kantor yang masih memakai antrean manual tidak mengalami perubahan signifikan. Simpulan induktif yang PALING DIDUKUNG data tersebut adalah...",
+        opsi: [
+          "Penerapan sistem antrean daring berasosiasi kuat dengan penurunan waktu tunggu layanan pada periode pengamatan",
+          "Seluruh kantor layanan di Indonesia pasti akan menurunkan waktu tunggu tepat 28% jika memakai sistem daring",
+          "Kantor dengan antrean manual selalu memberikan kualitas pelayanan yang buruk kepada masyarakat",
+          "Jumlah petugas loket tidak memiliki pengaruh apa pun terhadap kecepatan pelayanan publik",
+          "Waktu tunggu layanan tidak mungkin turun tanpa mengganti seluruh gedung kantor"
+        ],
+        tips: "Pada penalaran induktif, pilih simpulan yang PROPORSIONAL sesuai sampel & periode — hindari klaim absolut ('seluruh', 'pasti', 'tidak mungkin').",
+        pembahasan: "Data hanya mencakup 8 kantor selama 4 triwulan. Oleh karena itu, simpulan induktif yang paling kuat dan sah secara ilmiah menyatakan adanya asosiasi kuat antara antrean daring dan penurunan waktu tunggu pada periode pengamatan, tanpa menggeneralisasi mutlak."
+      },
+      {
+        topik: "TIU Penalaran Induktif — Evaluasi Hipotesis Kebijakan (BARU 2026)",
+        soal: "Setelah program pelatihan literasi digital rutin dilaksanakan bagi pegawai operasional, tingkat kesalahan input data turun dari 9% menjadi 2%, namun beban lembur tim verifikasi justru tidak berubah. Penjelasan induktif yang PALING MUNGKIN atas fenomena tersebut adalah...",
+        opsi: [
+          "Jumlah total transaksi yang masuk meningkat tajam pada periode yang sama sehingga volume verifikasi tetap tinggi",
+          "Pelatihan literasi digital menyebabkan pegawai operasional berhenti bekerja sama dengan tim verifikasi",
+          "Penurunan kesalahan input dari 9% menjadi 2% secara matematis selalu meningkatkan jam lembur",
+          "Tim verifikasi tidak perlu memeriksa data yang diinput secara digital",
+          "Program pelatihan literasi digital tidak memberikan manfaat apa pun bagi instansi"
+        ],
+        tips: "Cari variabel ketiga yang secara logis mampu menjelaskan mengapa kualitas membaik (error turun) tetapi total waktu kerja (lembur) tetap tinggi.",
+        pembahasan: "Meskipun tingkat kesalahan per berkas turun drastis (9% → 2%), kenaikan volume transaksi masuk secara bersamaan dapat mempertahankan jumlah beban kerja verifikasi sehingga lembur belum berkurang."
+      },
+      {
+        topik: "TIU Penalaran Induktif — Analogi Kausalitas (BARU 2026)",
+        soal: "Studi internal menunjukkan bahwa tim yang rutin melakukan reviu sejawat mingguan menyelesaikan dokumen kebijakan 35% lebih sedikit revisi. Pada unit keuangan, audit berkala bulanan juga berhasil menekan temuan administrasi berulang. Pola induktif yang menghubungkan kedua fakta tersebut adalah...",
+        opsi: [
+          "Mekanisme umpan balik berkala cenderung mengurangi frekuensi kesalahan berulang dalam proses kerja organisasi",
+          "Dokumen kebijakan dan laporan keuangan memiliki format penulisan yang identik",
+          "Reviu mingguan wajib menggantikan seluruh fungsi pengawasan auditor eksternal",
+          "Semakin jarang evaluasi dilakukan, semakin cepat pekerjaan diselesaikan tanpa revisi",
+          "Audit bulanan hanya efektif apabila diterapkan pada unit kebijakan publik"
+        ],
+        tips: "Abstraksikan kesamaan mekanisme di balik kedua kasus yang berbeda konteks (reviu sejawat ↔ audit berkala).",
+        pembahasan: "Baik reviu sejawat mingguan maupun audit berkala bulanan sama-sama merupakan mekanisme umpan balik teratur yang efektif menekan kesalahan/revisi berulang."
+      }
+    ];
+    const s = this.pick(scenarios);
+    return {
+      id: this.uid("GEN-TIU-IND"),
+      subtes: "TIU",
+      aspek: "Kemampuan Verbal - Penalaran Induktif",
+      topik: s.topik,
+      kesulitan: "Sulit",
+      tracks: ["CPNS", "STAN"],
+      isBaru2026: true,
+      docRefIds: ["DOC-KEPMEN-674-2026"],
+      ieeeRefNos: [197, 200],
+      soal: s.soal,
+      opsi: s.opsi,
+      kunci: 0,
+      tips: s.tips,
+      pembahasan: s.pembahasan,
+      sumberReferensi: "Kisi-Kisi SKD CPNS 2026 — TIU Penalaran Induktif",
+      isGenerated: true
+    };
+  }
+
+  static generateTiuPerbandingan3Data() {
+    const k = this.randInt(3, 9);
+    const a = this.randInt(2, 5);
+    const b = this.randInt(1, 4);
+    const xVal = a * k;
+    const yVal = (a + 1) * k - b;
+    const zVal = a * k + b;
+    const vals = [
+      { name: "X", v: xVal, expr: `${a} × ${k}` },
+      { name: "Y", v: yVal, expr: `${a + 1} × ${k} − ${b}` },
+      { name: "Z", v: zVal, expr: `${a} × ${k} + ${b}` }
+    ];
+    const sorted = [...vals].sort((p, q) => p.v - q.v);
+    let correctStr = "";
+    if (sorted[0].v < sorted[1].v && sorted[1].v < sorted[2].v) {
+      correctStr = `${sorted[0].name} < ${sorted[1].name} < ${sorted[2].name}`;
+    } else if (sorted[0].v === sorted[1].v && sorted[1].v < sorted[2].v) {
+      correctStr = `${sorted[0].name} = ${sorted[1].name} < ${sorted[2].name}`;
+    } else if (sorted[0].v < sorted[1].v && sorted[1].v === sorted[2].v) {
+      correctStr = `${sorted[0].name} < ${sorted[1].name} = ${sorted[2].name}`;
+    } else {
+      correctStr = "X = Y = Z";
+    }
+    const candidates = [
+      "X < Y < Z", "X < Z < Y", "Y < X < Z", "Y < Z < X", "Z < X < Y", "Z < Y < X",
+      "X = Y < Z", "X < Y = Z", "X = Z < Y", "X = Y = Z"
+    ].filter(c => c !== correctStr);
+    const opsi = [correctStr, ...this.shuffle(candidates).slice(0, 4)];
+    return {
+      id: this.uid("GEN-TIU-3D"),
+      subtes: "TIU",
+      aspek: "Kemampuan Numerik - Perbandingan Kuantitatif 3 Data",
+      topik: "Perbandingan Kuantitatif 3 Data (X, Y, Z) (BARU 2026)",
+      kesulitan: "Sulit",
+      tracks: ["CPNS", "STAN"],
+      isBaru2026: true,
+      docRefIds: ["DOC-KEPMEN-674-2026"],
+      ieeeRefNos: [197, 200],
+      soal: `Diketahui tiga besaran berikut: X = ${a} × ${k}, Y = ${a + 1} × ${k} − ${b}, dan Z = ${a} × ${k} + ${b}. Urutan hubungan kuantitatif yang tepat antara X, Y, dan Z adalah...`,
+      opsi,
+      kunci: 0,
+      tips: "Hitung nilai ketiga besaran secara langsung (atau kurangkan nilai bersama a×k untuk perbandingan cepat!).",
+      pembahasan: `Hitung masing-masing: X = ${xVal}, Y = ${yVal}, Z = ${zVal}. Jadi urutan yang tepat adalah ${correctStr}.`,
+      sumberReferensi: "Kisi-Kisi SKD CPNS 2026 — Perbandingan 3 Variabel (X, Y, Z)",
+      isGenerated: true
+    };
+  }
+
+  static generateTiuMatriks3x3Svg() {
+    const startAngle = this.pick([0, 45, 90, 180]);
+    const rowStep = this.pick([45, 90]);
+    const colStep = this.pick([45, 90]);
+    const cellSvg = (ang, dots, fill, isMissing) => {
+      if (isMissing) {
+        return `<rect x="2" y="2" width="60" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/><text x="32" y="40" font-size="24" font-weight="800" text-anchor="middle" fill="#b45309">?</text>`;
+      }
+      let dotMarkup = "";
+      for (let d = 0; d < dots; d++) {
+        dotMarkup += `<circle cx="${16 + d * 11}" cy="52" r="3" fill="#0f172a"/>`;
+      }
+      return `<rect x="2" y="2" width="60" height="60" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+        <g transform="translate(32,26) rotate(${ang})">
+          <line x1="0" y1="12" x2="0" y2="-13" stroke="${fill}" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="0,-17 -5,-9 5,-9" fill="${fill}"/>
+        </g>${dotMarkup}`;
+    };
+    const colors = ["#1d4ed8", "#059669", "#7c3aed"];
+    let gridBody = "";
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const ang = (startAngle + r * rowStep + c * colStep) % 360;
+        const dots = c + 1;
+        const isMiss = r === 2 && c === 2;
+        gridBody += `<g transform="translate(${8 + c * 68}, ${8 + r * 68})">${cellSvg(ang, dots, colors[r], isMiss)}</g>`;
+      }
+    }
+    const svg = `<svg viewBox="0 0 216 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matriks Figural 3x3" style="width:100%;max-width:250px;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1;">${gridBody}</svg>`;
+    const targetAng = (startAngle + 2 * rowStep + 2 * colStep) % 360;
+    const targetDots = 3;
+    const targetCol = colors[2];
+    const mkThumb = (ang, dots, col) =>
+      `<svg viewBox="0 0 64 64" width="52" height="52" xmlns="http://www.w3.org/2000/svg">${cellSvg(ang, dots, col, false)}</svg>`;
+
+    const variants = [
+      { ang: targetAng, dots: targetDots, col: targetCol, desc: `Panah ${targetAng}°, ${targetDots} titik, warna baris 3` },
+      { ang: (targetAng + 90) % 360, dots: targetDots, col: targetCol, desc: `Panah ${(targetAng + 90) % 360}°, ${targetDots} titik, warna baris 3` },
+      { ang: targetAng, dots: 2, col: targetCol, desc: `Panah ${targetAng}°, 2 titik, warna baris 3` },
+      { ang: (targetAng + 180) % 360, dots: targetDots, col: targetCol, desc: `Panah ${(targetAng + 180) % 360}°, ${targetDots} titik, warna baris 3` },
+      { ang: targetAng, dots: targetDots, col: colors[1], desc: `Panah ${targetAng}°, ${targetDots} titik, warna baris 2` }
+    ];
+    return {
+      id: this.uid("GEN-TIU-M3X3"),
+      subtes: "TIU",
+      aspek: "Kemampuan Figural - Penalaran Matriks 3×3",
+      topik: "Matriks Figural 3×3 Multi-Atribut (BARU 2026)",
+      kesulitan: "Sulit",
+      tracks: ["CPNS", "STAN"],
+      isBaru2026: true,
+      docRefIds: ["DOC-KEPMEN-674-2026"],
+      ieeeRefNos: [197, 200],
+      soal: "Amati pola pada matriks figural 3×3 di bawah ini (perhatikan arah panah, jumlah titik hitam, dan warna panah tiap baris). Gambar yang tepat untuk mengisi kotak (?) adalah...",
+      svg,
+      visualSvg: svg,
+      opsi: variants.map(v => v.desc),
+      opsiSvg: variants.map(v => mkThumb(v.ang, v.dots, v.col)),
+      kunci: 0,
+      tips: `Cek 3 aturan terpisah: (1) Kolom ke kanan: +${colStep}° & jumlah titik 1→2→3; (2) Baris ke bawah: +${rowStep}° & warna tetap per baris.`,
+      pembahasan: `Pola matriks 3×3: arah panah bertambah +${colStep}° ke kanan dan +${rowStep}° ke bawah sehingga sel (3,3) bersudut ${targetAng}°. Jumlah titik mengikuti nomor kolom (kolom 3 = 3 titik). Warna panah konsisten mengikuti baris ke-3.`,
+      sumberReferensi: "Kisi-Kisi SKD CPNS 2026 — TIU Figural Matriks 3×3",
+      isGenerated: true
+    };
+  }
+
+  /* ===================== C. GENERATOR TKP (6 ASPEK RESMI • 24 TEMPLATE) ===================== */
+  static generateTkpScenario(trackContext = "STAN") {
+    const unit = trackContext === "CPNS"
+      ? this.pick(["Dinas Kependudukan & Pencatatan Sipil", "Kantor Pelayanan Terpadu Satu Pintu (PTSP)", "Unit Layanan Pengadaan Kementerian", "Biro Perencanaan & Keuangan Instansi"])
+      : this.pick(["KPP Pratama (Pajak)", "KPPN (Perbendaharaan)", "KPPBC (Bea Cukai)", "KPKNL (Kekayaan Negara)"]);
+    const templates = [
+      // 1. Pelayanan Publik (4)
+      {
+        aspek: "Pelayanan Publik", topik: "Aksesibilitas Layanan Disabilitas (SJT)", level: "Sedang",
         soal: `Anda bertugas di loket layanan ${unit}. Saat antrean ramai, seorang penyandang disabilitas datang sendiri untuk mengurus dokumen perizinan dan tampak kesulitan menjangkau meja formulir standar. Sikap terbaik Anda adalah...`,
         opsi: [
           "Segera menyambut dengan ramah, mengarahkannya ke jalur/kursi prioritas, dan membantunya melengkapi formulir sesuai prosedur tanpa mengganggu antrean umum",
-          "Meminta petugas keamanan menyuruhnya menunggu hingga antrean reguler sepi di sore hari",
-          "Memberikan formulir dari balik meja dan memintanya mengisi sendiri semampunya",
           "Mendahulukannya di loket reguler secara sepihak tanpa memberi penjelasan kepada antrean lain",
-          "Menyarankannya pulang dan meminta anggota keluarga mewakilinya besok hari"
-        ],
-        skorOpsi: [5, 2, 1, 4, 3],
+          "Menyarankannya pulang dan meminta anggota keluarga mewakilinya besok hari",
+          "Meminta petugas keamanan menyuruhnya menunggu hingga antrean reguler sepi di sore hari",
+          "Memberikan formulir dari balik meja dan memintanya mengisi sendiri semampunya"
+        ], skorOpsi: [5, 4, 3, 2, 1],
         tips: "Pelayanan publik poin 5 = ramah + jalur prioritas kelompok rentan + tetap tertib SOP.",
-        pembahasan: "Opsi bernilai 5 memadukan pelayanan inklusif bagi kelompok rentan dengan tata kelola antrean yang profesional."
+        pembahasan: "Pilihan bernilai 5 memadukan pelayanan inklusif bagi kelompok rentan dengan tata kelola antrean yang profesional."
       },
       {
-        aspek: "Teknologi Informasi dan Komunikasi",
-        topik: "Adaptasi Sistem Digital & Keamanan Data (Generator)",
-        level: "Sedang",
-        soal: `Unit ${unit} tempat Anda bekerja baru menerapkan sistem pelaporan elektronik terintegrasi. Seorang rekan senior kesulitan mengunggah lampiran dan meminta Anda mengerjakannya menggunakan akun miliknya dengan menyerahkan kata sandinya. Tindakan Anda adalah...`,
+        aspek: "Pelayanan Publik", topik: "Penanganan Keluhan di Loket (SJT)", level: "Sedang",
+        soal: `Seorang pemohon layanan di ${unit} menyampaikan keluhan dengan nada tinggi karena proses verifikasi berkasnya tertunda akibat kekurangan satu lampiran persyaratan. Langkah paling tepat Anda adalah...`,
         opsi: [
-          "Menolak menerima kata sandinya demi keamanan informasi, lalu mendampinginya langkah demi langkah agar ia dapat mengunggah sendiri menggunakan akunnya",
-          "Menerima kata sandinya sekali ini saja agar laporan cepat selesai sebelum tenggat waktu",
-          "Menolak membantunya sama sekali karena penguasaan sistem digital adalah tanggung jawab pribadi",
-          "Menyuruhnya meminta bantuan staf magang untuk mengetikkan datanya",
+          "Mendengarkan dengan tenang tanpa memotong, memohon maaf atas ketidaknyamanan, menunjukkan rincian kekurangan secara jelas, dan menawarkan jalur tindak lanjut tercepat",
+          "Menjelaskan secara sopan bahwa aturan mengharuskan berkas lengkap dan memintanya kembali setelah dilengkapi",
+          "Memanggil atasan langsung untuk mengambil alih percakapan agar situasi cepat selesai",
+          "Mengarahkan pemohon membaca papan informasi persyaratan di sudut ruang tunggu",
+          "Menjawab dengan nada tegas agar pemohon menghargai antrean peserta lain"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "De-eskalasi keluhan = empati + transparansi + solusi praktis sesuai SOP.",
+        pembahasan: "Skor 5 menenangkan emosi pemohon sambil tetap menjaga kepatuhan persyaratan dan memberi solusi nyata."
+      },
+      {
+        aspek: "Pelayanan Publik", topik: "Gangguan Sistem Antrean (SJT)", level: "Sulit",
+        soal: `Sistem antrean elektronik di ${unit} mengalami gangguan saat ruang tunggu penuh pada jam puncak. Sikap Anda yang paling berorientasi pelayanan adalah...`,
+        opsi: [
+          "Mengumumkan estimasi pemulihan secara transparan, segera mengaktifkan penomoran manual sementara agar layanan tetap berjalan, dan melaporkan tiket prioritas ke unit TI",
+          "Segera menghubungi unit TI dan memantau pemulihan sistem agar antrean daring aktif kembali secepatnya",
+          "Membuka meja informasi untuk mencatat nama pemohon yang ingin menjadwalkan ulang kedatangan",
+          "Mengarahkan pemohon kembali pada sesi sore setelah jaringan stabil",
+          "Menunggu instruksi tertulis dari pimpinan sebelum mengambil tindakan apa pun"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Keberlangsungan layanan (service continuity) + eskalasi akar masalah = skor 5.",
+        pembahasan: "Mengaktifkan layanan manual cadangan menjaga hak pemohon tetap terlayani selagi tim TI memulihkan sistem."
+      },
+      {
+        aspek: "Pelayanan Publik", topik: "Tolak Gratifikasi Secara Santun (SJT)", level: "Sedang",
+        soal: `Setelah Anda membantu mempercepat verifikasi berkas yang memang sudah lengkap di ${unit}, seorang pengguna layanan menyelipkan bingkisan bernilai sebagai ucapan terima kasih. Tindakan Anda adalah...`,
+        opsi: [
+          "Menolak secara santun sambil menjelaskan bahwa layanan gratis tanpa imbalan apa pun merupakan komitmen integritas instansi, lalu mengucapkan terima kasih atas apresiasinya",
+          "Menolak dengan sopan dan menyarankan agar bingkisan tersebut disalurkan saja ke panti asuhan",
+          "Menerimanya agar tidak menyinggung perasaan lalu langsung melaporkannya ke UPG instansi",
+          "Menitipkannya di meja resepsionis tanpa mencatat identitas pemberi",
+          "Menerimanya karena berkas sudah selesai diverifikasi sesuai aturan"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Tolak gratifikasi sejak awal dengan komunikasi yang ramah & edukatif (skor 5).",
+        pembahasan: "Menolak secara halus dan mengedukasi masyarakat tentang layanan bebas biaya mencegah potensi gratifikasi sejak dini."
+      },
+      // 2. Jejaring Kerja (4)
+      {
+        aspek: "Jejaring Kerja", topik: "Sinergi Format Data Lintas Unit (SJT)", level: "Sedang",
+        soal: `Dua unit mitra mengirimkan format tabel laporan yang berbeda kepada ${unit} dua hari sebelum tenggat konsolidasi nasional. Langkah terbaik Anda adalah...`,
+        opsi: [
+          "Berkoordinasi dengan narahubung kedua unit untuk menyepakati konversi cepat periode ini sekaligus membagikan templat baku otomatis untuk bulan berikutnya",
+          "Mengolah konversi data bersama tim agar tenggat aman, lalu mengirim umpan balik format ke kedua unit pekan depan",
+          "Mengundang kedua unit rapat daring singkat untuk menyosialisasikan kembali standar nasional",
+          "Mengirim surat resmi permohonan perbaikan data sesuai prosedur administrasi",
+          "Melaporkan keterlambatan kedua unit kepada pimpinan tanpa menghubungi mereka terlebih dahulu"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Skor 5 menuntaskan masalah hari ini SEKALIGUS mencegah kejadian berulang bersama mitra.",
+        pembahasan: "Kolaborasi terbuka dengan templat baku preventif memperkuat jejaring kerja lintas unit."
+      },
+      {
+        aspek: "Jejaring Kerja", topik: "Perbedaan Pendapat Tim Proyek (SJT)", level: "Sedang",
+        soal: `Dalam tim lintas bagian di ${unit}, terjadi silang pendapat antara dua anggota mengenai prioritas fitur layanan yang paling mendesak. Peran terbaik Anda adalah...`,
+        opsi: [
+          "Memfasilitasi diskusi berbasis data kebutuhan pengguna dan batasan sumber daya agar tim menyepakati urutan prioritas yang objektif",
+          "Menyarankan kedua pihak memaparkan argumen masing-masing untuk diputuskan melalui musyawarah tim",
+          "Meminta ketua tim langsung mengambil keputusan agar rapat tidak berlarut-larut",
+          "Mengusulkan penundaan keputusan hingga pekan depan",
+          "Memilih diam agar tidak terlibat perselisihan antarrekan"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Jejaring kerja = mediator objektif berbasis data, bukan pasif atau memihak.",
+        pembahasan: "Skor 5 menjaga kekompakan tim dengan mengarahkan konflik ke kriteria objektif bersama."
+      },
+      {
+        aspek: "Jejaring Kerja", topik: "Membantu Rekan Lintas Seksi (SJT)", level: "Mudah",
+        soal: `Rekan dari seksi berbeda di ${unit} mengalami lonjakan beban kerja menjelang akhir triwulan, sementara tugas rutin Anda sudah selesai lebih awal. Sikap Anda adalah...`,
+        opsi: [
+          "Menawarkan bantuan secara proaktif kepada rekan tersebut dengan berkoordinasi bersama atasan langsung agar pembagian tugas tetap jelas",
+          "Membantu menyelesaikan sebagian pekerjaan teknis ringan yang diminta rekan tersebut",
+          "Memberikan daftar referensi dan contoh dokumen agar rekan tersebut lebih cepat bekerja",
+          "Mengusulkan kepada pimpinan agar menambah personel sementara di seksi tersebut",
+          "Tetap fokus pada tugas seksi sendiri karena bukan tanggung jawab uraian jabatan Anda"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Gotong royong lintas seksi + koordinasi resmi = skor 5.",
+        pembahasan: "Koordinasi dengan atasan memastikan bantuan tetap terukur, akuntabel, dan mendukung target bersama instansi."
+      },
+      {
+        aspek: "Jejaring Kerja", topik: "Membangun Komunikasi dengan Mitra Daerah (SJT)", level: "Sedang",
+        soal: `Anda baru dipindahtugaskan ke tim koordinasi wilayah ${unit} yang bermitra dengan banyak pemerintah daerah. Hal pertama yang sebaiknya Anda lakukan adalah...`,
+        opsi: [
+          "Memetakan pemangku kepentingan utama, menjadwalkan perkenalan hangat, serta mempelajari riwayat kerja sama dan kendala yang pernah terjadi",
+          "Menyapa seluruh narahubung mitra melalui grup resmi dan menawarkan kesiapan koordinasi",
+          "Membaca seluruh arsip nota kesepahaman sebelum menghubungi mitra",
+          "Menunggu jadwal rapat koordinasi triwulanan berikutnya untuk berkenalan",
+          "Berkomunikasi hanya jika terdapat permasalahan mendesak yang perlu diklarifikasi"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Proaktif membangun jejaring + memahami konteks historis = skor 5.",
+        pembahasan: "Pendekatan terstruktur mempercepat terbangunnya kepercayaan dan sinergi dengan mitra kerja."
+      },
+      // 3. Sosial Budaya (4)
+      {
+        aspek: "Sosial Budaya", topik: "Komunikasi Inklusif Multibahasa (SJT)", level: "Sedang",
+        soal: `Saat melakukan sosialisasi kebijakan dari ${unit} di daerah pedesaan, sebagian besar peserta lebih fasih berbahasa daerah setempat. Sikap Anda adalah...`,
+        opsi: [
+          "Menggunakan bahasa Indonesia sederhana dilengkapi media visual serta menggandeng tokoh lokal sebagai pendamping penerjemah agar pesan akurat dan akrab",
+          "Membuka sosialisasi dengan sapaan ramah bahasa daerah lalu menjelaskan materi secara perlahan",
+          "Menyiapkan brosur bergambar dan membuka tanya jawab dalam kelompok kecil",
+          "Meminta kepala desa merangkumkan isi paparan setelah acara berakhir",
+          "Menyampaikan materi persis sesuai teks resmi pusat tanpa penyesuaian"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Adaptif terhadap budaya lokal tanpa mengorbankan akurasi kebijakan = skor 5.",
+        pembahasan: "Pendamping lokal + bahasa sederhana + visual menjamin inklusivitas dan ketepatan informasi."
+      },
+      {
+        aspek: "Sosial Budaya", topik: "Menghormati Ibadah & Keberagaman Tim (SJT)", level: "Mudah",
+        soal: `Rapat evaluasi bulanan di ${unit} bertepatan dengan waktu ibadah seorang anggota tim yang beragama berbeda. Langkah yang paling tepat adalah...`,
+        opsi: [
+          "Mengusulkan penyesuaian jeda atau jadwal rapat yang menghormati waktu ibadah seluruh anggota tanpa menghambat target penyelesaian rapat",
+          "Memberikan izin kepada rekan tersebut untuk beribadah terlebih dahulu lalu menyampaikan ringkasan hasil rapat kepadanya",
+          "Mencatat masukan rekan tersebut sebelum rapat dimulai agar tetap terwakili",
+          "Melanjutkan rapat sesuai jadwal namun tetap membuka ruang saran susulan melalui surat elektronik",
+          "Tetap mewajibkan kehadiran penuh dengan alasan agenda kantor lebih utama"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "ASN Perekat Bangsa menyeimbangkan toleransi beragama dan produktivitas tim.",
+        pembahasan: "Penyesuaian jadwal menunjukkan penghormatan hak beribadah sekaligus menjaga partisipasi setara seluruh tim."
+      },
+      {
+        aspek: "Sosial Budaya", topik: "Adaptasi Penempatan Lintas Daerah (SJT)", level: "Mudah",
+        soal: `Anda ditempatkan di kantor cabang ${unit} pada provinsi dengan adat istiadat yang sangat berbeda dari daerah asal Anda. Sikap terbaik Anda adalah...`,
+        opsi: [
+          "Belajar memahami norma setempat secara terbuka, aktif bersosialisasi secara santun dengan warga dan rekan kerja, serta tetap menjunjung etika ASN",
+          "Menghormati kebiasaan setempat dan menyesuaikan perilaku selama jam kerja maupun kegiatan kantor",
+          "Fokus menyelesaikan pekerjaan dengan baik sambil mengamati budaya sekitar secara perlahan",
+          "Lebih sering berinteraksi dengan sesama perantau agar merasa lebih nyaman",
+          "Tetap mempertahankan kebiasaan asal meski kurang sesuai dengan adat masyarakat setempat"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Keterbukaan budaya (cultural agility) & partisipasi positif = skor 5.",
+        pembahasan: "ASN yang adaptif dan menghargai kearifan lokal mempererat persatuan di seluruh wilayah NKRI."
+      },
+      {
+        aspek: "Sosial Budaya", topik: "Candaan Stereotip di Ruang Kerja (SJT)", level: "Sulit",
+        soal: `Di ruang istirahat ${unit}, seorang rekan melontarkan candaan yang menyinggung stereotip suku tertentu sehingga membuat suasana menjadi canggung. Respons Anda adalah...`,
+        opsi: [
+          "Mengalihkan pembicaraan dengan elegan dan mengingatkan secara pribadi dengan santun agar saling menghormati keberagaman demi kenyamanan bersama",
+          "Menyatakan secara tenang bahwa semua suku memiliki keunikan positif dan sebaiknya candaan tidak mengarah ke fisik/latar belakang",
+          "Mendekati rekan yang merasa tidak nyaman untuk memberikan dukungan moril",
+          "Tetap tenang dan tidak ikut tertawa agar rekan tersebut menyadari ketidaktepatannya",
+          "Ikut tertawa ringan demi menjaga suasana santai agar tidak canggung"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Tegur dengan santun dan bermartabat — jangan biarkan stereotip berkembang menjadi perpecahan.",
+        pembahasan: "Skor 5 memelihara harmoni ruang kerja tanpa mempermalukan siapa pun di depan umum."
+      },
+      // 4. Teknologi Informasi dan Komunikasi (4 — Fokus BARU 2026)
+      {
+        aspek: "Teknologi Informasi dan Komunikasi", topik: "Keamanan Kredensial & Pendampingan Digital (BARU 2026)", level: "Sedang", isBaru2026: true,
+        soal: `Unit ${unit} baru menerapkan sistem pelaporan elektronik terintegrasi. Seorang rekan senior kesulitan mengunggah lampiran dan meminta Anda mengerjakannya menggunakan kata sandi miliknya. Tindakan Anda adalah...`,
+        opsi: [
+          "Menolak menerima kata sandinya demi keamanan informasi, lalu mendampinginya langkah demi langkah agar ia mampu mengunggah sendiri menggunakan akunnya",
+          "Memberinya panduan tertulis resmi dan siap membantu dari samping tanpa menyentuh kata sandinya",
+          "Menyarankan agar rekan tersebut mengikuti klinik pelatihan TI dari unit sistem informasi",
+          "Menerima kata sandinya sekali ini saja agar laporan selesai sebelum tenggat waktu",
           "Menyarankannya tetap menyerahkan berkas cetak manual kepada atasan"
-        ],
-        skorOpsi: [5, 2, 1, 3, 4],
-        tips: "Kunci TKP TIK: jaga keamanan kredensial (jangan pakai password orang lain) + berdayakan/ajari rekan secara aktif.",
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Keamanan siber (zero password sharing) + pemberdayaan rekan = skor 5.",
         pembahasan: "Opsi bernilai 5 menjaga prinsip keamanan informasi SPBE sekaligus meningkatkan literasi digital rekan kerja."
       },
       {
-        aspek: "Anti Radikalisme",
-        topik: "Deteksi & Pencegahan Intoleransi di Instansi (Generator)",
-        level: "Sulit",
-        soal: `Di grup percakapan informal pegawai ${unit}, seorang rekan membagikan tautan artikel yang merendahkan kelompok agama lain dan mempertanyakan relevansi Pancasila sebagai dasar negara. Langkah paling tepat yang Anda lakukan adalah...`,
+        aspek: "Teknologi Informasi dan Komunikasi", topik: "Perlindungan Data Pribadi UU PDP (BARU 2026)", level: "Sulit", isBaru2026: true,
+        soal: `Seorang vendor meminta daftar nomor telepon dan NIK warga dari basis data ${unit} dikirimkan melalui grup percakapan pribadi tanpa enkripsi untuk mempercepat survei layanan. Sikap Anda adalah...`,
         opsi: [
-          "Mengingatkan secara santun dan objektif agar menjaga persatuan serta netralitas ASN, meminta konten dihapus, dan melaporkannya melalui saluran pembinaan kepegawaian resmi",
-          "Langsung meninggalkan grup tanpa memberikan respons agar tidak ikut terseret",
-          "Membalas dengan komentar emosional dan kata-kata kasar di hadapan seluruh anggota grup",
-          "Membiarkannya karena menganggap hal tersebut merupakan hak kebebasan berpendapat di grup informal",
-          "Meneruskan artikel tersebut ke grup lain untuk menanyakan tanggapan rekan di unit berbeda"
-        ],
-        skorOpsi: [5, 3, 2, 4, 1],
-        tips: "TKP Anti Radikalisme poin 5: tegas menolak intoleransi + komunikasi bermartabat + lapor jalur resmi.",
-        pembahasan: "Opsi bernilai 5 mencegah penyebaran paham intoleran/radikal secara tertib, edukatif, dan sesuai mekanisme pembinaan ASN."
+          "Menolak pengiriman melalui jalur tidak resmi sesuai prinsip UU Pelindungan Data Pribadi, dan mengusulkan mekanisme resmi berbasis persetujuan/anonimisasi bersama unit TI",
+          "Mengarahkan vendor mengajukan surat permohonan resmi kepada pejabat pengelola data instansi",
+          "Menghapus kolom NIK dan hanya berencana mengirim data agregat setelah mendapat izin lisan atasan",
+          "Menanyakan rekan satu tim apakah pengiriman seperti itu pernah dilakukan sebelumnya",
+          "Mengirimkan berkas Excel lengkap tanpa kata sandi agar survei cepat selesai"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Kepatuhan UU PDP No. 27/2022: jangan pernah kirim PII lewat jalur tidak terenkripsi.",
+        pembahasan: "Melindungi data pribadi warga serta menyediakan jalur agregat/anonim yang sah bernilai tertinggi."
       },
       {
-        aspek: "Profesionalisme",
-        topik: "Akuntabilitas & Ketelitian Anggaran (Generator)",
-        level: "Sedang",
-        soal: `Menjelang batas akhir pengiriman laporan keuangan ${unit}, Anda menemukan selisih pencatatan kecil pada satu pos belanja yang belum terverifikasi bukti pendukungnya. Rekan Anda menyarankan agar laporan langsung dikirim saja supaya tidak terlambat. Sikap Anda adalah...`,
+        aspek: "Teknologi Informasi dan Komunikasi", topik: "Deteksi Phishing & Rekayasa Sosial (BARU 2026)", level: "Sulit", isBaru2026: true,
+        soal: `Anda menerima surel berlogo ${unit} yang meminta seluruh pegawai segera memverifikasi kata sandi akun dinas melalui tautan domain asing yang mencurigakan. Langkah terbaik Anda adalah...`,
+        opsi: [
+          "Tidak mengklik tautan, memverifikasi keaslian melalui saluran resmi, segera melapor ke tim keamanan siber/CSIRT instansi, dan memperingatkan rekan unit",
+          "Langsung menghapus surel tersebut dan mengabarkan atasan mengenai adanya indikasi phishing",
+          "Mengabaikan surel tersebut tanpa mengklik tautan apa pun",
+          "Meneruskan surel tersebut ke grup besar untuk bertanya apakah surel itu asli",
+          "Membuka tautan tersebut hanya untuk memeriksa tampilan halamannya"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Tanggap insiden siber: jangan klik + lapor CSIRT + cegah korban lain = skor 5.",
+        pembahasan: "Respons cepat dan pelaporan terstruktur memutus rantai serangan phishing di lingkungan instansi."
+      },
+      {
+        aspek: "Teknologi Informasi dan Komunikasi", topik: "Adopsi AI & Verifikasi Informasi (BARU 2026)", level: "Sulit", isBaru2026: true,
+        soal: `Saat menyusun draf ringkasan regulasi di ${unit}, rekan Anda menyalin mentah hasil keluaran alat kecerdasan buatan (AI) generatif tanpa memeriksa ulang nomor pasal dan sumber resminya. Tindakan Anda adalah...`,
+        opsi: [
+          "Mengingatkan secara santun bahwa AI hanyalah alat bantu, lalu bersama-sama memverifikasi setiap kutipan pasal terhadap dokumen hukum resmi serta memastikan tidak ada data rahasia yang diunggah",
+          "Memeriksa ulang nomor pasal pada draf yang dikirimkan rekan dan melampirkan koreksi tertulis",
+          "Menyarankan rekan agar membaca pedoman etika pemanfaatan AI instansi sebelum mengumpulkan draf",
+          "Menulis ulang ringkasan dari awal tanpa memberi tahu rekan tersebut",
+          "Membiarkan draf langsung dikirim karena bahasa tulisan AI sudah terlihat rapi"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Literasi AI ASN: cek halusinasi fakta terhadap sumber primer + lindungi data internal.",
+        pembahasan: "Skor 5 mengoptimalkan efisiensi teknologi sambil menjaga akurasi hukum dan kerahasiaan data."
+      },
+      // 5. Profesionalisme (4)
+      {
+        aspek: "Profesionalisme", topik: "Akuntabilitas & Ketelitian Laporan (SJT)", level: "Sedang",
+        soal: `Menjelang batas akhir pengiriman laporan keuangan ${unit}, Anda menemukan selisih pencatatan kecil yang belum terverifikasi bukti fisiknya. Sikap Anda adalah...`,
         opsi: [
           "Segera menelusuri bukti pendukung dan memperbaiki selisih tersebut secara teliti sebelum dikirim, serta melapor ke atasan bila butuh tambahan waktu singkat",
+          "Mengirimkan laporan awal beserta catatan tertulis adanya pos yang masih dalam tahap verifikasi lanjutan",
+          "Meminta bantuan rekan memeriksa ulang arsip transaksi terkait sambil menyiapkan draf perbaikan",
           "Langsung mengirim laporan apa adanya agar unit mendapat predikat tepat waktu",
-          "Menyesuaikan angka secara manual tanpa bukti fisik supaya neraca terlihat seimbang",
-          "Menyerahkan keputusan sepenuhnya kepada rekan tersebut agar Anda tidak menanggung risiko",
-          "Menunda pengiriman hingga minggu depan tanpa memberitahukan atasan"
-        ],
-        skorOpsi: [5, 2, 1, 3, 4],
-        tips: "Profesionalisme pengelola keuangan negara: akurasi dan akuntabilitas berbasis bukti tidak boleh dikompromikan.",
-        pembahasan: "Opsi bernilai 5 menjamin validitas laporan keuangan negara dan komunikasi transparan kepada pimpinan."
+          "Menyesuaikan angka secara manual tanpa bukti fisik supaya neraca terlihat seimbang"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Akurasi berbasis bukti tidak boleh dikompromikan demi sekadar terlihat cepat.",
+        pembahasan: "Skor 5 menjamin validitas laporan dan komunikasi transparan kepada pimpinan."
+      },
+      {
+        aspek: "Profesionalisme", topik: "Manajemen Prioritas Tenggat Ganda (SJT)", level: "Sedang",
+        soal: `Di ${unit}, Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat siang ini, padahal Anda juga memiliki tenggat verifikasi rutin pukul 16.00. Sikap Anda adalah...`,
+        opsi: [
+          "Memetakan estimasi waktu kedua tugas, memprioritaskan paparan siang, dan langsung mengonfirmasi rencana penyelesaian tugas sore (termasuk dukungan tim bila perlu) kepada atasan",
+          "Menyelesaikan paparan siang lebih dulu lalu mempercepat verifikasi rutin sore dengan tetap menjaga ketelitian",
+          "Berkoordinasi dengan rekan satu seksi untuk berbagi sebagian verifikasi rutin",
+          "Menyampaikan secara sopan kepada atasan bahwa ada dua tenggat dan meminta beliau memilihkan prioritas",
+          "Mengerjakan verifikasi rutin sampai selesai dulu lalu baru menyentuh bahan paparan siang"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Profesionalisme = mandiri memetakan prioritas + bawa rencana solusi ke atasan.",
+        pembahasan: "Skor 5 meminimalkan risiko keterlambatan kedua tugas melalui perencanaan terukur dan komunikasi proaktif."
+      },
+      {
+        aspek: "Profesionalisme", topik: "Integritas Netralitas ASN (SJT)", level: "Sulit",
+        soal: `Kerabat dekat Anda meminta Anda menggunakan akun media sosial pribadi untuk membagikan kampanye dukungan kepada salah satu kandidat politik pada masa pemilihan. Sebagai pegawai ${unit}, sikap Anda adalah...`,
+        opsi: [
+          "Menolak secara santun dengan menjelaskan kewajiban netralitas ASN sesuai UU No. 20 Tahun 2023 beserta risikonya bagi karier dan kepercayaan publik",
+          "Menolak permintaan tersebut tanpa berdebat panjang demi menjaga hubungan keluarga",
+          "Memilih tidak menanggapi pesan kampanye tersebut selama masa pemilihan berlangsung",
+          "Membagikannya secara terbatas kepada teman dekat saja",
+          "Ikut menyukai unggahan kampanye tersebut menggunakan akun kedua"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Netralitas ASN mutlak — berlaku baik di akun publik maupun akun pribadi.",
+        pembahasan: "Penolakan tegas, santun, dan edukatif mencerminkan profesionalisme serta kepatuhan hukum ASN."
+      },
+      {
+        aspek: "Profesionalisme", topik: "Koreksi Diri atas Kesalahan Minor (SJT)", level: "Sedang",
+        soal: `Dua jam setelah mengirim rekapitulasi mingguan di ${unit}, Anda menemukan satu angka subkategori tertukar baris meskipun total akhirnya tetap benar. Langkah terbaik Anda adalah...`,
+        opsi: [
+          "Segera mengirimkan versi revisi resmi beserta ringkasan transparan bagian yang diperbaiki, permohonan maaf singkat, dan memperbarui daftar cek pribadi agar tidak terulang",
+          "Mengabarkan kekeliruan kepada atasan/sekretaris lebih dulu sebelum mengirimkan revisi pada hari yang sama",
+          "Mengirimkan berkas perbaikan dengan catatan bahwa angka total keseluruhan tidak berubah",
+          "Mencatat koreksi untuk disampaikan pada rapat evaluasi mingguan berikutnya",
+          "Membiarkannya karena angka total akhirnya sudah benar"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Akuntabilitas = akui segera + revisi transparan + pencegahan sistemik.",
+        pembahasan: "Transparansi koreksi menjaga kualitas keputusan pimpinan dan kredibilitas pribadi."
+      },
+      // 6. Anti Radikalisme (4)
+      {
+        aspek: "Anti Radikalisme", topik: "Deteksi Intoleransi di Grup Pegawai (SJT)", level: "Sulit",
+        soal: `Di grup percakapan informal pegawai ${unit}, seorang rekan membagikan tautan artikel yang merendahkan kelompok agama lain dan mempertanyakan relevansi Pancasila sebagai dasar negara. Langkah paling tepat Anda adalah...`,
+        opsi: [
+          "Mengingatkan secara santun dan objektif agar menjaga persatuan serta netralitas ASN, meluruskan fakta dengan rujukan resmi, dan melaporkan melalui saluran pembinaan kepegawaian bila berulang",
+          "Menghubungi rekan pengirim secara pribadi untuk menyarankan agar konten tersebut dihapus dan berdiskusi secara sejuk",
+          "Meminta admin grup mengingatkan seluruh anggota tentang etika komunikasi ASN",
+          "Langsung meninggalkan grup tanpa memberikan respons apa pun",
+          "Membalas dengan komentar emosional di hadapan seluruh anggota grup"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "TKP Anti Radikalisme poin 5: tegas menolak intoleransi + komunikasi bermartabat + jalur pembinaan resmi.",
+        pembahasan: "Pilihan bernilai 5 mencegah penyebaran paham intoleran secara tertib, edukatif, dan sesuai tata kelola ASN."
+      },
+      {
+        aspek: "Anti Radikalisme", topik: "Waspada Ajakan Organisasi Terlarang (SJT)", level: "Sulit",
+        soal: `Seorang kenalan baru mengajak Anda menghadiri kajian tertutup yang secara tersirat menolak sistem pemerintahan konstitusional dan melarang menghormati bendera negara. Sikap Anda adalah...`,
+        opsi: [
+          "Menolak tegas dengan sopan, menjauhi forum tersebut, serta melaporkan indikasi penyebaran paham bertentangan dengan Pancasila kepada unit berwenang sesuai prosedur",
+          "Menolak dengan santun serta menegaskan komitmen Anda terhadap Pancasila dan NKRI",
+          "Menolak hadir dengan alasan kesibukan pekerjaan tanpa menindaklanjuti",
+          "Menanyakan lebih lanjut kepada rekan lain untuk memastikan kebenaran ajarannya",
+          "Datang sekali saja karena merasa penasaran dengan isinya"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Ketahanan ideologis pribadi + kewaspadaan dini + lapor berjenjang = skor 5.",
+        pembahasan: "Skor 5 melindungi diri sekaligus ekosistem instansi dari infiltrasi paham radikal."
+      },
+      {
+        aspek: "Anti Radikalisme", topik: "Klarifikasi Hoaks Kebijakan Pemecah Belah (SJT)", level: "Sedang",
+        soal: `Beredar potongan video menyesatkan di grup alumni mengenai kebijakan ${unit} yang memicu narasi kebencian antarwarga. Respons terbaik Anda sebagai ASN adalah...`,
+        opsi: [
+          "Meluruskan di grup secara tenang dan santun menggunakan tautan rujukan resmi terverifikasi, serta mengajak anggota mengutamakan persatuan dan tabayun",
+          "Membagikan infografis klarifikasi resmi tanpa menyinggung langsung pengirim video",
+          "Menghubungi pengirim secara pribadi untuk menjelaskan fakta yang sebenarnya",
+          "Meminta admin grup menyaring berita yang berpotensi memicu provokasi",
+          "Membiarkannya beredar karena merasa bukan urusan kantor"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Luruskan misinformasi di ruang yang sama tempat berita keliru beredar, dengan nada sejuk berbasis data.",
+        pembahasan: "Klarifikasi berbasis rujukan resmi mencegah pembaca diam (silent readers) ikut terprovokasi."
+      },
+      {
+        aspek: "Anti Radikalisme", topik: "Menjaga Empat Konsensus Kebangsaan (SJT)", level: "Sulit",
+        soal: `Dalam sebuah diskusi internal ${unit}, seorang pegawai baru berpendapat bahwa nilai-nilai kearifan lokal dan Bhinneka Tunggal Ika menghambat penyeragaman aturan kerja. Tanggapan terbaik Anda adalah...`,
+        opsi: [
+          "Menjelaskan secara argumentatif dan ramah bahwa Bhinneka Tunggal Ika justru menjadi kekuatan persatuan nasional, sementara standar pelayanan tetap seragam dan adil bagi semua",
+          "Menyarankan pegawai baru tersebut mengikuti pembekalan wawasan kebangsaan yang diselenggarakan BPSDM",
+          "Berbagi pengalaman positif bekerja dengan tim lintas budaya di unit sebelumnya",
+          "Menghormati pendapatnya tanpa menjelaskan keterkaitan dengan konsensus dasar bernegara",
+          "Menyatakan bahwa ia keliru dengan nada tinggi di hadapan rekan kerja lain"
+        ], skorOpsi: [5, 4, 3, 2, 1],
+        tips: "Edukasi argumentatif, merangkul, dan menjaga marwah empat konsensus = skor 5.",
+        pembahasan: "Skor 5 membangun pemahaman ideologis yang sehat melalui dialog rasional dan bermartabat."
       }
     ];
     const t = this.pick(templates);
     return {
       id: this.uid("GEN-TKP"),
-      subtes: "TKP", aspek: t.aspek, topik: t.topik, kesulitan: t.level,
-      soal: t.soal, opsi: t.opsi, kunci: 0, skorOpsi: t.skorOpsi,
-      tips: t.tips, pembahasan: t.pembahasan,
-      sumberReferensi: "Kisi-Kisi Resmi TKP PermenPAN-RB No. 13 Tahun 2026",
+      subtes: "TKP",
+      aspek: t.aspek,
+      topik: t.topik,
+      kesulitan: t.level,
+      tracks: [trackContext === "CPNS" ? "CPNS" : "STAN", trackContext === "CPNS" ? "STAN" : "CPNS"],
+      isBaru2026: !!t.isBaru2026,
+      docRefIds: t.isBaru2026 ? ["DOC-UU-PDP-2022", "DOC-KEPMEN-674-2026"] : ["DOC-UU-ASN-2023"],
+      ieeeRefNos: t.isBaru2026 ? [213, 200] : [202, 200],
+      soal: t.soal,
+      opsi: t.opsi,
+      kunci: 0,
+      skorOpsi: t.skorOpsi,
+      tips: t.tips,
+      pembahasan: t.pembahasan,
+      sumberReferensi: "Kisi-Kisi Resmi TKP PermenPAN-RB & KepmenPAN-RB 2026",
       isGenerated: true
     };
   }
@@ -847,13 +1310,31 @@ class QuestionGenerator {
     };
   }
 
-  static generateBySubtes(subtes = "TIU", count = 10) {
+  static generateBySubtes(subtes = "TIU", count = 10, trackContext = "STAN") {
     const map = {
       TWK: [() => this.generateTwkPilarNegara(), () => this.generateTwkBahasaNegara(), () => this.generateTwkIntegritasBela()],
-      TIU: [() => this.generateTiuAnalogi(), () => this.generateSilogisme(), () => this.generateTiuAnalitis(), () => this.generateAljabar(), () => this.generateDeret(), () => this.generatePerbandingan(), () => this.generateSoalCerita(), () => this.generateFiguralSvg()],
-      TKP: [() => this.generateTkpScenario()],
+      TIU: [
+        () => this.generateTiuAnalogi(),
+        () => this.generateSilogisme(),
+        () => this.generateTiuAnalitis(),
+        () => this.generateTiuPenalaranInduktif(),
+        () => this.generateAljabar(),
+        () => this.generateDeret(),
+        () => this.generatePerbandingan(),
+        () => this.generateTiuPerbandingan3Data(),
+        () => this.generateSoalCerita(),
+        () => this.generateFiguralSvg(),
+        () => this.generateTiuMatriks3x3Svg()
+      ],
+      TKP: [() => this.generateTkpScenario(trackContext)],
       TPA: [() => this.generateTpa()],
-      TBI: [() => this.generateTbi()]
+      TBI: [() => this.generateTbi()],
+      BARU_2026: [
+        () => this.generateTiuPenalaranInduktif(),
+        () => this.generateTiuPerbandingan3Data(),
+        () => this.generateTiuMatriks3x3Svg(),
+        () => this.generateTkpScenario(trackContext)
+      ]
     };
     const gens = subtes === "ALL"
       ? [...map.TWK, ...map.TIU, ...map.TKP, ...map.TPA, ...map.TBI]
@@ -865,8 +1346,8 @@ class QuestionGenerator {
     return out;
   }
 
-  static generateBatch(count = 10) {
-    return this.generateBySubtes("TIU", count);
+  static generateBatch(count = 10, trackContext = "STAN") {
+    return this.generateBySubtes("TIU", count, trackContext);
   }
 }
 

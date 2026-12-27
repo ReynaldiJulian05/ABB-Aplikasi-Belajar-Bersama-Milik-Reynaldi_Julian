@@ -428,7 +428,7 @@
       "Kalimat rumusan masalah karya ilmiah yang paling tepat, spesifik, dan sesuai kaidah ilmiah adalah...",
       ["Mengapa sampah itu sangat mengganggu sekali?", "Bagaimana pengaruh pengolahan sampah organik menjadi kompos terhadap pengurangan volume limbah rumah tangga di Kelurahan X?", "Sampah organik sebaiknya dibuang di tempatnya agar bersih.", "Apakah semua orang suka membuang sampah sembarangan?", "Pengaruh sampah terhadap segalanya di dunia ini."], 1,
       "Rumusan masalah ilmiah: kalimat tanya jelas, terukur, ada variabel dan lokus.",
-      "Opsi B berbentuk kalimat tanya baku yang memuat variabel bebas (pengolahan kompos), variabel terikat (pengurangan volume limbah), dan batasan lokasi yang jelas.",
+      "Rumusan masalah yang tepat berbentuk kalimat tanya baku yang memuat variabel bebas (pengolahan kompos), variabel terikat (pengurangan volume limbah), dan batasan lokasi yang jelas.",
       "Rumusan masalah menentukan arah metodologi dan kesimpulan karya ilmiah.",
       "Hindari kata subjektif/ambigu ('sangat sekali', 'segalanya') dalam karya ilmiah."),
     qItem("sma11-bing-1", 11, "Bahasa Inggris", "Analytical Exposition & Modals", "Sedang",

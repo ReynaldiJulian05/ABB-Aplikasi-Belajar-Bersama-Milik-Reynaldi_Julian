@@ -3,10 +3,14 @@
    KONTROLER UTAMA PLATFORM MULTI-MODE (STAN & SNBT)
    ============================================================================ */
 const app = {
-  activeMode: null, // "STAN" | "SNBT"
+  activeMode: null, // "STAN" | "CPNS" | "PPPK" | "SNBT"
   stanPool: [],
+  cpnsPool: [],
+  pppkPool: [],
   snbtPool: [],
   progressStan: { answers: {}, index: 0, history: [] },
+  progressSscasn: { answers: {}, index: 0, history: [] },
+  progressPppk: { answers: {}, index: 0, history: [] },
   progressSnbt: { answers: {}, index: 0, history: [] },
   studyFiltered: [],
   studyShowTip: {},
@@ -32,28 +36,53 @@ const app = {
   loadStorage() {
     try {
       const pStan = JSON.parse(localStorage.getItem("progress_pknstan") || "null");
-      if (pStan && typeof pStan === "object") this.progressStan = { answers: pStan.answers || {}, index: pStan.index || 0, history: pStan.history || [] };
+      if (pStan && typeof pStan === "object") this.progressStan = Object.assign({ answers: {}, index: 0, history: [] }, pStan);
+      const pSscasn = JSON.parse(localStorage.getItem("progress_sscasn") || "null");
+      if (pSscasn && typeof pSscasn === "object") this.progressSscasn = Object.assign({ answers: {}, index: 0, history: [] }, pSscasn);
+      const pPppk = JSON.parse(localStorage.getItem("progress_pppk") || "null");
+      if (pPppk && typeof pPppk === "object") this.progressPppk = Object.assign({ answers: {}, index: 0, history: [] }, pPppk);
       const pSnbt = JSON.parse(localStorage.getItem("progress_snbt") || "null");
-      if (pSnbt && typeof pSnbt === "object") this.progressSnbt = { answers: pSnbt.answers || {}, index: pSnbt.index || 0, history: pSnbt.history || [] };
+      if (pSnbt && typeof pSnbt === "object") this.progressSnbt = Object.assign({ answers: {}, index: 0, history: [] }, pSnbt);
       if (localStorage.getItem("platform_theme") === "dark") {
         document.body.classList.add("dark");
-        document.getElementById("themeBtn").textContent = "☀️ Terang";
+        const tb = document.getElementById("themeBtn");
+        if (tb) tb.textContent = "☀️ Terang";
       }
     } catch (e) { console.warn(e); }
   },
 
   saveModeProgress() {
-    localStorage.setItem("progress_pknstan", JSON.stringify(this.progressStan));
-    localStorage.setItem("progress_snbt", JSON.stringify(this.progressSnbt));
+    try {
+      localStorage.setItem("progress_pknstan", JSON.stringify(this.progressStan));
+      localStorage.setItem("progress_sscasn", JSON.stringify(this.progressSscasn));
+      localStorage.setItem("progress_pppk", JSON.stringify(this.progressPppk));
+      localStorage.setItem("progress_snbt", JSON.stringify(this.progressSnbt));
+    } catch (_) {}
     this.updateHomeCards();
   },
 
+  saveCurrentProgress(prog) {
+    if (prog) {
+      if (this.activeMode === "CPNS") this.progressSscasn = prog;
+      else if (this.activeMode === "PPPK") this.progressPppk = prog;
+      else if (this.activeMode === "SNBT") this.progressSnbt = prog;
+      else this.progressStan = prog;
+    }
+    this.saveModeProgress();
+  },
+
   getCurrentProgress() {
-    return this.activeMode === "SNBT" ? this.progressSnbt : this.progressStan;
+    if (this.activeMode === "CPNS") return this.progressSscasn;
+    if (this.activeMode === "PPPK") return this.progressPppk;
+    if (this.activeMode === "SNBT") return this.progressSnbt;
+    return this.progressStan;
   },
 
   getCurrentPool() {
-    return this.activeMode === "SNBT" ? this.snbtPool : this.stanPool;
+    if (this.activeMode === "CPNS") return this.cpnsPool;
+    if (this.activeMode === "PPPK") return this.pppkPool;
+    if (this.activeMode === "SNBT") return this.snbtPool;
+    return this.stanPool;
   },
 
   shuffleArray(arr) {
@@ -67,38 +96,69 @@ const app = {
 
   shuffleQuestionOptions(q) {
     const cloned = JSON.parse(JSON.stringify(q));
-    const idxArr = this.shuffleArray([0, 1, 2, 3, 4]);
+    if (!Array.isArray(q.opsi) || q.opsi.length < 2) return cloned;
+    const len = q.opsi.length;
+    const baseIdx = Array.from({ length: len }, (_, k) => k);
+    const idxArr = this.shuffleArray(baseIdx);
     cloned.opsi = idxArr.map(i => q.opsi[i]);
-    cloned.kunci = idxArr.indexOf(q.kunci);
-    if (Array.isArray(q.skorOpsi) && q.skorOpsi.length === 5) {
+    if (Array.isArray(q.opsiSvg) && q.opsiSvg.length === len) {
+      cloned.opsiSvg = idxArr.map(i => q.opsiSvg[i]);
+    }
+    if (Array.isArray(q.analisisOpsi) && q.analisisOpsi.length === len) {
+      cloned.analisisOpsi = idxArr.map(i => q.analisisOpsi[i]);
+    }
+    if (typeof q.kunci === "number") {
+      cloned.kunci = idxArr.indexOf(q.kunci);
+    } else if (Array.isArray(q.kunciMulti)) {
+      cloned.kunciMulti = q.kunciMulti.map(oldI => idxArr.indexOf(oldI)).sort((a, b) => a - b);
+    }
+    if (Array.isArray(q.skorOpsi) && q.skorOpsi.length === len) {
       cloned.skorOpsi = idxArr.map(i => q.skorOpsi[i]);
-      cloned.kunci = cloned.skorOpsi.indexOf(5);
+      const maxPts = Math.max(...cloned.skorOpsi);
+      cloned.kunci = cloned.skorOpsi.indexOf(maxPts);
     }
     return cloned;
   },
 
   initPools() {
-    this.stanPool = STATIC_QUESTIONS.map(q => this.shuffleQuestionOptions(q));
+    const stanItems = STATIC_QUESTIONS.filter(q => !Array.isArray(q.tracks) || q.tracks.includes("STAN"));
+    const cpnsItems = STATIC_QUESTIONS.filter(q => Array.isArray(q.tracks) && q.tracks.includes("CPNS"));
+    this.stanPool = stanItems.map(q => this.shuffleQuestionOptions(q));
+    this.cpnsPool = cpnsItems.map(q => this.shuffleQuestionOptions(q));
     this.snbtPool = SNBT_QUESTIONS.map(q => this.shuffleQuestionOptions(q));
   },
 
   updateHomeCards() {
-    const stanAns = Object.keys(this.progressStan.answers).length;
-    const stanTot = STATIC_QUESTIONS.length;
+    const stanTot = STATIC_QUESTIONS.filter(q => !Array.isArray(q.tracks) || q.tracks.includes("STAN")).length;
+    const stanAns = Object.keys(this.progressStan.answers || {}).length;
     const stanPct = stanTot ? Math.min(100, Math.round((stanAns / stanTot) * 100)) : 0;
-    document.getElementById("homeStanProgressLabel").textContent = `${stanAns} / ${stanTot} soal (${stanPct}%)`;
-    document.getElementById("homeStanProgressBar").style.width = `${stanPct}%`;
+    const stanLbl = document.getElementById("homeStanProgressLabel");
+    const stanBar = document.getElementById("homeStanProgressBar");
+    if (stanLbl) stanLbl.textContent = `${stanAns} / ${stanTot} soal (${stanPct}%)`;
+    if (stanBar) stanBar.style.width = `${stanPct}%`;
 
-    const snbtAns = Object.keys(this.progressSnbt.answers).length;
+    const cpnsTot = STATIC_QUESTIONS.filter(q => Array.isArray(q.tracks) && q.tracks.includes("CPNS")).length;
+    const cpnsAns = Object.keys(this.progressSscasn.answers || {}).length;
+    const cpnsPct = cpnsTot ? Math.min(100, Math.round((cpnsAns / cpnsTot) * 100)) : 0;
+    const cpnsLbl = document.getElementById("homeCpnsProgressLabel");
+    const cpnsBar = document.getElementById("homeCpnsProgressBar");
+    if (cpnsLbl) cpnsLbl.textContent = `${cpnsAns} / ${cpnsTot} soal (${cpnsPct}%)`;
+    if (cpnsBar) cpnsBar.style.width = `${cpnsPct}%`;
+
+    const snbtAns = Object.keys(this.progressSnbt.answers || {}).length;
     const snbtTot = SNBT_QUESTIONS.length;
     const snbtPct = snbtTot ? Math.min(100, Math.round((snbtAns / snbtTot) * 100)) : 0;
-    document.getElementById("homeSnbtProgressLabel").textContent = `${snbtAns} / ${snbtTot} soal (${snbtPct}%)`;
-    document.getElementById("homeSnbtProgressBar").style.width = `${snbtPct}%`;
+    const snbtLbl = document.getElementById("homeSnbtProgressLabel");
+    const snbtBar = document.getElementById("homeSnbtProgressBar");
+    if (snbtLbl) snbtLbl.textContent = `${snbtAns} / ${snbtTot} soal (${snbtPct}%)`;
+    if (snbtBar) snbtBar.style.width = `${snbtPct}%`;
 
     const s1 = document.getElementById("setStanStat");
     const s2 = document.getElementById("setSnbtStat");
-    if (s1) s1.textContent = `${stanAns} soal terjawab &bull; ${this.progressStan.history.length}x Try-Out`;
-    if (s2) s2.textContent = `${snbtAns} soal terjawab &bull; ${this.progressSnbt.history.length}x Try-Out`;
+    const s3 = document.getElementById("setCpnsStat");
+    if (s1) s1.textContent = `${stanAns} soal terjawab • ${(this.progressStan.history || []).length}x Try-Out`;
+    if (s2) s2.textContent = `${snbtAns} soal terjawab • ${(this.progressSnbt.history || []).length}x Try-Out`;
+    if (s3) s3.textContent = `${cpnsAns} soal terjawab • ${(this.progressSscasn.history || []).length}x Try-Out`;
   },
 
   goHome() {
@@ -130,23 +190,55 @@ const app = {
     document.getElementById("workspaceNav").style.display = "block";
     document.getElementById("homeSwitchBtn").style.display = "inline-flex";
 
-    if (mode === "STAN") {
+    if (mode === "CPNS") {
+      document.getElementById("activeModeBadge").textContent = "MODE SSCASN CPNS";
+      document.getElementById("activeModeSubtitle").textContent = "SSCASN CPNS 2026 — SKD (TWK, TIU, TKP) & Direktori SKB Resmi BKN";
+      document.getElementById("studyModeTitle").textContent = "💡 Mode Belajar — SSCASN CPNS 2026 (Pembahasan 5 Lapis & Indeks Dokumen)";
+      document.getElementById("libraryModeTitle").textContent = "📚 Materi Online Terindeks, Kisi-Kisi 2026 & Direktori SKB — SSCASN CPNS";
+      document.getElementById("libraryModeDesc").textContent = "Rangkuman Materi TWK/TIU/TKP Terindeks, Kisi-Kisi CPNS 2026, Indeks Regulasi Resmi, dan Direktori SKB BKN.";
+      document.getElementById("libraryStanWrap").style.display = "block";
+      document.getElementById("librarySnbtWrap").style.display = "none";
+      document.getElementById("btnGenExtra").style.display = "inline-flex";
+      document.getElementById("studySubtes").innerHTML = `
+        <option value="ALL">Semua Subtes SKD CPNS (TWK, TIU, TKP)</option>
+        <option value="BARU_2026">✨ Fokus BARU 2026 (Induktif, 3 Data, Matriks 3×3, Adaptasi TIK)</option>
+        <option value="TWK">TWK — Tes Wawasan Kebangsaan (30 Soal • PG ≥ 65)</option>
+        <option value="TIU">TIU — Tes Intelegensi Umum (35 Soal • PG ≥ 80)</option>
+        <option value="TKP">TKP — Tes Karakteristik Pribadi (45 Soal • PG ≥ 166)</option>
+      `;
+    } else if (mode === "PPPK") {
+      document.getElementById("activeModeBadge").textContent = "MODE SSCASN PPPK";
+      document.getElementById("activeModeSubtitle").textContent = "SSCASN PPPK 2026 — Manajerial, Sosial Kultural, Wawancara & Teknis";
+      document.getElementById("studyModeTitle").textContent = "💡 Mode Belajar — SSCASN PPPK 2026 (Skor Berbobot 4–1 & Standar Jabatan)";
+      document.getElementById("libraryModeTitle").textContent = "📚 Materi Kompetensi Manajerial, Soskul & Wawancara — SSCASN PPPK";
+      document.getElementById("libraryModeDesc").textContent = "8 Kompetensi Manajerial PermenPAN-RB 38/2017, Perekat Bangsa, dan Simulasi Wawancara Berbasis Komputer.";
+      document.getElementById("libraryStanWrap").style.display = "block";
+      document.getElementById("librarySnbtWrap").style.display = "none";
+      document.getElementById("btnGenExtra").style.display = "none";
+      document.getElementById("studySubtes").innerHTML = `
+        <option value="ALL">Semua Kompetensi PPPK</option>
+        <option value="MANAJERIAL">Kompetensi Manajerial (8 Dimensi • Skor 1–4)</option>
+        <option value="SOSKUL">Kompetensi Sosial Kultural — Perekat Bangsa (Skor 1–4)</option>
+        <option value="WAWANCARA">Wawancara Berbasis Komputer (Integritas &amp; Moralitas • Skor 1–4)</option>
+        <option value="TEKNIS">Kompetensi Teknis Umum ASN</option>
+      `;
+    } else if (mode === "STAN") {
       document.getElementById("activeModeBadge").textContent = "MODE PKN STAN";
-      document.getElementById("activeModeSubtitle").textContent = "SPMB PKN STAN — SKD (TWK, TIU, TKP) + TPA & TBI";
-      document.getElementById("studyModeTitle").textContent = "💡 Mode Belajar — SPMB PKN STAN (Auto-Reset & Catatan Buku)";
-      document.getElementById("libraryModeTitle").textContent = "📚 Perpustakaan Materi, LKS & Bedah Pasal — SPMB PKN STAN";
-      document.getElementById("libraryModeDesc").textContent = "Bedah Pasal UUD 1945, LKS Interaktif SKD, Video YouTube, dan 10 Modul Lengkap.";
+      document.getElementById("activeModeSubtitle").textContent = "SPMB PKN STAN — SKD (TWK, TIU, TKP) + TPA & TBI Seleksi Lanjutan";
+      document.getElementById("studyModeTitle").textContent = "💡 Mode Belajar — SPMB PKN STAN (SKD + TPA/TBI & Pembahasan 5 Lapis)";
+      document.getElementById("libraryModeTitle").textContent = "📚 Perpustakaan Materi, Fiskal/SAP, LKS & Bedah Pasal — SPMB PKN STAN";
+      document.getElementById("libraryModeDesc").textContent = "Bedah Pasal UUD 1945, Fiskal/APBN/SAP PMK 100/2025, LKS Interaktif SKD, TPA & TBI.";
       document.getElementById("libraryStanWrap").style.display = "block";
       document.getElementById("librarySnbtWrap").style.display = "none";
       document.getElementById("btnGenExtra").style.display = "inline-flex";
       document.getElementById("studySubtes").innerHTML = `
         <option value="ALL">Semua Subtes PKN STAN (SKD + TPA/TBI)</option>
-        <option value="SKD">SKD Resmi (TWK, TIU, TKP)</option>
+        <option value="SKD">SKD Resmi PKN STAN (TWK, TIU, TKP • PG 65/80/156)</option>
         <option value="TWK">TWK (Wawasan Kebangsaan)</option>
         <option value="TIU">TIU (Intelegensi Umum)</option>
         <option value="TKP">TKP (Karakteristik Pribadi)</option>
-        <option value="TPA">TPA (Seleksi Lanjutan)</option>
-        <option value="TBI">TBI (Bahasa Inggris)</option>
+        <option value="TPA">TPA (Seleksi Lanjutan I)</option>
+        <option value="TBI">TBI (Bahasa Inggris Seleksi Lanjutan I)</option>
       `;
     } else {
       document.getElementById("activeModeBadge").textContent = "MODE UTBK-SNBT";
@@ -218,9 +310,15 @@ const app = {
 
   generateExtraQuestions() {
     const sub = document.getElementById("studySubtes").value;
-    if (this.activeMode === "STAN") {
+    if (this.activeMode === "CPNS") {
+      const targetSub = ["TWK", "TIU", "TKP", "BARU_2026"].includes(sub) ? sub : "TIU";
+      const batch = QuestionGenerator.generateBySubtes(targetSub, 5, "CPNS").map(q => this.shuffleQuestionOptions(q));
+      this.cpnsPool.unshift(...batch);
+      if (targetSub !== "BARU_2026") document.getElementById("studySubtes").value = targetSub;
+      this.applyStudyFilters();
+    } else if (this.activeMode === "STAN") {
       const targetSub = ["TWK", "TIU", "TKP", "TPA", "TBI"].includes(sub) ? sub : "TIU";
-      const batch = QuestionGenerator.generateBySubtes(targetSub, 5).map(q => this.shuffleQuestionOptions(q));
+      const batch = QuestionGenerator.generateBySubtes(targetSub, 5, "STAN").map(q => this.shuffleQuestionOptions(q));
       this.stanPool.unshift(...batch);
       document.getElementById("studySubtes").value = targetSub;
       this.applyStudyFilters();
@@ -242,7 +340,8 @@ const app = {
 
     let list = pool.filter(q => {
       if (sub === "SKD" && !["TWK", "TIU", "TKP"].includes(q.subtes)) return false;
-      if (sub !== "ALL" && sub !== "SKD" && q.subtes !== sub) return false;
+      if (sub === "BARU_2026" && !q.isBaru2026) return false;
+      if (sub !== "ALL" && sub !== "SKD" && sub !== "BARU_2026" && q.subtes !== sub) return false;
       if (diff !== "ALL" && q.kesulitan !== diff) return false;
       if (kw) {
         const hay = `${q.subtes} ${q.aspek} ${q.topik} ${q.soal} ${q.pembahasan}`.toLowerCase();
@@ -409,7 +508,12 @@ const app = {
 
   closeAutoResetModal(loadFresh) {
     document.getElementById("autoResetModal").classList.remove("open");
-    if (this.activeMode === "STAN") {
+    if (this.activeMode === "CPNS") {
+      this.cpnsPool = this.shuffleArray(this.cpnsPool).map(q => this.shuffleQuestionOptions(q));
+      if (loadFresh) this.cpnsPool.unshift(...QuestionGenerator.generateBySubtes("BARU_2026", 5, "CPNS").map(q => this.shuffleQuestionOptions(q)));
+    } else if (this.activeMode === "PPPK") {
+      this.pppkPool = this.shuffleArray(this.pppkPool).map(q => this.shuffleQuestionOptions(q));
+    } else if (this.activeMode === "STAN") {
       this.stanPool = this.shuffleArray(this.stanPool).map(q => this.shuffleQuestionOptions(q));
       if (loadFresh) this.stanPool.unshift(...QuestionGenerator.generateBatch(5).map(q => this.shuffleQuestionOptions(q)));
     } else {
@@ -853,7 +957,13 @@ const app = {
   /* ==================== PENGATURAN & UTILITAS ==================== */
   resetModeStorage(mode) {
     if (!confirm(`Yakin ingin menghapus seluruh progres & riwayat Try-Out untuk Mode ${mode}?`)) return;
-    if (mode === "STAN") {
+    if (mode === "CPNS") {
+      this.progressSscasn = { answers: {}, index: 0, history: [] };
+      localStorage.removeItem("progress_sscasn");
+    } else if (mode === "PPPK") {
+      this.progressPppk = { answers: {}, index: 0, history: [] };
+      localStorage.removeItem("progress_pppk");
+    } else if (mode === "STAN") {
       this.progressStan = { answers: {}, index: 0, history: [] };
       localStorage.removeItem("progress_pknstan");
     } else {

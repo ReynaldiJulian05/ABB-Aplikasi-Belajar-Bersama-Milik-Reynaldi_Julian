@@ -13,6 +13,7 @@ const DIST = path.join(ROOT, "dist");
 fs.mkdirSync(DIST, { recursive: true });
 
 let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+html = html.replace(/[ \t]*<base\s+href="\/"\s*\/?>\r?\n?/i, "");
 const cssBlocks = [];
 html = html.replace(/[ \t]*<link\s+rel="stylesheet"\s+href="(\.\/src\/css\/[^"]+)"\s*\/>\r?\n?/g, (_, rel) => {
   cssBlocks.push(fs.readFileSync(path.join(ROOT, rel), "utf8").trimEnd());

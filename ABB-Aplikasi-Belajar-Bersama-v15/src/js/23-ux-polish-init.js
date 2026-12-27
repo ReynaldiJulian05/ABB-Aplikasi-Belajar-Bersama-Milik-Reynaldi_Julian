@@ -49,7 +49,7 @@
 
     // Also add inline trigger right beside question action buttons if not yet present
     if (!container.querySelector(".abb-inline-sp-btn")) {
-      const tipBtn = container.querySelector("button[onclick*='studyShowTip']");
+      const tipBtn = container.querySelector("button[onclick*='toggleStudyTip'], button[onclick*='studyShowTip']");
       if (tipBtn && tipBtn.parentElement) {
         const spBtn = document.createElement("button");
         spBtn.type = "button";
@@ -139,7 +139,7 @@
 
     selectMode(mode, initialTab) {
       _prevSelectMode(mode, initialTab);
-      if (mode === "STAN" || mode === "SNBT") {
+      if (mode === "STAN" || mode === "SNBT" || mode === "CPNS" || mode === "PPPK") {
         this.toggleStudyFilterDrawer(false);
         syncStudySummaryPill();
       }

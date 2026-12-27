@@ -388,7 +388,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 4,
     tips: "Cek kata tidak baku: 'resiko' (baku: risiko), 'tehnis' (baku: teknis), 'bertanggungjawab' (harus dipisah: bertanggung jawab), 'antar kementerian' (bentuk terikat 'antar-' ditulis serangkai: antarkementerian).",
-    pembahasan: "Opsi E adalah kalimat baku tanpa kata tidak baku ('risiko' bukan 'resiko', 'teknis' bukan 'tehnis', 'bertanggung jawab' dipisah, 'antarkementerian' dirangkai).",
+    pembahasan: "Kalimat yang benar merupakan kalimat baku tanpa kata tidak baku ('risiko' bukan 'resiko', 'teknis' bukan 'tehnis', 'bertanggung jawab' dipisah, 'antarkementerian' dirangkai).",
     sumberReferensi: "EYD Edisi V & Kamus Besar Bahasa Indonesia (KBBI VI), Badan Bahasa"
   },
   {
@@ -418,7 +418,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0,
     tips: "Huruf kapital dipakai untuk jabatan yang diikuti nama instansi/wilayah ('Menteri Keuangan Republik Indonesia') dan nama gedung resmi ('Gedung Dhanapala').",
-    pembahasan: "Opsi A tepat: jabatan + instansi ditulis kapital, dan nama tempat/gedung resmi ditulis kapital. Pada C 'pulau Jawa' seharusnya 'Pulau Jawa'; D 'Anggaran Pendapatan dan Belanja Negara' seharusnya kapital; E 'bahasa Indonesia' seharusnya 'Indonesia' kapital.",
+    pembahasan: "Kalimat yang tepat memenuhi kaidah huruf kapital jabatan diikuti nama instansi serta nama gedung resmi. Pengecoh keliru karena menulis 'pulau Jawa' (seharusnya 'Pulau Jawa'), menulis nama dokumen resmi negara tanpa huruf kapital, atau menulis 'bahasa indonesia' tanpa kapital pada 'Indonesia'.",
     sumberReferensi: "EYD Edisi V — Penggunaan Huruf Kapital"
   },
   {
@@ -448,7 +448,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0,
     tips: "Anak kalimat yang mendahului induk kalimat ('Meskipun..., ...') wajib dipisah tanda koma. Sebaliknya, sebelum 'bahwa' dan antara subjek-predikat tidak boleh ada koma.",
-    pembahasan: "Opsi A benar karena anak kalimat penghubung intrakalimat ('Meskipun anggaran terbatas') mendahului induk kalimat sehingga dipisahkan tanda koma.",
+    pembahasan: "Kalimat kunci benar karena anak kalimat penghubung intrakalimat ('Meskipun anggaran terbatas') mendahului induk kalimat sehingga dipisahkan tanda koma.",
     sumberReferensi: "EYD Edisi V — Penggunaan Tanda Koma"
   },
 
@@ -1096,7 +1096,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 1, 4],
     tips: "Pelayanan publik bernilai 5 memadukan empati pada kelompok rentan (lansia/disabilitas) dengan kepatuhan SOP antrean.",
-    pembahasan: "Opsi A (skor 5) memberikan solusi cepat, ramah, dan sesuai standar layanan prioritas bagi kelompok rentan tanpa menimbulkan kericuhan antrean reguler.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memberikan solusi cepat, ramah, dan sesuai standar layanan prioritas bagi kelompok rentan tanpa menimbulkan kericuhan antrean reguler.",
     sumberReferensi: "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik"
   },
   {
@@ -1111,7 +1111,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 1, 4],
     tips: "Saat menghadapi komplain emosional: tenangkan emosi (empati) -> jelaskan aturan secara objektif -> tawarkan solusi konkret, jangan melanggar SOP.",
-    pembahasan: "Opsi A (skor 5) menunjukkan pengendalian diri, empati komunikasi publik, kepatuhan prosedur, serta orientasi solusi.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan pengendalian diri, empati komunikasi publik, kepatuhan prosedur, serta orientasi solusi.",
     sumberReferensi: "Kisi-Kisi TKP Pelayanan Publik BKN"
   },
   {
@@ -1126,7 +1126,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "Kunci layanan publik saat gangguan teknis: transparansi informasi + mitigasi alternatif agar masyarakat tidak dirugikan.",
-    pembahasan: "Opsi A (skor 5) memberikan kepastian informasi, menjaga kepercayaan publik, dan mengambil langkah mitigasi proaktif.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memberikan kepastian informasi, menjaga kepercayaan publik, dan mengambil langkah mitigasi proaktif.",
     sumberReferensi: "Kisi-Kisi TKP Pelayanan Publik BKN"
   },
   {
@@ -1141,7 +1141,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "Tolak gratifikasi secara tegas namun tetap santun dan edukatif.",
-    pembahasan: "Opsi A (skor 5) memadukan integritas anti-gratifikasi dengan etika komunikasi pelayanan publik yang santun.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memadukan integritas anti-gratifikasi dengan etika komunikasi pelayanan publik yang santun.",
     sumberReferensi: "Kisi-Kisi TKP Pelayanan Publik & Integritas BKN"
   },
   {
@@ -1156,7 +1156,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 4, 1],
     tips: "Pilih solusi pencegahan di hulu yang mudah dipahami masyarakat awam dan berkelanjutan.",
-    pembahasan: "Opsi A (skor 5) menyelesaikan akar masalah informasi secara sistematis, ramah pengguna, dan efisien.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menyelesaikan akar masalah informasi secara sistematis, ramah pengguna, dan efisien.",
     sumberReferensi: "PermenPAN-RB tentang Standar Pelayanan Publik"
   },
   {
@@ -1171,7 +1171,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 4, 1],
     tips: "Non-diskriminasi adalah asas utama pelayanan publik; tolak perlakuan istimewa secara sopan dan profesional.",
-    pembahasan: "Opsi A (skor 5) menegakkan prinsip kesetaraan layanan publik sambil tetap menjaga komunikasi yang baik.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menegakkan prinsip kesetaraan layanan publik sambil tetap menjaga komunikasi yang baik.",
     sumberReferensi: "UU Nomor 25 Tahun 2009 Pasal 4"
   },
   {
@@ -1186,7 +1186,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Utamakan penyelesaian layanan masyarakat yang sudah hadir di loket dengan mekanisme istirahat bergantian.",
-    pembahasan: "Opsi A (skor 5) menunjukkan dedikasi tinggi terhadap pelayanan publik tanpa mengabaikan ketelitian kerja.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan dedikasi tinggi terhadap pelayanan publik tanpa mengabaikan ketelitian kerja.",
     sumberReferensi: "Kisi-Kisi TKP Pelayanan Publik BKN"
   },
   {
@@ -1201,7 +1201,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 4, 2, 1],
     tips: "Pelayanan edukatif berarti menerjemahkan bahasa birokrasi/regulasi menjadi penjelasan yang mudah dipahami warga.",
-    pembahasan: "Opsi A (skor 5) menunjukkan komunikasi pelayanan yang empatik, edukatif, dan berorientasi pemahaman penerima layanan.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan komunikasi pelayanan yang empatik, edukatif, dan berorientasi pemahaman penerima layanan.",
     sumberReferensi: "Kisi-Kisi TKP Pelayanan Publik BKN"
   },
   {
@@ -1216,7 +1216,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Jejaring kerja bernilai 5 mengedepankan komunikasi proaktif dan bantuan kolaboratif, bukan menyalahkan atau menunggu pasif.",
-    pembahasan: "Opsi A (skor 5) membangun kolaborasi aktif lintas unit untuk memecahkan hambatan bersama.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) membangun kolaborasi aktif lintas unit untuk memecahkan hambatan bersama.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1231,7 +1231,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "Setelah keputusan tim diambil secara demokratis, tinggalkan ego pribadi dan dukung penuh pelaksanaannya.",
-    pembahasan: "Opsi A (skor 5) mencerminkan kedewasaan berjejaring, sportivitas, dan komitmen terhadap tujuan bersama.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) mencerminkan kedewasaan berjejaring, sportivitas, dan komitmen terhadap tujuan bersama.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1246,7 +1246,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 4, 2, 3, 1],
     tips: "Membangun jejaring kerja dimulai dari membuka kanal komunikasi yang hangat, jelas, dan suportif.",
-    pembahasan: "Opsi A (skor 5) proaktif membangun hubungan kerja sama yang konstruktif sejak awal penugasan.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) proaktif membangun hubungan kerja sama yang konstruktif sejak awal penugasan.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1261,7 +1261,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 4, 1],
     tips: "Tawarkan bantuan secara koordinatif (tanyakan bagian mana yang bisa dibantu), bukan mengambil alih tanpa komunikasi.",
-    pembahasan: "Opsi A (skor 5) menunjukkan kepedulian tim dan kerja sama yang menghargai pembagian peran.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan kepedulian tim dan kerja sama yang menghargai pembagian peran.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1276,7 +1276,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 4, 3],
     tips: "Dalam konflik tim, jadilah mediator netral yang memulihkan komunikasi langsung, bukan memihak atau membiarkan.",
-    pembahasan: "Opsi A (skor 5) memulihkan sinergi dan komunikasi sehat dalam jejaring kerja internal.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memulihkan sinergi dan komunikasi sehat dalam jejaring kerja internal.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1291,7 +1291,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 4, 2, 1],
     tips: "Berbagi pengetahuan meningkatkan kapasitas kolektif tim.",
-    pembahasan: "Opsi A (skor 5) memperlihatkan inisiatif kolaboratif untuk meningkatkan kualitas kerja seluruh unit.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memperlihatkan inisiatif kolaboratif untuk meningkatkan kualitas kerja seluruh unit.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1306,7 +1306,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 4, 1],
     tips: "Keterbukaan terhadap umpan balik konstruktif memperkuat kepercayaan dalam jejaring kerja.",
-    pembahasan: "Opsi A (skor 5) mencerminkan sikap terbuka, tidak defensif, dan berorientasi pada kualitas hasil bersama.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) mencerminkan sikap terbuka, tidak defensif, dan berorientasi pada kualitas hasil bersama.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1321,7 +1321,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 4, 1],
     tips: "Dalam tim lintas disiplin, harmonisasi alur kerja dan saling menghargai keahlian adalah kunci nilai 5.",
-    pembahasan: "Opsi A (skor 5) membangun tata kelola kolaborasi yang inklusif dan terstruktur.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) membangun tata kelola kolaborasi yang inklusif dan terstruktur.",
     sumberReferensi: "Kisi-Kisi TKP Jejaring Kerja BKN"
   },
   {
@@ -1336,7 +1336,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "Aspek Sosial Budaya menilai kemampuan adaptasi aktif dan penghormatan terhadap kearifan lokal Nusantara.",
-    pembahasan: "Opsi A (skor 5) menunjukkan kesiapan mental ASN perekat bangsa yang adaptif dan menghargai keberagaman budaya.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan kesiapan mental ASN perekat bangsa yang adaptif dan menghargai keberagaman budaya.",
     sumberReferensi: "Kisi-Kisi TKP Sosial Budaya BKN"
   },
   {
@@ -1351,7 +1351,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 1, 3, 2, 4],
     tips: "Tenggang rasa dan empati tanpa mengorbankan produktivitas rapat adalah indikator nilai tertinggi.",
-    pembahasan: "Opsi A (skor 5) memadukan penghormatan terhadap praktik keagamaan rekan kerja dengan kelancaran agenda kantor.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memadukan penghormatan terhadap praktik keagamaan rekan kerja dengan kelancaran agenda kantor.",
     sumberReferensi: "Kisi-Kisi TKP Sosial Budaya BKN"
   },
   {
@@ -1366,7 +1366,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 4, 1],
     tips: "Hentikan stereotip SARA secara asertif dan santun tanpa menciptakan permusuhan baru.",
-    pembahasan: "Opsi A (skor 5) menjaga kerukunan sosial budaya di tempat kerja secara dewasa dan elegan.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menjaga kerukunan sosial budaya di tempat kerja secara dewasa dan elegan.",
     sumberReferensi: "Kisi-Kisi TKP Sosial Budaya BKN"
   },
   {
@@ -1381,7 +1381,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 1, 4, 2],
     tips: "Partisipasi langsung dalam kehidupan bermasyarakat memperkuat kohesi sosial.",
-    pembahasan: "Opsi A (skor 5) menunjukkan partisipasi aktif dalam tradisi gotong royong dan integrasi dengan masyarakat.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan partisipasi aktif dalam tradisi gotong royong dan integrasi dengan masyarakat.",
     sumberReferensi: "Kisi-Kisi TKP Sosial Budaya BKN"
   },
   {
@@ -1396,7 +1396,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 1, 4],
     tips: "Pendekatan kultural melalui tokoh masyarakat setempat memperlancar penerimaan kebijakan publik.",
-    pembahasan: "Opsi A (skor 5) menghormati struktur sosial budaya lokal sehingga sosialisasi kebijakan berjalan efektif dan harmonis.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menghormati struktur sosial budaya lokal sehingga sosialisasi kebijakan berjalan efektif dan harmonis.",
     sumberReferensi: "Kisi-Kisi TKP Sosial Budaya BKN"
   },
   {
@@ -1411,7 +1411,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 1, 4],
     tips: "Jembatani kendala bahasa dengan ramah melalui bantuan rekan yang fasih bahasa setempat.",
-    pembahasan: "Opsi A (skor 5) menunjukkan sikap inklusif, empatik, dan solutif menghadapi keragaman bahasa daerah.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan sikap inklusif, empatik, dan solutif menghadapi keragaman bahasa daerah.",
     sumberReferensi: "Kisi-Kisi TKP Sosial Budaya BKN"
   },
   {
@@ -1426,7 +1426,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 4, 1, 2, 3],
     tips: "Solidaritas kemanusiaan dan dukungan kerja saat rekan tertimpa musibah mencerminkan nilai sosial budaya yang tinggi.",
-    pembahasan: "Opsi A (skor 5) memadukan empati sosial yang nyata dengan tanggung jawab menjaga keberlangsungan tugas tim.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memadukan empati sosial yang nyata dengan tanggung jawab menjaga keberlangsungan tugas tim.",
     sumberReferensi: "Kisi-Kisi TKP Sosial Budaya BKN"
   },
   {
@@ -1441,7 +1441,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 4, 1],
     tips: "Aspek TIK menilai: cepat belajar teknologi baru + aktif membantu rekan lain beradaptasi.",
-    pembahasan: "Opsi A (skor 5) memperlihatkan literasi digital yang adaptif dan kepedulian membagikan keterampilan TIK kepada rekan kerja.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memperlihatkan literasi digital yang adaptif dan kepedulian membagikan keterampilan TIK kepada rekan kerja.",
     sumberReferensi: "Kisi-Kisi TKP TIK BKN"
   },
   {
@@ -1456,7 +1456,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "Kata sandi akun dinas bersifat pribadi dan tidak boleh dibagikan kepada siapa pun (prinsip keamanan informasi).",
-    pembahasan: "Opsi A (skor 5) menjaga keamanan siber dan akuntabilitas jejak audit digital sekaligus tetap memberikan solusi penyelesaian dokumen.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menjaga keamanan siber dan akuntabilitas jejak audit digital sekaligus tetap memberikan solusi penyelesaian dokumen.",
     sumberReferensi: "Peraturan BSSN tentang Keamanan Informasi SPBE"
   },
   {
@@ -1471,7 +1471,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 1, 3, 4, 2],
     tips: "Waspada social engineering/phishing: jangan klik tautan mencurigakan dan segera lapor ke tim TI resmi.",
-    pembahasan: "Opsi A (skor 5) melindungi sistem informasi instansi dari serangan rekayasa sosial sekaligus mencegah rekan lain menjadi korban.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) melindungi sistem informasi instansi dari serangan rekayasa sosial sekaligus mencegah rekan lain menjadi korban.",
     sumberReferensi: "Kisi-Kisi TKP TIK BKN"
   },
   {
@@ -1486,7 +1486,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Inovasi TIK yang teruji dan dibagikan untuk efisiensi organisasi selalu bernilai 5.",
-    pembahasan: "Opsi A (skor 5) memanfaatkan kompetensi TIK untuk meningkatkan akurasi dan efisiensi kerja kolektif.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memanfaatkan kompetensi TIK untuk meningkatkan akurasi dan efisiensi kerja kolektif.",
     sumberReferensi: "Kisi-Kisi TKP TIK BKN"
   },
   {
@@ -1501,7 +1501,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "Jaga kerahasiaan informasi negara di ruang digital dan laporkan kebocoran melalui jalur resmi.",
-    pembahasan: "Opsi A (skor 5) menjaga kerahasiaan data pemerintah serta bertindak aktif mencegah penyebaran informasi rahasia lebih luas.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menjaga kerahasiaan data pemerintah serta bertindak aktif mencegah penyebaran informasi rahasia lebih luas.",
     sumberReferensi: "UU Nomor 20 Tahun 2023 tentang ASN & Kode Etik Pegawai"
   },
   {
@@ -1516,7 +1516,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Gunakan platform kolaborasi digital resmi instansi (bukan akun pribadi) agar keamanan dan versi dokumen terjaga.",
-    pembahasan: "Opsi A (skor 5) memanfaatkan teknologi kolaborasi resmi secara aman dan terstruktur.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memanfaatkan teknologi kolaborasi resmi secara aman dan terstruktur.",
     sumberReferensi: "Kisi-Kisi TKP TIK BKN"
   },
   {
@@ -1531,7 +1531,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 1, 4],
     tips: "Cek fakta di kanal resmi dan edukasi masyarakat sekitar agar terhindar dari penipuan digital.",
-    pembahasan: "Opsi A (skor 5) menunjukkan literasi digital yang bertanggung jawab dan kepedulian melindungi publik dari hoaks.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan literasi digital yang bertanggung jawab dan kepedulian melindungi publik dari hoaks.",
     sumberReferensi: "Kisi-Kisi TKP TIK BKN"
   },
   {
@@ -1546,7 +1546,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 1, 4],
     tips: "Profesionalisme memprioritaskan tanggung jawab tugas negara yang mendesak di atas agenda hiburan pribadi dengan tetap menjaga kualitas hasil.",
-    pembahasan: "Opsi A (skor 5) menunjukkan komitmen tinggi terhadap tanggung jawab jabatan, ketelitian kerja, dan komunikasi yang baik.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan komitmen tinggi terhadap tanggung jawab jabatan, ketelitian kerja, dan komunikasi yang baik.",
     sumberReferensi: "Kisi-Kisi TKP Profesionalisme BKN"
   },
   {
@@ -1561,7 +1561,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 1, 2, 3, 4],
     tips: "Profesionalisme = akuntabilitas penuh: segera akui kekeliruan secara terbuka dan langsung bawa perbaikannya.",
-    pembahasan: "Opsi A (skor 5) mencegah risiko kesalahan kebijakan sekaligus menunjukkan integritas dan tanggung jawab profesional.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) mencegah risiko kesalahan kebijakan sekaligus menunjukkan integritas dan tanggung jawab profesional.",
     sumberReferensi: "Kisi-Kisi TKP Profesionalisme BKN"
   },
   {
@@ -1576,7 +1576,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 1, 3, 2, 4],
     tips: "Profesionalisme auditor/pengelola keuangan: objektif berdasarkan bukti dan aturan, tidak terpengaruh hubungan personal.",
-    pembahasan: "Opsi A (skor 5) menjaga independensi dan objektivitas profesional tanpa bersikap arogan.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menjaga independensi dan objektivitas profesional tanpa bersikap arogan.",
     sumberReferensi: "Standar Pemeriksaan Keuangan Negara (SPKN)"
   },
   {
@@ -1591,7 +1591,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Gunakan matriks urgensi-kepentingan: dahulukan tugas yang mendesak dan berdampak langsung pada hak orang banyak hari ini.",
-    pembahasan: "Opsi A (skor 5) memperlihatkan kemampuan manajemen waktu dan penentuan prioritas kerja yang rasional.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memperlihatkan kemampuan manajemen waktu dan penentuan prioritas kerja yang rasional.",
     sumberReferensi: "Kisi-Kisi TKP Profesionalisme BKN"
   },
   {
@@ -1606,7 +1606,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "ASN profesional selalu proaktif memutakhirkan pemahaman regulasi sebelum aturan diterapkan.",
-    pembahasan: "Opsi A (skor 5) menunjukkan semangat belajar berkelanjutan dan kesiapan teknis menjalankan tugas.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan semangat belajar berkelanjutan dan kesiapan teknis menjalankan tugas.",
     sumberReferensi: "Kisi-Kisi TKP Profesionalisme BKN"
   },
   {
@@ -1621,7 +1621,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 4, 1],
     tips: "Di bawah tekanan tinggi, sistem kerja terukur (checklist + koordinasi) menjaga kualitas sekaligus ketahanan kerja.",
-    pembahasan: "Opsi A (skor 5) menjamin akuntabilitas keuangan negara tetap terjaga di tengah lonjakan beban kerja.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menjamin akuntabilitas keuangan negara tetap terjaga di tengah lonjakan beban kerja.",
     sumberReferensi: "Kisi-Kisi TKP Profesionalisme BKN"
   },
   {
@@ -1636,7 +1636,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 1, 4],
     tips: "Netralitas ASN berlaku penuh (tidak menghadiri deklarasi/kampanye) dan disampaikan dengan komunikasi yang santun.",
-    pembahasan: "Opsi A (skor 5) mematuhi ketentuan netralitas ASN dalam UU Nomor 20 Tahun 2023 secara tegas dan beretika.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) mematuhi ketentuan netralitas ASN dalam UU Nomor 20 Tahun 2023 secara tegas dan beretika.",
     sumberReferensi: "UU Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara"
   },
   {
@@ -1651,7 +1651,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Profesionalisme ditunjukkan melalui antisipasi risiko sebelum masalah terjadi.",
-    pembahasan: "Opsi A (skor 5) mencerminkan disiplin tinggi, mitigasi risiko, dan tanggung jawab terhadap kelancaran agenda bersama.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) mencerminkan disiplin tinggi, mitigasi risiko, dan tanggung jawab terhadap kelancaran agenda bersama.",
     sumberReferensi: "PP Nomor 94 Tahun 2021 tentang Disiplin Pegawai Negeri Sipil"
   },
   {
@@ -1666,7 +1666,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Anti radikalisme bernilai 5: tegas mempertahankan Pancasila + edukasi dialogis + pelaporan melalui mekanisme resmi instansi.",
-    pembahasan: "Opsi A (skor 5) memadukan ketegasan ideologis, pendekatan dialogis yang bijak, serta pelaporan berjenjang sesuai tata kelola ASN.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memadukan ketegasan ideologis, pendekatan dialogis yang bijak, serta pelaporan berjenjang sesuai tata kelola ASN.",
     sumberReferensi: "SKB 11 Menteri tentang Penanganan Radikalisme ASN"
   },
   {
@@ -1681,7 +1681,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 1, 2, 4],
     tips: "Jangan pasif membiarkan propaganda ekstremisme, namun jangan pula membalas dengan kekerasan/ujaran kebencian.",
-    pembahasan: "Opsi A (skor 5) menunjukkan sikap proaktif memutus penyebaran paham radikal melalui edukasi dan pelaporan resmi.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan sikap proaktif memutus penyebaran paham radikal melalui edukasi dan pelaporan resmi.",
     sumberReferensi: "Pedoman Pencegahan Radikalisme, BNPT"
   },
   {
@@ -1696,7 +1696,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 1, 3, 4],
     tips: "Jaga kekhidmatan upacara terlebih dahulu, lalu lakukan pendekatan persuasif dan pelaporan pembinaan internal.",
-    pembahasan: "Opsi A (skor 5) menegakkan nilai kebangsaan dan penghormatan simbol negara sesuai UU Nomor 24 Tahun 2009 secara tertib dan pembinaan.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menegakkan nilai kebangsaan dan penghormatan simbol negara sesuai UU Nomor 24 Tahun 2009 secara tertib dan pembinaan.",
     sumberReferensi: "UU Nomor 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara"
   },
   {
@@ -1711,7 +1711,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 2, 1, 4],
     tips: "Bentengi diri dari perekrutan kelompok eksklusif/radikal dan lindungi lingkungan sekitar melalui laporan ke otoritas resmi.",
-    pembahasan: "Opsi A (skor 5) menunjukkan ketahanan ideologis pribadi sekaligus tanggung jawab melindungi ekosistem pendidikan kedinasan.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menunjukkan ketahanan ideologis pribadi sekaligus tanggung jawab melindungi ekosistem pendidikan kedinasan.",
     sumberReferensi: "Kisi-Kisi TKP Anti Radikalisme BKN"
   },
   {
@@ -1726,7 +1726,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 2, 3, 4, 1],
     tips: "Konstitusi menjamin hak beribadah setiap warga negara (Pasal 29 ayat 2 UUD 1945) dan melarang tindakan main hakim sendiri.",
-    pembahasan: "Opsi A (skor 5) menjunjung tinggi supremasi hukum, moderasi beragama, dan hak konstitusional seluruh warga negara.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) menjunjung tinggi supremasi hukum, moderasi beragama, dan hak konstitusional seluruh warga negara.",
     sumberReferensi: "UUD NRI Tahun 1945 Pasal 28E & Pasal 29"
   },
   {
@@ -1741,7 +1741,7 @@ const STATIC_QUESTIONS = [
     ],
     kunci: 0, skorOpsi: [5, 3, 4, 1, 2],
     tips: "Pencegahan radikalisme paling efektif melalui edukasi partisipatif, penguatan moderasi, dan literasi digital.",
-    pembahasan: "Opsi A (skor 5) membangun daya tangkal ideologis dan digital pegawai baru secara konstruktif dan sesuai koridor hukum.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) membangun daya tangkal ideologis dan digital pegawai baru secara konstruktif dan sesuai koridor hukum.",
     sumberReferensi: "Kisi-Kisi TKP Anti Radikalisme BKN"
   },
   {
@@ -1754,9 +1754,9 @@ const STATIC_QUESTIONS = [
       "Membalas pendapat tersebut dengan mencela latar belakang golongan pembicara",
       "Mengusulkan diadakannya referendum untuk mengubah bentuk negara kesatuan"
     ],
-    kunci: 0, skorOpsi: [5, 2, 3, 1, 1],
+    kunci: 0, skorOpsi: [5, 2, 4, 3, 1],
     tips: "Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika adalah konsensus dasar yang tidak dapat ditawar oleh aparatur negara.",
-    pembahasan: "Opsi A (skor 5) memperlihatkan komitmen tegas menjaga empat konsensus dasar bernegara dengan argumen yang rasional dan bermartabat.",
+    pembahasan: "Pilihan berskor tertinggi (5 poin) memperlihatkan komitmen tegas menjaga empat konsensus dasar bernegara dengan argumen yang rasional dan bermartabat.",
     sumberReferensi: "Ketetapan MPR & Empat Pilar Kehidupan Berbangsa dan Bernegara"
   },
 
@@ -2280,8 +2280,8 @@ const STATIC_QUESTIONS = [
   {"id": "LIT-TWK-07", "subtes": "TWK", "aspek": "Pilar Negara", "topik": "Kausalitas Asal Mula Pancasila (Kaelan, 2016)", "kesulitan": "Sulit", "soal": "Menurut Prof. Kaelan (mengacu teori kausalitas Notonagoro), nilai-nilai Pancasila sejatinya telah lama hidup dalam adat istiadat, kebudayaan, dan nilai religius bangsa Indonesia sendiri jauh sebelum negara merdeka. Asal mula bahan Pancasila tersebut dikenal dengan istilah...", "opsi": ["Causa materialis", "Causa formalis", "Causa efisien", "Causa finalis", "Causa aksidental"], "kunci": 0, "tips": "4 Causa Pancasila: Materialis (bahan dari budaya/agama bangsa), Formalis (bentuk rumusan di BPUPKI), Efisien (pengesahan oleh PPKI 18 Agt 1945), Finalis (tujuan sebagai dasar negara).", "pembahasan": "Causa materialis (asal mula bahan) menunjukkan bahwa unsur-unsur Pancasila digali dari nilai adat, budaya, dan religiositas bangsa Indonesia sendiri.", "sumberReferensi": "Kaelan. (2016). Pendidikan Pancasila (ISBN 978-979-8658-11-2)", "isBookLit": true},
   {"id": "LIT-TWK-08", "subtes": "TWK", "aspek": "Pilar Negara", "topik": "Susunan Hierarkis-Piramidal Pancasila (Kaelan, 2016)", "kesulitan": "Sedang", "soal": "Pancasila merupakan satu kesatuan sistem nilai yang bersifat hierarkis dan berbentuk piramidal. Makna dari susunan hierarkis-piramidal tersebut adalah...", "opsi": ["Sila-sila yang berada di depan menjiwai dan meliputi sila-sila di belakangnya, sedangkan sila di belakang dijiwai oleh sila-sila sebelumnya", "Sila kelima memiliki kedudukan hukum lebih tinggi daripada sila pertama dalam penyelenggaraan negara", "Setiap sila berdiri sendiri secara terpisah dan dapat diamalkan secara parsial sesuai kepentingan golongan", "Sila pertama hingga keempat dapat diubah melalui amandemen selama sila kelima tetap dipertahankan", "Hanya sila ketiga yang bersifat mengikat secara konstitusional bagi seluruh aparatur negara"], "kunci": 0, "tips": "Hierarkis-piramidal (Kaelan): Sila 1 menjadi basis moral yang menjiwai sila 2, 3, 4, 5 secara berjenjang dan tak terpisahkan.", "pembahasan": "Dalam susunan hierarkis-piramidal, setiap sila di depan mendasari dan menjiwai sila berikutnya (misalnya Kemanusiaan yang Adil dan Beradab dijiwai Ketuhanan YME dan menjiwai Persatuan Indonesia).", "sumberReferensi": "Kaelan. (2016). Pendidikan Pancasila (ISBN 978-979-8658-11-2)", "isBookLit": true},
   {"id": "LIT-TWK-09", "subtes": "TWK", "aspek": "Nasionalisme", "topik": "Penalaran Kasus Nasionalisme Ekonomi (Winartha, 2026)", "kesulitan": "Sedang", "soal": "Dalam era perdagangan digital global, produk impor murah membanjiri lokapasar domestik hingga mengancam keberlangsungan UMKM dalam negeri. Kebijakan pemerintah menerapkan bea masuk anti-dumping serta kewajiban Tingkat Komponen Dalam Negeri (TKDN) pada pengadaan pemerintah merupakan wujud implementasi...", "opsi": ["Nasionalisme ekonomi dan bela negara nonmiliter untuk melindungi kemandirian industri nasional", "Chauvinisme perdagangan yang menutup seluruh hubungan diplomatik dengan negara mitra", "Individualisme ekonomi yang menyerahkan sepenuhnya harga pasar tanpa regulasi negara", "Sentralisme absolut yang menghapuskan peran pemerintah daerah dalam pembinaan UMKM", "Proteksionisme ilegal yang melanggar amanat Pasal 33 UUD NRI Tahun 1945"], "kunci": 0, "tips": "Soal TWK modern berbasis penalaran kasus: cari opsi yang menghubungkan kebijakan fiskal/ekonomi dengan kemandirian bangsa secara proporsional.", "pembahasan": "Penerapan instrumen fiskal (bea masuk anti-dumping) dan afirmasi TKDN merupakan bentuk nyata bela negara di bidang ekonomi serta nasionalisme konstruktif sesuai Pasal 33 UUD 1945.", "sumberReferensi": "Winartha, D. A. (2026). Buku Paten Kisi-Kisi Resmi CPNS 2026 (ISBN 978-623-8618-21-7)", "isBookLit": true},
-  {"id": "LIT-TKP-01", "subtes": "TKP", "aspek": "Profesionalisme", "topik": "Studi Kasus Pengambilan Keputusan Berbasis Data (Winartha, 2026)", "kesulitan": "Sedang", "soal": "Anda diminta menyiapkan rekomendasi alokasi anggaran kegiatan sosialisasi pada dua kecamatan. Pimpinan secara informal menyarankan agar porsi lebih besar diberikan ke kecamatan A karena dekat dengan kantor, padahal data lapangan menunjukkan tingkat ketidakpatuhan wajib pajak jauh lebih tinggi di kecamatan B. Sikap profesional Anda adalah...", "opsi": ["Menyajikan analisis data objektif mengenai urgensi kecamatan B secara santun kepada pimpinan disertai usulan skema pembagian anggaran yang proporsional dan efisien", "Langsung mengikuti saran informal pimpinan tanpa melampirkan data lapangan agar tidak dianggap membantah", "Mengalokasikan seluruh anggaran ke kecamatan B secara diam-diam tanpa mendiskusikannya kembali dengan pimpinan", "Menolak tugas penyusunan rekomendasi tersebut dan menyerahkannya kepada staf lain", "Membagi anggaran sama rata 50:50 tanpa mempertimbangkan temuan data agar aman dari perdebatan"], "kunci": 0, "skorOpsi": [5, 2, 1, 3, 4], "tips": "Profesionalisme modern = berbasis data/fakta + komunikatif santun kepada pimpinan + tetap menghormati hierarki pengambilan keputusan.", "pembahasan": "Opsi A (skor 5) menggabungkan integritas berbasis data, etika komunikasi dengan pimpinan, dan efektivitas penggunaan anggaran negara.", "sumberReferensi": "Winartha, D. A. (2026). Buku Paten Kisi-Kisi Resmi CPNS 2026 (ISBN 978-623-8618-21-7)", "isBookLit": true},
-  {"id": "LIT-TKP-02", "subtes": "TKP", "aspek": "Pelayanan Publik", "topik": "Inklusivitas Layanan Digital bagi Masyarakat Awam (Winartha, 2026)", "kesulitan": "Mudah", "soal": "Instansi Anda mewajibkan pengajuan layanan secara daring, tetapi sebagian warga di wilayah kerja Anda masih terkendala kepemilikan gawai dan literasi internet. Usulan inovatif yang paling mencerminkan orientasi pelayanan publik adalah...", "opsi": ["Menyediakan anjungan mandiri (kiosk) dengan petugas pendamping di ruang layanan serta panduan visual sederhana agar seluruh warga tetap terlayani setara", "Tetap menolak seluruh warga yang belum bisa mengakses aplikasi secara mandiri agar mereka terpaksa belajar", "Membatalkan digitalisasi layanan sepenuhnya dan kembali ke sistem berkas kertas manual", "Meminta warga menggunakan jasa calo atau pihak ketiga di luar kantor untuk mengisikan formulir daring", "Membatasi layanan daring hanya untuk warga berpendidikan sarjana saja"], "kunci": 0, "skorOpsi": [5, 2, 3, 1, 1], "tips": "Transformasi digital pelayanan publik harus tetap inklusif (tidak meninggalkan warga yang gagap teknologi).", "pembahasan": "Opsi A (skor 5) memastikan digitalisasi berjalan seiring dengan inklusivitas pelayanan publik melalui fasilitasi pendampingan di kantor.", "sumberReferensi": "Winartha, D. A. (2026). Buku Paten Kisi-Kisi Resmi CPNS 2026 (ISBN 978-623-8618-21-7)", "isBookLit": true},
+  {"id": "LIT-TKP-01", "subtes": "TKP", "aspek": "Profesionalisme", "topik": "Studi Kasus Pengambilan Keputusan Berbasis Data (Winartha, 2026)", "kesulitan": "Sedang", "soal": "Anda diminta menyiapkan rekomendasi alokasi anggaran kegiatan sosialisasi pada dua kecamatan. Pimpinan secara informal menyarankan agar porsi lebih besar diberikan ke kecamatan A karena dekat dengan kantor, padahal data lapangan menunjukkan tingkat ketidakpatuhan wajib pajak jauh lebih tinggi di kecamatan B. Sikap profesional Anda adalah...", "opsi": ["Menyajikan analisis data objektif mengenai urgensi kecamatan B secara santun kepada pimpinan disertai usulan skema pembagian anggaran yang proporsional dan efisien", "Langsung mengikuti saran informal pimpinan tanpa melampirkan data lapangan agar tidak dianggap membantah", "Mengalokasikan seluruh anggaran ke kecamatan B secara diam-diam tanpa mendiskusikannya kembali dengan pimpinan", "Menolak tugas penyusunan rekomendasi tersebut dan menyerahkannya kepada staf lain", "Membagi anggaran sama rata 50:50 tanpa mempertimbangkan temuan data agar aman dari perdebatan"], "kunci": 0, "skorOpsi": [5, 2, 1, 3, 4], "tips": "Profesionalisme modern = berbasis data/fakta + komunikatif santun kepada pimpinan + tetap menghormati hierarki pengambilan keputusan.", "pembahasan": "Pilihan berskor tertinggi (5 poin) menggabungkan integritas berbasis data, etika komunikasi dengan pimpinan, dan efektivitas penggunaan anggaran negara.", "sumberReferensi": "Winartha, D. A. (2026). Buku Paten Kisi-Kisi Resmi CPNS 2026 (ISBN 978-623-8618-21-7)", "isBookLit": true},
+  {"id": "LIT-TKP-02", "subtes": "TKP", "aspek": "Pelayanan Publik", "topik": "Inklusivitas Layanan Digital bagi Masyarakat Awam (Winartha, 2026)", "kesulitan": "Mudah", "soal": "Instansi Anda mewajibkan pengajuan layanan secara daring, tetapi sebagian warga di wilayah kerja Anda masih terkendala kepemilikan gawai dan literasi internet. Usulan inovatif yang paling mencerminkan orientasi pelayanan publik adalah...", "opsi": ["Menyediakan anjungan mandiri (kiosk) dengan petugas pendamping di ruang layanan serta panduan visual sederhana agar seluruh warga tetap terlayani setara", "Tetap menolak seluruh warga yang belum bisa mengakses aplikasi secara mandiri agar mereka terpaksa belajar", "Membatalkan digitalisasi layanan sepenuhnya dan kembali ke sistem berkas kertas manual", "Meminta warga menggunakan jasa calo atau pihak ketiga di luar kantor untuk mengisikan formulir daring", "Membatasi layanan daring hanya untuk warga berpendidikan sarjana saja"], "kunci": 0, "skorOpsi": [5, 3, 4, 1, 2], "tips": "Transformasi digital pelayanan publik harus tetap inklusif (tidak meninggalkan warga yang gagap teknologi).", "pembahasan": "Pilihan berskor tertinggi (5 poin) memastikan digitalisasi berjalan seiring dengan inklusivitas pelayanan publik melalui fasilitasi pendampingan di kantor.", "sumberReferensi": "Winartha, D. A. (2026). Buku Paten Kisi-Kisi Resmi CPNS 2026 (ISBN 978-623-8618-21-7)", "isBookLit": true},
   {"id": "LIT-TIU-01", "subtes": "TIU", "aspek": "Kemampuan Verbal - Silogisme", "topik": "Kesesatan Berpikir: Undistributed Middle (Mundiri, 2019)", "kesulitan": "Sulit", "soal": "Perhatikan dua premis berikut: (1) Semua pegawai berintegritas melaporkan harta kekayaannya tepat waktu. (2) Sebagian pengusaha swasta melaporkan harta kekayaannya tepat waktu. Berdasarkan kaidah logika formal (silogisme kategoris), simpulan yang sah adalah...", "opsi": ["Tidak dapat ditarik simpulan yang pasti mengenai hubungan antara pegawai berintegritas dan pengusaha swasta", "Sebagian pengusaha swasta pasti merupakan pegawai berintegritas", "Semua pengusaha swasta adalah pegawai berintegritas", "Tidak ada pengusaha swasta yang berintegritas", "Semua pegawai berintegritas adalah pengusaha swasta"], "kunci": 0, "tips": "Hukum Silogisme (Mundiri): Term penengah ('melaporkan harta kekayaan tepat waktu') pada kedua premis sama-sama berstatus predikat afirmatif (partikular/tidak terdistribusi) -> melanggar syarat silogisme, sehingga tidak sah ditarik simpulan!", "pembahasan": "Kedua premis hanya menempatkan kedua kelompok dalam himpunan pelapor tepat waktu tanpa menjamin keduanya beririsan (kesesatan undistributed middle). Maka tidak dapat ditarik simpulan pasti.", "sumberReferensi": "Mundiri. (2019). Logika (ISBN 979-421-398-5)", "isBookLit": true},
   {"id": "LIT-TIU-02", "subtes": "TIU", "aspek": "Kemampuan Verbal - Silogisme", "topik": "Oposisi Proposisi: Kontradiksi (Mundiri, 2019)", "kesulitan": "Sedang", "soal": "Dalam logika tradisional (bujur sangkar oposisi), ingkaran (kontradiksi) yang tepat dari pernyataan 'Tidak ada satu pun berkas pengadaan yang lolos verifikasi tanpa tanda tangan pejabat' adalah...", "opsi": ["Ada berkas pengadaan yang lolos verifikasi tanpa tanda tangan pejabat", "Semua berkas pengadaan lolos verifikasi tanpa tanda tangan pejabat", "Sebagian berkas pengadaan tidak lolos verifikasi tanpa tanda tangan pejabat", "Semua berkas pengadaan memiliki tanda tangan pejabat", "Tidak ada berkas pengadaan yang memerlukan tanda tangan pejabat"], "kunci": 0, "tips": "Kontradiksi proposisi E ('Tidak ada S yang P') adalah proposisi I ('Ada/Sebagian S yang P').", "pembahasan": "Menurut hukum oposisi kontradiktori dalam Logika (Mundiri), negasi dari proposisi universal negatif ('Tidak ada satu pun...') adalah proposisi partikular afirmatif ('Ada / Beberapa...').", "sumberReferensi": "Mundiri. (2019). Logika (ISBN 979-421-398-5)", "isBookLit": true},
   {"id": "LIT-TIU-03", "subtes": "TIU", "aspek": "Kemampuan Verbal - Silogisme", "topik": "Kesesatan Argumentum ad Hominem (Mundiri, 2019)", "kesulitan": "Sedang", "soal": "Dalam sebuah debat kebijakan fiskal, seseorang menolak argumen ekonomi lawannya bukan dengan membantah datanya, melainkan dengan berkata: 'Pendapatnya tidak perlu didengar karena ia masih terlalu muda dan belum pernah menjabat di pusat.' Kesesatan berpikir (fallacy) tersebut disebut...", "opsi": ["Argumentum ad hominem", "Silogisme hipotetis", "Generalisasi induktif", "Modus tollens", "Analogi proporsional"], "kunci": 0, "tips": "Ad hominem = menyerang pribadi/usia/latar belakang pembicara, bukan isi argumennya.", "pembahasan": "Argumentum ad hominem adalah kesesatan logika informal yang menyerang karakter, usia, atau kondisi pribadi lawan bicara alih-alih membantah substansi argumennya.", "sumberReferensi": "Mundiri. (2019). Logika (ISBN 979-421-398-5)", "isBookLit": true},
@@ -2294,12 +2294,25 @@ const STATIC_QUESTIONS = [
   {"id": "LIT-TPA-06", "subtes": "TPA", "aspek": "TPA Kuantitatif - Perbandingan", "topik": "Perbandingan Bertingkat 3 Variabel (Praja Edukasi, 2019)", "kesulitan": "Sedang", "soal": "Perbandingan uang A dan B adalah 2 : 3, sedangkan perbandingan uang B dan C adalah 4 : 5. Jika jumlah uang A, B, dan C adalah Rp700.000,00, maka selisih uang C dan A adalah...", "opsi": ["Rp140.000,00", "Rp120.000,00", "Rp160.000,00", "Rp100.000,00", "Rp180.000,00"], "kunci": 0, "tips": "Samakan rasio B (KPK 3 dan 4 = 12): A : B : C = 8 : 12 : 15 (total 35 bagian). 1 bagian = 700.000/35 = 20.000 -> selisih C - A = 7 × 20.000!", "pembahasan": "A : B = 8 : 12 dan B : C = 12 : 15 => A : B : C = 8 : 12 : 15 (jumlah rasio = 35). Selisih C - A = ((15 - 8)/35) × 700.000 = (7/35) × 700.000 = Rp140.000,00.", "sumberReferensi": "Praja Edukasi. (2019). Panduan Resmi Tes SPMB PKN STAN (ISBN 978-602-6320-68-1)", "isBookLit": true},
   {"id": "LIT-TIU-05", "subtes": "TIU", "aspek": "Kemampuan Numerik - Berhitung", "topik": "Trik Akar Bersusun / Faktorisasi (Praja Edukasi, 2019)", "kesulitan": "Sedang", "soal": "Jika a = 12,5% dari 80 dan b = √(64 + 36) + 2³, maka hubungan yang tepat antara a dan b adalah...", "opsi": ["b = a + 8", "a = b", "a > b", "b = 2a", "a = b - 10"], "kunci": 0, "tips": "12,5% = 1/8 -> a = 10. Sedangkan √100 + 8 = 18 -> b = 18, jadi b = a + 8.", "pembahasan": "a = (1/8) × 80 = 10. b = √100 + 8 = 10 + 8 = 18. Maka b = a + 8.", "sumberReferensi": "Praja Edukasi. (2019). Panduan Resmi Tes SPMB PKN STAN (ISBN 978-602-6320-68-1)", "isBookLit": true},
   {"id": "LIT-TPA-07", "subtes": "TPA", "aspek": "TPA Kuantitatif - Eksponen & Akar", "topik": "Sifat Pangkat Pecahan (Modul Resmi SPMB STAN, 2019)", "kesulitan": "Sedang", "soal": "Hasil dari 27^(2/3) + 16^(3/4) - 25^(1/2) adalah...", "opsi": ["12", "14", "10", "16", "8"], "kunci": 0, "tips": "Ubah basis ke pangkat prima: 27 = 3³, 16 = 2⁴, 25 = 5² agar penyebut pangkatnya langsung habis dicoret!", "pembahasan": "(3³)^(2/3) + (2⁴)^(3/4) - (5²)^(1/2) = 3² + 2³ - 5¹ = 9 + 8 - 5 = 12.", "sumberReferensi": "Tim Garuda Eduka. (2019). Modul Resmi SPMB PKN STAN: Edisi Super Lengkap (ISBN 978-602-5710-31-5)", "isBookLit": true},
-  {"id": "LIT-TKP-03", "subtes": "TKP", "aspek": "Jejaring Kerja", "topik": "Kolaborasi Lintas Instansi Daerah (Modul Resmi SPMB STAN, 2019)", "kesulitan": "Sedang", "soal": "Anda ditugaskan mewakili kantor pelayanan perbendaharaan dalam forum rekonsiliasi data bersama pemerintah daerah. Di tengah rapat, terjadi silang pendapat tajam mengenai perbedaan format laporan antara kedua instansi. Sikap Anda adalah...", "opsi": ["Menengahi diskusi dengan memetakan titik perbedaan format secara objektif dan mengusulkan pemetaan konversi data bersama agar rekonsiliasi tetap tuntas sesuai aturan", "Bersikeras mempertahankan format kantor Anda dan menutup ruang diskusi hingga pihak daerah mengalah", "Meminta rapat dibubarkan sementara karena suasana dinilai tidak kondusif", "Mengikuti saja format pihak daerah meskipun tidak sesuai dengan standar pelaporan pusat", "Tetap diam di belakang agar tidak terlibat dalam perdebatan antarinstansi"], "kunci": 0, "skorOpsi": [5, 2, 3, 1, 4], "tips": "Jejaring kerja lintas instansi bernilai 5 = solutif, menjembatani perbedaan teknis tanpa melanggar standar regulasi.", "pembahasan": "Opsi A (skor 5) menjaga sinergi kelembagaan sekaligus memastikan kepatuhan standar pelaporan keuangan negara.", "sumberReferensi": "Tim Garuda Eduka. (2019). Modul Resmi SPMB PKN STAN: Edisi Super Lengkap (ISBN 978-602-5710-31-5)", "isBookLit": true},
+  {"id": "LIT-TKP-03", "subtes": "TKP", "aspek": "Jejaring Kerja", "topik": "Kolaborasi Lintas Instansi Daerah (Modul Resmi SPMB STAN, 2019)", "kesulitan": "Sedang", "soal": "Anda ditugaskan mewakili kantor pelayanan perbendaharaan dalam forum rekonsiliasi data bersama pemerintah daerah. Di tengah rapat, terjadi silang pendapat tajam mengenai perbedaan format laporan antara kedua instansi. Sikap Anda adalah...", "opsi": ["Menengahi diskusi dengan memetakan titik perbedaan format secara objektif dan mengusulkan pemetaan konversi data bersama agar rekonsiliasi tetap tuntas sesuai aturan", "Bersikeras mempertahankan format kantor Anda dan menutup ruang diskusi hingga pihak daerah mengalah", "Meminta rapat dibubarkan sementara karena suasana dinilai tidak kondusif", "Mengikuti saja format pihak daerah meskipun tidak sesuai dengan standar pelaporan pusat", "Tetap diam di belakang agar tidak terlibat dalam perdebatan antarinstansi"], "kunci": 0, "skorOpsi": [5, 2, 3, 1, 4], "tips": "Jejaring kerja lintas instansi bernilai 5 = solutif, menjembatani perbedaan teknis tanpa melanggar standar regulasi.", "pembahasan": "Pilihan berskor tertinggi (5 poin) menjaga sinergi kelembagaan sekaligus memastikan kepatuhan standar pelaporan keuangan negara.", "sumberReferensi": "Tim Garuda Eduka. (2019). Modul Resmi SPMB PKN STAN: Edisi Super Lengkap (ISBN 978-602-5710-31-5)", "isBookLit": true},
   {"id": "LIT-TBI-01", "subtes": "TBI", "aspek": "TBI - Structure", "topik": "Longman Skill 3: Appositives (Phillips, 2003)", "kesulitan": "Mudah", "soal": "______, George, is attending the financial management lecture this morning.", "opsi": ["My friend", "Happily", "Because of the time", "Right now", "He is my friend"], "kunci": 0, "tips": "Perhatikan tanda dua koma (', George,'): 'George' adalah appositive (keterangan tambahan), sehingga posisi sebelum koma pertama membutuhkan Subjek (noun phrase)!", "pembahasan": "Sesuai Longman Skill 3, kata benda yang diapit dua koma ('George') berfungsi sebagai appositive, bukan subjek utama. Maka kalimat membutuhkan subjek kata benda 'My friend'.", "sumberReferensi": "Phillips, D. (2003). Longman Preparation Course for the TOEFL Test: The Paper Test (Skill 3, ISBN 0-13-140886-0)", "isBookLit": true},
   {"id": "LIT-TBI-02", "subtes": "TBI", "aspek": "TBI - Structure", "topik": "Longman Skill 13: Reduced Adjective Clauses (Phillips, 2003)", "kesulitan": "Sedang", "soal": "The fiscal policy document ______ on the minister's desk contains the revised revenue projections for next year.", "opsi": ["lying", "is lying", "lain", "lies", "to lying"], "kunci": 0, "tips": "Kalimat sudah memiliki verb utama ('contains'). Bentuk reduksi aktif dari 'which is lying on the desk' adalah present participle 'lying'.", "pembahasan": "Sesuai Longman Skill 13, klausa ajektiva aktif 'which is lying' direduksi dengan menghilangkan 'which is', menyisakan 'lying'.", "sumberReferensi": "Phillips, D. (2003). Longman Preparation Course for the TOEFL Test: The Paper Test (Skill 13, ISBN 0-13-140886-0)", "isBookLit": true},
   {"id": "LIT-TBI-03", "subtes": "TBI", "aspek": "TBI - Structure", "topik": "Longman Skill 18: Inverted Subject-Verb in Conditionals (Phillips, 2003)", "kesulitan": "Sulit", "soal": "______ more time to audit the regional accounts, the inspectors would uncover every minor discrepancy.", "opsi": ["Were they given", "If they are given", "They were given", "Have they been given", "Should they gave"], "kunci": 0, "tips": "Main clause 'would uncover' = Conditional Type 2. Inversi tanpa 'if' untuk Tipe 2 selalu diawali 'Were + S + ...'.", "pembahasan": "Sesuai Longman Skill 18, Conditional Type 2 pasif ('If they were given...') dapat diinversi dengan menghilangkan 'if' dan memindahkan 'Were' ke depan subjek: 'Were they given'.", "sumberReferensi": "Phillips, D. (2003). Longman Preparation Course for the TOEFL Test: The Paper Test (Skill 18, ISBN 0-13-140886-0)", "isBookLit": true},
   {"id": "LIT-TBI-04", "subtes": "TBI", "aspek": "TBI - Structure", "topik": "Troublesome Verbs: Raise vs Rise (Azar, 2002)", "kesulitan": "Sedang", "soal": "Because global energy prices have steadily ______ over the past quarter, the logistics company decided to ______ its shipping rates.", "opsi": ["risen; raise", "raised; rise", "rose; raise", "risen; rise", "raised; raised"], "kunci": 0, "tips": "'Rise' (rose-risen) adalah intransitif (naik sendiri, tanpa objek); 'Raise' (raised-raised) adalah transitif (menaikkan sesuatu, butuh objek 'its shipping rates').", "pembahasan": "Celah pertama setelah 'have steadily' tanpa objek membutuhkan V3 intransitif 'risen'. Celah kedua setelah 'to' yang diikuti objek 'its shipping rates' membutuhkan V1 transitif 'raise'.", "sumberReferensi": "Azar, B. S. (2002). Understanding and Using English Grammar, 3rd ed. (Ch. 2-9, ISBN 0-13-097605-9)", "isBookLit": true},
   {"id": "LIT-TBI-05", "subtes": "TBI", "aspek": "TBI - Structure", "topik": "Used to vs Be Used to + Gerund (Azar, 2002)", "kesulitan": "Mudah", "soal": "After working at the customs inspection post for three years, the young officer is completely used to ______ under tight deadlines.", "opsi": ["operating", "operate", "operated", "be operate", "operates"], "kunci": 0, "tips": "Bedakan: 'used to + V1' (kebiasaan masa lalu) vs 'be/get used to + V-ing/Noun' (terbiasa melakukan sesuatu).", "pembahasan": "Karena terdapat 'is' sebelum 'used to' ('is completely used to'), kata 'to' berfungsi sebagai preposisi sehingga wajib diikuti Gerund 'operating'.", "sumberReferensi": "Azar, B. S. (2002). Understanding and Using English Grammar, 3rd ed. (Ch. 14-3, ISBN 0-13-097605-9)", "isBookLit": true},
-  {"id": "LIT-TBI-06", "subtes": "TBI", "aspek": "TBI - Written Expression", "topik": "Cliffs TOEFL: 'Another' vs 'Other' (Pyle & Page, 1995)", "kesulitan": "Sedang", "soal": "Identify the incorrect part in the sentence: 'Although the committee reviewed three budget proposals this morning, another two proposals remain to be evaluated tomorrow.' (Wait: choose the sentence with an error in 'another/other' usage!)\nManakah kalimat berikut yang memiliki KESALAHAN penggunaan 'another/other'?", "opsi": ["The auditor requested another financial statements from the regional branch.", "The auditor requested another financial statement from the regional branch.", "The auditor requested other financial statements from the regional branch.", "The auditor requested another two financial statements from the regional branch.", "The auditor requested the other financial statements from the regional branch."], "kunci": 0, "tips": "'Another' langsung diikuti kata benda TUNGGAL ('another statement') atau angka + jamak ('another two statements'). Tidak boleh langsung diikuti jamak tanpa angka ('another statements' = SALAH)!", "pembahasan": "Sesuai kaidah Cliffs TOEFL & Azar, 'another' berarti 'one more' sehingga tidak boleh langsung diikuti kata benda jamak ('financial statements') tanpa penanda jumlah/angka di antaranya.", "sumberReferensi": "Pyle, M. A., & Page, M. E. M. (1995). Cliffs TOEFL Preparation Guide, 5th ed. (ISBN 0-8220-2081-5)", "isBookLit": true}
+  {"id": "LIT-TBI-06", "subtes": "TBI", "aspek": "TBI - Written Expression", "topik": "Cliffs TOEFL: 'Another' vs 'Other' (Pyle & Page, 1995)", "kesulitan": "Sedang", "soal": "Choose the sentence that contains a grammatical ERROR in the use of 'another' or 'other':", "opsi": ["The auditor requested another financial statements from the regional branch.", "The auditor requested another financial statement from the regional branch.", "The auditor requested other financial statements from the regional branch.", "The auditor requested another two financial statements from the regional branch.", "The auditor requested the other financial statements from the regional branch."], "kunci": 0, "tips": "'Another' langsung diikuti kata benda TUNGGAL ('another statement') atau angka + jamak ('another two statements'). Tidak boleh langsung diikuti jamak tanpa angka ('another statements' = SALAH)!", "pembahasan": "Sesuai kaidah Cliffs TOEFL & Azar, 'another' berarti 'one more' sehingga tidak boleh langsung diikuti kata benda jamak ('financial statements') tanpa penanda jumlah/angka di antaranya.", "sumberReferensi": "Pyle, M. A., & Page, M. E. M. (1995). Cliffs TOEFL Preparation Guide, 5th ed. (ISBN 0-8220-2081-5)", "isBookLit": true}
 ];
+
+/* Tag STATIC_QUESTIONS secara otomatis:
+   - TPA, TBI, dan soal yang secara spesifik menyebut PKN STAN / ikatan dinas -> tracks: ["STAN"]
+   - Soal SKD umum (TWK, TIU, TKP) -> tracks: ["CPNS", "STAN"] (dibagi selektif tanpa menggabung kedua mode) */
+STATIC_QUESTIONS.forEach(function tagInitialStanTracks(q) {
+  if (Array.isArray(q.tracks) && q.tracks.length) return;
+  const hay = `${q.topik || ""} ${q.soal || ""}`;
+  if (q.subtes === "TPA" || q.subtes === "TBI" || /PKN\s*STAN|mahasiswa\s+ikatan\s+dinas/i.test(hay)) {
+    q.tracks = ["STAN"];
+  } else {
+    q.tracks = ["CPNS", "STAN"];
+  }
+});
 

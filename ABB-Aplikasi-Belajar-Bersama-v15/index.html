@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v15 Modular + PWA)</title>
-  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk SD (Kelas 1–6), UTBK-SNBT (7 subtes), dan SPMB PKN STAN (SKD). Dilengkapi generator soal, LKS, Try-Out, TTS Pro, mode cetak A4/Custom, dan 196 referensi IEEE terverifikasi." />
+  <base href="/" />
+  <title>ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v18 Modular + PWA)</title>
+  <meta name="description" content="ABB — Aplikasi Belajar Bersama 100% gratis & offline untuk Jalur Sekolah (SD, SMP, SMA, UTBK-SNBT), SSCASN (CPNS & PPPK), dan Kedinasan (SPMB PKN STAN). Dilengkapi 302 referensi IEEE terverifikasi." />
   <meta name="author" content="Reynaldi Julian" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v15 Modular + PWA)" />
-  <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, UTBK-SNBT, dan SPMB PKN STAN dengan 196 daftar pustaka IEEE terverifikasi." />
+  <meta property="og:title" content="ABB — Aplikasi Belajar Bersama by Reynaldi Julian (v18 Modular + PWA)" />
+  <meta property="og:description" content="Platform belajar mandiri 100% gratis & offline untuk SD Kelas 1–6, SMP, SMA, UTBK-SNBT, SSCASN CPNS/PPPK, dan SPMB PKN STAN dengan 302 daftar pustaka IEEE terverifikasi." />
   <meta property="og:url" content="https://abb-aplikasi-belajar-bersama-milik-reynaldi-julian.reynaldijulian05.workers.dev/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Crect x='10' y='14' width='20' height='36' rx='3' fill='%23f59e0b'/%3E%3Crect x='34' y='14' width='20' height='36' rx='3' fill='%23ffffff'/%3E%3Ctext x='32' y='40' font-family='Segoe UI,sans-serif' font-size='15' font-weight='900' text-anchor='middle' fill='%230f172a'%3EABB%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
@@ -24,6 +25,7 @@
   <link rel="stylesheet" href="./src/css/05-print.css" />
   <link rel="stylesheet" href="./src/css/06-v16-smp-sma-ux.css" />
   <link rel="stylesheet" href="./src/css/07-v17-labs-search-dark.css" />
+  <link rel="stylesheet" href="./src/css/08-v18-sscasn-router-workspace.css" />
 </head>
 <body>
 
@@ -146,7 +148,7 @@
     <button class="tab-btn" data-tab="materi" onclick="app.switchTab('materi')">📚 2. Perpustakaan Materi, LKS &amp; Video</button>
     <button class="tab-btn" data-tab="tryout" onclick="app.switchTab('tryout')">⏱️ 3. Mode Try-Out</button>
     <button class="tab-btn" data-tab="analitik" onclick="app.switchTab('analitik')">📊 4. Analitik, Buku Salah &amp; Catatan</button>
-    <button class="tab-btn" data-tab="referensi" onclick="app.switchTab('referensi')">📖 5. Daftar Pustaka IEEE (196)</button>
+    <button class="tab-btn" data-tab="referensi" onclick="app.switchTab('referensi')">📖 5. Daftar Pustaka IEEE (302)</button>
     <button class="tab-btn" data-tab="pengaturan" onclick="app.switchTab('pengaturan')">⚙️ 6. Pengaturan &amp; Profil</button>
   </div>
 </nav>
@@ -172,9 +174,76 @@
       🛡️ <strong>PERINGATAN 100% GRATIS — DILARANG DIPERJUALBELIKAN:</strong> <strong>ABB — Aplikasi Belajar Bersama</strong> dibuat &amp; dibagikan secara <strong>cuma-cuma</strong> oleh <strong>Reynaldi Julian</strong>. Jika Anda membayar untuk mendapatkan file ini di <em>marketplace</em>/lokapasar daring atau grup berbayar, Anda telah ditipu — segera ajukan <strong><em>refund</em></strong> dan laporkan penjual ke <a href="mailto:reynaldijulian05@gmail.com" style="color:var(--primary); font-weight:700; text-decoration:underline;">reynaldijulian05@gmail.com</a>.
     </div>
 
+    <!-- Filter Kategori & Pencarian Cepat (v18) -->
+    <div class="home-toolbar-v18 no-print">
+      <div class="home-filter-pills">
+        <button type="button" class="home-pill active" data-cat="ALL" onclick="app.filterHomeCategories('ALL')">✨ Semua Jalur</button>
+        <button type="button" class="home-pill" data-cat="sekolah" onclick="app.filterHomeCategories('sekolah')">📚 Sekolah &amp; SNBT</button>
+        <button type="button" class="home-pill" data-cat="sscasn" onclick="app.filterHomeCategories('sscasn')">🛡️ SSCASN (CPNS/PPPK)</button>
+        <button type="button" class="home-pill" data-cat="kedinasan" onclick="app.filterHomeCategories('kedinasan')">🏛️ Kedinasan &amp; STAN</button>
+      </div>
+      <input type="search" class="home-search-input" placeholder="🔍 Cari jalur (CPNS, STAN, SKB, TKA, SD)..." oninput="app.searchHomeCards(this.value)" />
+    </div>
+
+    <!-- 3 Kartu Kategori Hierarkis (v18 — Terpisah & URL Bersih) -->
+    <div class="home-cat-grid">
+      <div class="home-cat-card cat-sekolah" data-home-cat="sekolah">
+        <div>
+          <span class="badge" style="background:#d1fae5;color:#065f46;">/sekolah</span>
+          <h3>📚 Jalur Sekolah — Kurikulum Merdeka</h3>
+          <p>Terbuka 3 halaman rapi: <strong>SD (Kelas 1–6)</strong>, <strong>SMP (Kelas 7–9)</strong>, dan <strong>SMA (Kelas 10–12 + UTBK-SNBT)</strong> serta Mode TKA &amp; Guru.</p>
+          <div class="home-cat-tags">
+            <span class="home-cat-tag">SD K1–K6</span>
+            <span class="home-cat-tag">SMP K7–K9</span>
+            <span class="home-cat-tag">SMA K10–K12</span>
+            <span class="home-cat-tag">UTBK-SNBT</span>
+            <span class="home-cat-tag">TKA</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" style="background:#059669;border-color:#059669;justify-content:center;" onclick="AbbRouter ? AbbRouter.navigate('/sekolah') : app.openCategoryPage('sekolah')">📂 Buka Jalur Sekolah</button>
+      </div>
+      <div class="home-cat-card cat-sscasn" data-home-cat="sscasn">
+        <div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="badge" style="background:#fee2e2;color:#991b1b;">/cpns</span>
+            <span class="badge-baru-2026">✨ BARU 2026</span>
+          </div>
+          <h3>🛡️ Jalur SSCASN — CPNS &amp; PPPK</h3>
+          <p><strong>Terpisah dari PKN STAN!</strong> KepmenPAN-RB 674/2026 (<strong>TKP ≥ 166</strong>), Indeks Dokumen, <strong>Direktori SKB BKN</strong>, Mode PPPK &amp; Psikotes.</p>
+          <div class="home-cat-tags">
+            <span class="home-cat-tag">SKD 2026</span>
+            <span class="home-cat-tag">Materi TWK/TIU/TKP</span>
+            <span class="home-cat-tag">SKB</span>
+            <span class="home-cat-tag">PPPK</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;background:#dc2626;border-color:#dc2626;justify-content:center;" onclick="AbbRouter ? AbbRouter.navigate('/cpns') : app.openTrackWorkspace('CPNS','dashboard')">🚀 Buka SSCASN CPNS</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter ? AbbRouter.navigate('/pppk') : app.openExpansionPanel('pppk')">PPPK</button>
+        </div>
+      </div>
+      <div class="home-cat-card cat-kedinasan" data-home-cat="kedinasan">
+        <div>
+          <span class="badge" style="background:#e0e7ff;color:#1e3a8a;">/pkn-stan</span>
+          <h3>🏛️ Jalur Kedinasan — SPMB PKN STAN</h3>
+          <p><strong>Terpisah dari CPNS!</strong> KepmenPAN-RB 406/2026 (<strong>TKP ≥ 156</strong>), TPA &amp; TBI Seleksi Lanjutan, Pustaka Fiskal/SAP, &amp; <strong>8 Kedinasan</strong>.</p>
+          <div class="home-cat-tags">
+            <span class="home-cat-tag">SKD STAN</span>
+            <span class="home-cat-tag">TPA &amp; TBI</span>
+            <span class="home-cat-tag">SAP PMK 100/2025</span>
+            <span class="home-cat-tag">8 Kedinasan</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;" onclick="AbbRouter ? AbbRouter.navigate('/pkn-stan') : app.openTrackWorkspace('STAN','dashboard')">🚀 Buka PKN STAN</button>
+          <button type="button" class="btn btn-sm" onclick="AbbRouter ? AbbRouter.navigate('/kedinasan') : app.openExpansionPanel('kedinasan')">8 Kedinasan</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Jalur 1: Sekolah Kurikulum Merdeka (SD, SMP, SMA) -->
-    <div class="home-tracks-section-label">📚 Jalur Sekolah — Kurikulum Merdeka (SD, SMP &amp; SMA)</div>
-    <div class="grid-3" style="margin-bottom:18px;">
+    <div class="home-tracks-section-label" data-home-cat="sekolah">📚 Jalur Sekolah — Kurikulum Merdeka (SD, SMP &amp; SMA)</div>
+    <div class="grid-3" style="margin-bottom:18px;" data-home-cat="sekolah">
       <!-- Kartu SD -->
       <div class="mode-card mode-card-sd">
         <div>
@@ -307,7 +376,7 @@
 
     <!-- Akses Cepat Daftar Pustaka & Pengaturan dari Beranda -->
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
-      <button class="btn" onclick="app.openGlobalTab('referensi')">📖 Buka 196 Daftar Pustaka Standar IEEE Terverifikasi ([1]–[196])</button>
+      <button class="btn" onclick="app.openGlobalTab('referensi')">📖 Buka 302 Daftar Pustaka Standar IEEE Terverifikasi ([1]–[302])</button>
       <button class="btn" onclick="app.openGlobalTab('pengaturan')">⚙️ Pengaturan, Reset Progres &amp; Profil Pembuat</button>
     </div>
 
@@ -1716,16 +1785,21 @@
         <input type="text" id="refSearchInput" placeholder="🔍 Cari penulis, tahun, jurnal, UU, DOI, atau kata kunci (mis. Kurdi, Rohrer, Durstenfeld, 2025, SIBI)..." oninput="app.renderReferences(app.activeRefFilter || 'ALL')" />
       </div>
 
-      <!-- Filter Tab per Kategori/Mode (Standar IEEE) -->
+      <!-- Filter Tab per Kategori/Mode (Standar IEEE [1]–[302]) -->
       <div class="subnav-pills no-print">
-        <button class="subnav-pill active" id="refTabALL" onclick="app.renderReferences('ALL')">📚 Semua ([1]–[196])</button>
-        <button class="subnav-pill" id="refTabSD" onclick="app.renderReferences('SD')">🎒 SD &amp; Kurikulum (102)</button>
-        <button class="subnav-pill" id="refTabSNBT" onclick="app.renderReferences('SNBT')">🎓 UTBK-SNBT (17)</button>
-        <button class="subnav-pill" id="refTabSTAN" onclick="app.renderReferences('STAN')">🏛️ SPMB PKN STAN (15)</button>
-        <button class="subnav-pill" id="refTabPSY" onclick="app.renderReferences('PSY')">🧠 Psikologi &amp; Psikometri (43)</button>
-        <button class="subnav-pill" id="refTabAIG" onclick="app.renderReferences('AIG')">⚙️ AIG &amp; Algoritma (8)</button>
-        <button class="subnav-pill" id="refTabHKI" onclick="app.renderReferences('HKI')">⚖️ HKI &amp; Standar Web (11)</button>
+        <button class="subnav-pill active" id="refTabALL" onclick="app.renderReferences('ALL')">📚 Semua ([1]–[302])</button>
+        <button class="subnav-pill" id="refTabCPNS" onclick="app.renderReferences('CPNS')">🛡️ SSCASN CPNS</button>
+        <button class="subnav-pill" id="refTabPPPK" onclick="app.renderReferences('PPPK')">🤝 PPPK</button>
+        <button class="subnav-pill" id="refTabSTAN" onclick="app.renderReferences('STAN')">🏛️ PKN STAN</button>
+        <button class="subnav-pill" id="refTabKEDINASAN" onclick="app.renderReferences('KEDINASAN')">🎖️ Kedinasan</button>
+        <button class="subnav-pill" id="refTabSNBT" onclick="app.renderReferences('SNBT')">🎓 UTBK-SNBT</button>
+        <button class="subnav-pill" id="refTabSD" onclick="app.renderReferences('SD')">🎒 SD</button>
+        <button class="subnav-pill" id="refTabSEKOLAH" onclick="app.renderReferences('SEKOLAH')">📚 Sekolah</button>
+        <button class="subnav-pill" id="refTabPSY" onclick="app.renderReferences('PSY')">🧠 Psikometri</button>
+        <button class="subnav-pill" id="refTabA11Y" onclick="app.renderReferences('A11Y')">♿ WCAG/A11Y</button>
+        <button class="subnav-pill" id="refTabINTL" onclick="app.renderReferences('INTL')">🌐 Internasional</button>
       </div>
+      <div id="refResultCount" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;font-weight:600;"></div>
 
       <div id="referencesContainer"></div>
 
@@ -2261,6 +2335,16 @@
 <script src="./src/js/26-global-search.js"></script>
 <script src="./src/js/27-smpsma-labs-lks.js"></script>
 <script src="./src/js/28-tryout-pacing-remedial.js"></script>
+<script src="./src/js/29-abb-router.js"></script>
+<script src="./src/js/30-sscasn-doc-index.js"></script>
+<script src="./src/js/31-sscasn-bank-2026.js"></script>
+<script src="./src/js/32-skb-catalog.js"></script>
+<script src="./src/js/33-lazy-loader.js"></script>
+<script src="./src/js/34-refs-sscasn-ieee.js"></script>
+<script src="./src/js/35-bm25-search.js"></script>
+<script src="./src/js/36-sscasn-workspace-ui.js"></script>
+<script src="./src/js/37-tryout-cat-2026.js"></script>
+<script src="./src/js/38-expansion-suites.js"></script>
 <script src="./src/js/19-pwa-runtime.js"></script>
 
 <!-- Modal Pemberitahuan 100% Gratis & Dukungan Opsional Terpadu (Single Welcome Modal) -->

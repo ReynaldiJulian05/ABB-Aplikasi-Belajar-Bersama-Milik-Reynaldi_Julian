@@ -5,7 +5,7 @@
    ============================================================================ */
 "use strict";
 
-const CACHE_NAME = "abb-cache-v15-3-20261218";
+const CACHE_NAME = "abb-cache-v18-0-20261227";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -21,6 +21,7 @@ const PRECACHE_ASSETS = [
   "./src/css/05-print.css",
   "./src/css/06-v16-smp-sma-ux.css",
   "./src/css/07-v17-labs-search-dark.css",
+  "./src/css/08-v18-sscasn-router-workspace.css",
   "./src/js/01-engine-v13.js",
   "./src/js/02-data-stan.js",
   "./src/js/03-gen-stan.js",
@@ -48,6 +49,16 @@ const PRECACHE_ASSETS = [
   "./src/js/26-global-search.js",
   "./src/js/27-smpsma-labs-lks.js",
   "./src/js/28-tryout-pacing-remedial.js",
+  "./src/js/29-abb-router.js",
+  "./src/js/30-sscasn-doc-index.js",
+  "./src/js/31-sscasn-bank-2026.js",
+  "./src/js/32-skb-catalog.js",
+  "./src/js/33-lazy-loader.js",
+  "./src/js/34-refs-sscasn-ieee.js",
+  "./src/js/35-bm25-search.js",
+  "./src/js/36-sscasn-workspace-ui.js",
+  "./src/js/37-tryout-cat-2026.js",
+  "./src/js/38-expansion-suites.js",
   "./src/js/19-pwa-runtime.js"
 ];
 

@@ -1,0 +1,13 @@
+# Node & Build Dependencies
+node_modules/
+npm-debug.log*
+
+# Private / Copyrighted Reference PDFs (Never commit to public repository)
+knowledge-sources/private/
+*.pdf
+
+# Ephemeral OS & Editor Files
+.DS_Store
+Thumbs.db
+*.swp
+*~

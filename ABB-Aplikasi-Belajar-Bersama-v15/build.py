@@ -26,6 +26,7 @@ def main():
     os.makedirs(DIST_DIR, exist_ok=True)
     with open(INDEX_IN, "r", encoding="utf-8") as f:
         html = f.read()
+    html = re.sub(r'[ \t]*<base\s+href="/"\s*/?>\r?\n?', "", html, flags=re.I)
 
     # Inline CSS <link rel="stylesheet" href="./src/css/..." />
     css_blocks = []

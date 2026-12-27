@@ -1,14 +1,16 @@
 {
   "name": "abb-aplikasi-belajar-bersama",
-  "version": "15.0.0",
-  "description": "ABB — Aplikasi Belajar Bersama by Reynaldi Julian (100% Gratis, Offline-First Modular + PWA untuk SD Kelas 1-6, UTBK-SNBT & SPMB PKN STAN)",
+  "version": "18.0.0",
+  "description": "ABB — Aplikasi Belajar Bersama by Reynaldi Julian (100% Gratis, Offline-First Modular + PWA untuk SD/SMP/SMA, UTBK-SNBT, SSCASN CPNS/PPPK & SPMB PKN STAN)",
   "private": true,
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node ABB-Aplikasi-Belajar-Bersama-v15/build.js",
-    "lint": "node --check server.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/build.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/20-smp-sma-data.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/21-scratchpad.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/22-smp-sma-controller.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/23-ux-polish-init.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/24-smpsma-diagrams-bank.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/25-tryout-official-modes.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/26-global-search.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/27-smpsma-labs-lks.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/28-tryout-pacing-remedial.js",
-    "test": "node --test server.test.js abb-v16.test.js"
+    "validate:bank": "node tools/validate-bank.js",
+    "audit:links": "node tools/audit-ieee-links.js",
+    "lint": "node --check server.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/build.js && node --check tools/validate-bank.js && node --check tools/audit-ieee-links.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/02-data-stan.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/03-gen-stan.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/07-app-core.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/08-visual-engine.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/19-pwa-runtime.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/20-smp-sma-data.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/21-scratchpad.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/22-smp-sma-controller.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/23-ux-polish-init.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/24-smpsma-diagrams-bank.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/25-tryout-official-modes.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/26-global-search.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/27-smpsma-labs-lks.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/28-tryout-pacing-remedial.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/29-abb-router.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/30-sscasn-doc-index.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/31-sscasn-bank-2026.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/32-skb-catalog.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/33-lazy-loader.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/34-refs-sscasn-ieee.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/35-bm25-search.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/36-sscasn-workspace-ui.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/37-tryout-cat-2026.js && node --check ABB-Aplikasi-Belajar-Bersama-v15/src/js/38-expansion-suites.js",
+    "test": "node --test server.test.js abb-v16.test.js sscasn.test.js"
   },
   "dependencies": {
     "express": "^5.3.0"

@@ -636,7 +636,13 @@ const KidsVisualEngine = {
         referensi: "📖 Daftar Pustaka IEEE",
         pengaturan: "⚙️ Pengaturan & Profil"
       };
-      const modeLbl = this.activeMode === "SNBT" ? "🎓 Mode UTBK-SNBT" : "🏛️ Mode SPMB PKN STAN";
+      const modeLbl = this.activeMode === "SNBT"
+        ? "🎓 Mode UTBK-SNBT"
+        : this.activeMode === "CPNS"
+          ? "🛡️ Mode SSCASN CPNS"
+          : this.activeMode === "PPPK"
+            ? "🤝 Mode SSCASN PPPK"
+            : "🏛️ Mode SPMB PKN STAN";
       this.updateBreadcrumb([
         { label: "🏠 Beranda", action: "app.goHome()" },
         { label: modeLbl, action: `app.selectMode('${this.activeMode || "STAN"}', 'belajar')` },
