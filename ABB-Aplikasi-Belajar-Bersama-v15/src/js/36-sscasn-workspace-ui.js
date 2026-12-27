@@ -206,27 +206,58 @@
   function renderMateriTiu() {
     return `
       <h2 style="margin-top:0;">🧠 Rangkuman Materi TIU SKD CPNS 2026 <span class="badge-baru-2026">BARU 2026</span></h2>
-      <div class="abb-exp5-layer"><strong>1. Kemampuan Verbal</strong><ul style="margin:6px 0 0 18px;font-size:0.87rem;"><li>Analogi Kata (cek jenis &amp; arah hubungan kiri → kanan).</li><li>Silogisme Deduktif (Modus Tollens, kuantor sebagian, ekuivalensi).</li><li><span class="badge-baru-2026">BARU 2026</span> <strong>Penalaran Induktif:</strong> hindari klaim absolut, cari variabel perancu (confounding), bedakan korelasi vs kausalitas.</li><li>Analitis Pemeringkatan &amp; Penjadwalan Multi-Syarat.</li></ul></div>
-      <div class="abb-exp5-layer"><strong>2. Kemampuan Numerik</strong><ul style="margin:6px 0 0 18px;font-size:0.87rem;"><li>Deret Bertingkat, 2 Larik Campuran, &amp; Fibonacci Modifikasi.</li><li>Berhitung Cepat, Identitas Selisih Kuadrat, &amp; Pecahan Istimewa (12,5% = 1/8, 37,5% = 3/8).</li><li><span class="badge-baru-2026">BARU 2026</span> <strong>Perbandingan 3 Data (X, Y, Z):</strong> gunakan faktor pengali atau eliminasi suku yang sama.</li><li>Soal Cerita: Proyek Terhenti, Diskon Ganda + PPN, Kecepatan Berpapasan, &amp; Peluang.</li></ul></div>
-      <div class="abb-exp5-layer"><strong>3. Kemampuan Figural</strong><ul style="margin:6px 0 0 18px;font-size:0.87rem;"><li>Analogi, Ketidaksamaan, &amp; Serial Rotasi (45°/90°/180°).</li><li><span class="badge-baru-2026">BARU 2026</span> <strong>Matriks Figural 3×3 SVG:</strong> uraikan 3 aturan terpisah (rotasi baris, rotasi kolom, jumlah titik/warna).</li></ul></div>
-      <div style="margin-top:12px;"><button type="button" class="btn btn-primary btn-sm" onclick="app.startBaru2026Drill('CPNS')">🚀 Latih Soal TIU &amp; TKP BARU 2026</button></div>
+      <div class="abb-exp5-layer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>1. Kemampuan Verbal</strong>
+          <button type="button" class="btn btn-sm" onclick="app.startSubtesDrill('CPNS','TIU',{label:'TIU Verbal'})">📝 Latih TIU Verbal</button>
+        </div>
+        <ul style="margin:6px 0 0 18px;font-size:0.87rem;"><li>Analogi Kata (cek jenis &amp; arah hubungan kiri → kanan).</li><li>Silogisme Deduktif (Modus Tollens, kuantor sebagian, ekuivalensi).</li><li><span class="badge-baru-2026">BARU 2026</span> <strong>Penalaran Induktif:</strong> hindari klaim absolut, cari variabel perancu (confounding), bedakan korelasi vs kausalitas.</li><li>Analitis Pemeringkatan &amp; Penjadwalan Multi-Syarat (lengkap diagram meja SVG).</li></ul>
+      </div>
+      <div class="abb-exp5-layer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>2. Kemampuan Numerik</strong>
+          <button type="button" class="btn btn-sm" onclick="app.startSubtesDrill('CPNS','TIU',{label:'TIU Numerik & Pecahan'})">📝 Latih TIU Numerik</button>
+        </div>
+        <ul style="margin:6px 0 0 18px;font-size:0.87rem;"><li>Deret Bertingkat, 2 Larik Campuran, &amp; Fibonacci Modifikasi (lengkap busur loncatan SVG).</li><li>Berhitung Cepat, Pecahan Bertingkat, Identitas Selisih Kuadrat, &amp; Pecahan Istimewa (12,5% = 1/8, 37,5% = 3/8).</li><li><span class="badge-baru-2026">BARU 2026</span> <strong>Perbandingan 3 Data (X, Y, Z) &amp; Soal Tabel Data.</strong></li><li>Soal Cerita: Proyek Terhenti, Diskon Ganda + PPN, Kecepatan Berpapasan, &amp; Peluang.</li></ul>
+      </div>
+      <div class="abb-exp5-layer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>3. Kemampuan Figural</strong>
+          <button type="button" class="btn btn-sm" onclick="app.startSubtesDrill('CPNS','TIU',{keyword:'Figural',label:'TIU Figural & Matriks 3×3'})">📝 Latih TIU Figural</button>
+        </div>
+        <ul style="margin:6px 0 0 18px;font-size:0.87rem;"><li>Analogi, Ketidaksamaan, &amp; Serial Rotasi (45°/90°/180°).</li><li><span class="badge-baru-2026">BARU 2026</span> <strong>Matriks Figural 3×3 SVG:</strong> uraikan 3 aturan terpisah (rotasi baris, rotasi kolom, jumlah titik/warna).</li></ul>
+      </div>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="app.startSubtesDrill('CPNS','TIU',{label:'Semua Soal TIU CPNS'})">🧠 Latih Semua Soal TIU CPNS</button>
+        <button type="button" class="btn btn-sm" onclick="app.startSubtesDrill('CPNS','TIU',{baru2026Only:true,label:'TIU BARU 2026'})">✨ Latih Khusus TIU BARU 2026</button>
+      </div>
     `;
   }
 
   function renderMateriTkp() {
     const aspects = [
-      ["Pelayanan Publik", "Service continuity, aksesibilitas disabilitas (PermenPAN-RB 11/2024), tolak gratifikasi santun."],
-      ["Jejaring Kerja", "Solusi jangka pendek + pencegahan sistemik lintas unit (WoG)."],
-      ["Sosial Budaya", "Adaptif budaya lokal, toleransi ibadah, merangkul keberagaman tanpa mengorbankan aturan."],
-      ["Adaptasi TIK (BARU 2026)", "Zero password sharing, MFA, UU PDP 27/2022, deteksi phishing/CSIRT, verifikasi output AI."],
-      ["Profesionalisme", "Prioritas tenggat terukur + komunikasi proaktif + netralitas ASN UU 20/2023."],
-      ["Anti Radikalisme", "Klarifikasi sejuk berbasis sumber resmi + lapor berjenjang sesuai Perpres 7/2021."]
+      ["Pelayanan Publik", "Service continuity, aksesibilitas disabilitas (PermenPAN-RB 11/2024), tolak gratifikasi santun.", "Pelayanan"],
+      ["Jejaring Kerja", "Solusi jangka pendek + pencegahan sistemik lintas unit (WoG).", "Jejaring"],
+      ["Sosial Budaya", "Adaptif budaya lokal, toleransi ibadah, merangkul keberagaman tanpa mengorbankan aturan.", "Sosial"],
+      ["Adaptasi TIK (BARU 2026)", "Zero password sharing, MFA, UU PDP 27/2022, deteksi phishing/CSIRT, verifikasi output AI.", "TIK"],
+      ["Profesionalisme", "Prioritas tenggat terukur + komunikasi proaktif + netralitas ASN UU 20/2023.", "Profesional"],
+      ["Anti Radikalisme", "Klarifikasi sejuk berbasis sumber resmi + lapor berjenjang sesuai Perpres 7/2021.", "Radikal"]
     ];
     return `
       <h2 style="margin-top:0;">🤝 Rangkuman Materi TKP SKD CPNS 2026 &amp; Matriks Skor 5 vs 4</h2>
-      <p style="font-size:0.87rem;color:var(--text-muted);">Kunci skor <strong>5 poin</strong> dibandingkan 4 poin: <em>Proaktif + Berdampak Sistemik/Kolektif + Sesuai Regulasi/SOP + Komunikasi Santun</em>.</p>
-      ${aspects.map(([name, desc]) => `
-        <div class="abb-exp5-layer"><strong>${name}</strong><div style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">${desc}</div></div>`).join("")}
+      <p style="font-size:0.87rem;color:var(--text-muted);">Kunci skor <strong>5 poin</strong> dibandingkan 4 poin: <em>Proaktif + Berdampak Sistemik/Kolektif + Sesuai Regulasi/SOP + Komunikasi Santun</em>. Setiap soal TKP otomatis menampilkan <strong>Tabel Poin Nilai (1–5)</strong> setelah dijawab.</p>
+      ${aspects.map(([name, desc, kw]) => `
+        <div class="abb-exp5-layer">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${name}</strong>
+            <button type="button" class="btn btn-sm" onclick="app.startSubtesDrill('CPNS','TKP',{keyword:'${kw}',label:'TKP ${name.replace(/'/g, "")}'})">📝 Latih Soal</button>
+          </div>
+          <div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">${desc}</div>
+        </div>`).join("")}
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="app.startSubtesDrill('CPNS','TKP',{label:'Semua Soal TKP CPNS (Skor 5–1)'})">🤝 Latih Semua Soal TKP CPNS (Skor 5–1)</button>
+        <button type="button" class="btn btn-sm" onclick="app.startSubtesDrill('CPNS','TKP',{baru2026Only:true,label:'TKP Adaptasi TIK 2026'})">✨ Latih Khusus TKP Adaptasi TIK 2026</button>
+      </div>
     `;
   }
 

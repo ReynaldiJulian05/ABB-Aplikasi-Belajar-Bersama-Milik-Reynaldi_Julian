@@ -310,7 +310,10 @@
                   <div style="display:flex;flex-wrap:wrap;gap:4px;">
                     ${(m.refs || []).map(no => `<button type="button" class="badge" style="border:none;cursor:pointer;background:#e0e7ff;color:#1e3a8a;" onclick="app.copyIeeeRef && app.copyIeeeRef(${no})">IEEE [${no}]</button>`).join("")}
                   </div>
-                  <button type="button" class="btn btn-sm ${isRead ? "btn-success" : ""}" onclick="AbbKedinasanUI.toggleRead('${school.slug}','${m.id}')">${isRead ? "✅ Sudah Dibaca" : "☑️ Tandai Sudah Dibaca"}</button>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" style="background:${school.accent};border-color:${school.accent};" onclick="app.startSubtesDrill && app.startSubtesDrill('${school.modeKey}','${(school.domainSubtes && school.domainSubtes[i % school.domainSubtes.length]) || "ALL"}',{label:'${esc(school.shortName)} — Modul ${i + 1}'})">📝 Latih Soal Terkait</button>
+                    <button type="button" class="btn btn-sm ${isRead ? "btn-success" : ""}" onclick="AbbKedinasanUI.toggleRead('${school.slug}','${m.id}')">${isRead ? "✅ Sudah Dibaca" : "☑️ Tandai Sudah Dibaca"}</button>
+                  </div>
                 </div>
               </div>
             </details>`;

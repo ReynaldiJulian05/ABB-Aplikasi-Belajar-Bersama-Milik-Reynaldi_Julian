@@ -176,6 +176,9 @@
       sumber: String(raw.sumber || raw.sumberReferensi || "Bank Soal Pribadi Pengguna (ABB Studio)").trim(),
       tracks: [modeKey]
     };
+    if (typeof raw.imageDataUrl === "string" && /^data:image\/(?:png|jpeg|jpg|webp|svg\+xml);base64,/i.test(raw.imageDataUrl.trim())) {
+      out.imageDataUrl = raw.imageDataUrl.trim();
+    }
     if (skorOpsi) {
       out.skorOpsi = skorOpsi;
       if (modeKey === "PPPK") out.skor = skorOpsi;
@@ -457,8 +460,22 @@
           <div><label class="field-label">Sumber / Referensi (opsional)</label><input type="text" id="${pfx}_sumber" placeholder="Mis. Catatan Mandiri / Buku Resmi / UU..." /></div>
         </div>
         <div style="margin-bottom:10px;">
-          <label class="field-label">Narasi Pertanyaan <span style="color:var(--danger);">*</span></label>
-          <textarea id="${pfx}_soal" rows="3" placeholder="Tulis pertanyaan lengkap di sini..."></textarea>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+            <label class="field-label" style="margin:0;">Narasi Pertanyaan <span style="color:var(--danger);">*</span></label>
+            <div class="uqs-rich-toolbar">
+              <button type="button" class="btn btn-sm" onclick="AbbQuestionStudio.insertSnippet('${pfx}','table')" title="Sisipkan tabel Markdown 3×3">📊 Tabel 3×3</button>
+              <button type="button" class="btn btn-sm" onclick="AbbQuestionStudio.insertSnippet('${pfx}','frac')" title="Sisipkan pecahan bertingkat">½ Pecahan</button>
+              <button type="button" class="btn btn-sm" onclick="AbbQuestionStudio.insertSnippet('${pfx}','sqrt')" title="Sisipkan akar kuadrat">√ Akar</button>
+              <button type="button" class="btn btn-sm" onclick="AbbQuestionStudio.insertSnippet('${pfx}','pow')" title="Sisipkan pangkat">xⁿ Pangkat</button>
+              <label class="btn btn-sm" style="margin:0;cursor:pointer;" title="Unggah gambar lokal (PNG/JPG/WebP/SVG, maks 450 KB)">
+                🖼️ Gambar Lokal
+                <input type="file" id="${pfx}_imgFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" onchange="AbbQuestionStudio.handleImageUpload(event,'${pfx}')" />
+              </label>
+            </div>
+          </div>
+          <textarea id="${pfx}_soal" rows="4" placeholder="Tulis pertanyaan lengkap di sini... (Dukung tabel Markdown | A | B |, \\frac{a}{b}, \\sqrt{x}, x^{2})" oninput="AbbQuestionStudio.previewSingle('${pfx}',true)"></textarea>
+          <input type="hidden" id="${pfx}_imgData" value="" />
+          <div id="${pfx}_imgInfo" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;"></div>
         </div>
         <div class="uqs-options-grid">
           ${Array.from({ length: effOptCount }, (_, i) => `
@@ -608,7 +625,8 @@
       kesulitan: document.getElementById(`${pfx}_diff`)?.value || "Sedang",
       tips: document.getElementById(`${pfx}_tips`)?.value || "",
       pembahasan: document.getElementById(`${pfx}_bahas`)?.value || "",
-      sumberReferensi: document.getElementById(`${pfx}_sumber`)?.value || ""
+      sumberReferensi: document.getElementById(`${pfx}_sumber`)?.value || "",
+      imageDataUrl: document.getElementById(`${pfx}_imgData`)?.value || ""
     };
   }
 
@@ -654,17 +672,77 @@
         el.innerHTML = val.length >= 15 ? `<span style="color:var(--success);font-weight:600;">✅ Aman diacak (SE BKN 08/2023).</span>` : "";
       }
     },
-    previewSingle(pfx) {
+    insertSnippet(pfx, kind) {
+      const ta = document.getElementById(`${pfx}_soal`);
+      if (!ta) return;
+      const snippets = {
+        table: `\n| Kolom 1 | Kolom 2 | Kolom 3 |\n| --- | --- | --- |\n| Data A | 10 | 20 |\n| Data B | 15 | 25 |\n| Data C | 30 | 40 |\n`,
+        frac: `\\frac{a}{b}`,
+        sqrt: `\\sqrt{x}`,
+        pow: `x^{2}`
+      };
+      const snip = snippets[kind] || "";
+      const start = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+      const end = ta.selectionEnd != null ? ta.selectionEnd : ta.value.length;
+      ta.value = ta.value.slice(0, start) + snip + ta.value.slice(end);
+      ta.focus();
+      try { ta.setSelectionRange(start + snip.length, start + snip.length); } catch (_) {}
+      this.previewSingle(pfx, true);
+    },
+    handleImageUpload(event, pfx) {
+      const file = event.target.files && event.target.files[0];
+      const info = document.getElementById(`${pfx}_imgInfo`);
+      const hidden = document.getElementById(`${pfx}_imgData`);
+      if (!file) return;
+      if (file.size > 460 * 1024) {
+        if (info) info.innerHTML = `<span style="color:var(--danger);font-weight:700;">❌ Ukuran gambar melebihi 450 KB. Kompres terlebih dahulu agar penyimpanan browser tetap ringan.</span>`;
+        event.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = String(e.target?.result || "");
+        if (!/^data:image\/(?:png|jpeg|jpg|webp|svg\+xml);base64,/i.test(dataUrl)) {
+          if (info) info.innerHTML = `<span style="color:var(--danger);">❌ Format gambar tidak didukung (gunakan PNG/JPG/WebP/SVG).</span>`;
+          return;
+        }
+        if (hidden) hidden.value = dataUrl;
+        if (info) {
+          info.innerHTML = `<span style="color:var(--success);font-weight:600;">✅ Gambar lokal siap dilampirkan (${Math.round(file.size / 1024)} KB)</span> <button type="button" class="btn btn-sm" style="padding:2px 6px;font-size:0.75rem;margin-left:6px;" onclick="AbbQuestionStudio.clearUploadedImage('${pfx}')">✖️ Hapus</button>`;
+        }
+        this.previewSingle(pfx, true);
+      };
+      reader.readAsDataURL(file);
+    },
+    clearUploadedImage(pfx) {
+      const hidden = document.getElementById(`${pfx}_imgData`);
+      const fileEl = document.getElementById(`${pfx}_imgFile`);
+      const info = document.getElementById(`${pfx}_imgInfo`);
+      if (hidden) hidden.value = "";
+      if (fileEl) fileEl.value = "";
+      if (info) info.innerHTML = "";
+      this.previewSingle(pfx, true);
+    },
+    previewSingle(pfx, isLive) {
       const raw = collectSingle(pfx);
       const out = document.getElementById(`${pfx}_preview`);
       if (!out) return;
+      if (isLive && !raw.soal.trim() && !raw.imageDataUrl) {
+        out.innerHTML = "";
+        return;
+      }
       const letters = ["A", "B", "C", "D", "E"];
+      const R = global.AbbRichRender;
+      const stemHtml = R ? R.renderText(raw.soal || "(Belum ada narasi soal)") : esc(raw.soal || "(Belum ada narasi soal)");
+      const imgHtml = (R && raw.imageDataUrl) ? R.renderImageHtml(raw.imageDataUrl, raw.topik || "Gambar soal") : "";
+      const expHtml = R ? R.renderText(raw.pembahasan || "—") : esc(raw.pembahasan || "—");
       out.innerHTML = `
-        <div class="abb-exp5-layer" style="border-left:4px solid var(--primary);">
-          <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:4px;">PRATINJAU • ${esc(ui.mode)} • ${esc(raw.subtes)}${raw.kelas ? " • K" + raw.kelas : ""}</div>
-          <div style="font-weight:700;margin-bottom:6px;">${esc(raw.soal || "(Belum ada narasi soal)")}</div>
-          ${raw.opsi.map((o, i) => `<div style="font-size:0.84rem;padding:3px 0;${i === raw.kunci ? "color:var(--success);font-weight:700;" : ""}">${letters[i]}. ${esc(o || "—")} ${raw.skorOpsi ? `(${raw.skorOpsi[i]} pt)` : (i === raw.kunci ? "✅" : "")}</div>`).join("")}
-          <div style="font-size:0.82rem;margin-top:6px;color:var(--text-muted);"><strong>Pembahasan:</strong> ${esc(raw.pembahasan || "—")}</div>
+        <div class="uqs-live-preview">
+          <div style="font-size:0.76rem;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;">${isLive ? "⚡ Live Preview" : "👁️ Pratinjau"} • ${esc(ui.mode)} • ${esc(raw.subtes)}${raw.kelas ? " • K" + raw.kelas : ""}</div>
+          <div style="font-weight:600;margin-bottom:6px;">${stemHtml}</div>
+          ${imgHtml}
+          ${raw.opsi.map((o, i) => `<div style="font-size:0.84rem;padding:3px 0;${i === raw.kunci ? "color:var(--success);font-weight:700;" : ""}">${letters[i]}. ${R ? R.formatInlineMath(esc(o || "—")) : esc(o || "—")} ${raw.skorOpsi ? `(${raw.skorOpsi[i]} pt)` : (i === raw.kunci ? "✅" : "")}</div>`).join("")}
+          <div style="font-size:0.82rem;margin-top:6px;color:var(--text-muted);"><strong>Pembahasan:</strong> ${expHtml}</div>
         </div>`;
     },
     saveSingle(pfx) {
@@ -688,7 +766,10 @@
           : `✅ Soal berhasil ditambahkan ke ${ui.mode} (${nq.subtes}) & langsung aktif!`;
       }
       if (typeof app !== "undefined" && app.showToast) app.showToast(`➕ Soal baru masuk ke ${ui.mode}!`);
-      ["soal", "topik", "tips", "bahas", "sumber"].forEach(id => { const el = document.getElementById(`${pfx}_${id}`); if (el) el.value = ""; });
+      ["soal", "topik", "tips", "bahas", "sumber", "imgData"].forEach(id => { const el = document.getElementById(`${pfx}_${id}`); if (el) el.value = ""; });
+      const info = document.getElementById(`${pfx}_imgInfo`); if (info) info.innerHTML = "";
+      const fileEl = document.getElementById(`${pfx}_imgFile`); if (fileEl) fileEl.value = "";
+      const prev = document.getElementById(`${pfx}_preview`); if (prev) prev.innerHTML = "";
       for (let i = 0; i < 5; i++) { const el = document.getElementById(`${pfx}_opt_${i}`); if (el) el.value = ""; }
     },
     handleFile(event, pfx) {

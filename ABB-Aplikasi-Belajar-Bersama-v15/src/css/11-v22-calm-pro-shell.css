@@ -477,10 +477,20 @@ header.no-print .font-ctrl-group .btn-ghost {
 
 /* Comfortable reading measure for question stems & explanations */
 .q-text,
-.explanation-box,
-.abb-exp5-layer {
+.question-text {
   max-width: 78ch;
   line-height: 1.65;
+}
+.abb-ws-main,
+.abb-exp5-layer,
+.explanation-box {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  line-height: 1.65;
+}
+.abb-ws-shell {
+  align-items: stretch !important;
 }
 
 /* --- 4. MOBILE & IPAD (< 1024px) DRAWER + BOTTOM NAV --- */

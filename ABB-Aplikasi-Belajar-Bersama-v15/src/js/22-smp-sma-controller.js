@@ -564,7 +564,7 @@
           if (idx === q.kunci) cls += " correct";
           else if (idx === userChoice) cls += " wrong";
         }
-        return `<button type="button" class="${cls}" onclick="app.smpsmaAnswer('${q.id}', ${idx})"><span class="option-letter">${LETTERS[idx]}</span><span style="flex:1;">${esc(opt)}</span></button>`;
+        return `<button type="button" class="${cls}" onclick="app.smpsmaAnswer('${q.id}', ${idx})"><span class="option-letter">${LETTERS[idx]}</span><span style="flex:1;">${window.AbbRichRender ? window.AbbRichRender.formatInlineMath(esc(opt)) : esc(opt)}</span></button>`;
       }).join("");
 
       let notebookHtml = "";
@@ -583,8 +583,9 @@
             <div style="margin-top:6px;">
               ${isRight ? `<strong style="color:var(--success);">✅ Jawaban Anda Benar! (+1 ⭐)</strong>` : `<strong style="color:var(--danger);">❌ Belum Tepat.</strong> Kunci benar: <strong>Opsi ${LETTERS[q.kunci]}</strong>.`}
             </div>
-            <div class="notebook-section"><strong>1. Konsep / Rumus Inti:</strong><div style="margin-top:4px;font-size:0.93rem;">${esc(q.konsepInti)}</div></div>
-            <div class="notebook-section"><strong>2. Langkah Pengerjaan &amp; Pembahasan:</strong><div style="margin-top:4px;font-size:0.93rem;">${esc(q.pembahasan)}</div></div>
+            <div class="notebook-section"><strong>1. Konsep / Rumus Inti:</strong><div style="margin-top:4px;font-size:0.93rem;">${window.AbbRichRender ? window.AbbRichRender.renderText(q.konsepInti) : esc(q.konsepInti)}</div></div>
+            <div class="notebook-section"><strong>2. Langkah Pengerjaan &amp; Pembahasan:</strong><div style="margin-top:4px;font-size:0.93rem;">${window.AbbRichRender ? window.AbbRichRender.renderText(q.pembahasan) : esc(q.pembahasan)}</div></div>
+            ${window.AbbRichRender ? window.AbbRichRender.renderPostVisuals(q, userChoice) : ""}
             <div class="notebook-section" style="border-left:4px solid ${m.color};"><strong>3. ✍️ Poin Ringkas Siap Catat:</strong><ul style="margin:6px 0 0 18px;font-size:0.92rem;"><li><strong>Trik Cepat:</strong> ${esc(q.tips)}</li><li><strong>Aturan Emas:</strong> ${esc(q.aturanEmas)}</li><li><strong>Sumber Resmi:</strong> ${esc(q.sumberReferensi)} ${Array.isArray(q.ieeeRefNos) ? q.ieeeRefNos.map(no => `<button type="button" class="badge" style="border:none;cursor:pointer;background:#e0e7ff;color:#1e3a8a;" onclick="app.openGlobalTab('referensi','${m.jenjang}')">[${no}]</button>`).join(" ") : ""} ${q.sumberUrl ? `<a href="${q.sumberUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;text-decoration:underline;margin-left:4px;">📖 SIBI</a>` : ""}</li></ul></div>
           </div>`;
       }
@@ -610,7 +611,8 @@
           <button type="button" class="btn btn-sm" onclick="AbbTTS.speak(decodeURIComponent('${ttsPayload}'), '${ttsLang}')">🔊 Dengarkan Soal (${ttsLang === "en-US" ? "EN" : "ID"})</button>
           <button type="button" class="btn btn-sm" onclick="AbbTTS.stop()">⏹️ Stop</button>
         </div>
-        <div class="question-text">${esc(q.soal)}</div>
+        <div class="question-text">${window.AbbRichRender ? window.AbbRichRender.renderText(q.soal) : esc(q.soal)}</div>
+        ${window.AbbRichRender ? window.AbbRichRender.renderPreVisuals(q) : ""}
         ${q.visualSvg ? `<div class="question-visual" style="margin:12px 0;text-align:center;">${q.visualSvg}</div>` : ""}
         ${tipOpen ? `<div class="tips-box"><strong>💡 Trik Cepat:</strong> ${esc(q.tips)}</div>` : ""}
         <div class="options-list">${optionsHtml}</div>
@@ -801,10 +803,11 @@
               <div><strong>Soal ${i + 1} / ${st.questions.length}</strong> <span class="badge" style="background:${m.color};color:#fff;margin-left:6px;">${esc(q.mapel)}</span></div>
               <span style="font-size:0.8rem;color:var(--text-muted);">${esc(q.topik)}</span>
             </div>
-            <div class="question-text">${esc(q.soal)}</div>
+            <div class="question-text">${window.AbbRichRender ? window.AbbRichRender.renderText(q.soal) : esc(q.soal)}</div>
+            ${window.AbbRichRender ? window.AbbRichRender.renderPreVisuals(q) : ""}
             ${q.visualSvg ? `<div class="question-visual" style="margin:10px 0;text-align:center;">${q.visualSvg}</div>` : ""}
             <div class="options-list">
-              ${q.opsi.map((o, oi) => `<button type="button" class="option-item ${sel === oi ? "selected" : ""}" onclick="app.smpsmaTryOutPick(${oi})"><span class="option-letter">${LETTERS[oi]}</span><span style="flex:1;">${esc(o)}</span></button>`).join("")}
+              ${q.opsi.map((o, oi) => `<button type="button" class="option-item ${sel === oi ? "selected" : ""}" onclick="app.smpsmaTryOutPick(${oi})"><span class="option-letter">${LETTERS[oi]}</span><span style="flex:1;">${window.AbbRichRender ? window.AbbRichRender.formatInlineMath(esc(o)) : esc(o)}</span></button>`).join("")}
             </div>
             <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap;">
               <div style="display:flex;gap:6px;">

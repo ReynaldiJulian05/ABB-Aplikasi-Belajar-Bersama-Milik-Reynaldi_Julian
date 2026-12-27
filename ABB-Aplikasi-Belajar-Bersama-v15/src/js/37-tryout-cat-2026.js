@@ -229,10 +229,36 @@
     renderCatQuestion() {
       if (_prevRenderCat) _prevRenderCat();
       const st = this.toState;
-      if (!st || st.isSd || !isSkdCatMode(st.mode)) return;
-      saveCatResume(st);
+      if (!st || st.isSd) return;
+      if (isSkdCatMode(st.mode)) saveCatResume(st);
       const card = document.getElementById("catQuestionCard");
-      if (!card || card.querySelector(".cat-jump-tabs")) return;
+      if (!card) return;
+
+      // Apply v23 Rich Renderer (fractions, tables, local images, SVG diagrams) for ALL CAT modes
+      const q = st.questions && st.questions[st.currentIdx];
+      if (q && global.AbbRichRender) {
+        const qEl = card.querySelector(".question-text");
+        if (qEl && q.soal && /\\frac|\\sqrt|\^\{|_\{|\\times|\\div|\|.*\|/.test(q.soal)) {
+          qEl.innerHTML = global.AbbRichRender.renderText(q.soal);
+        }
+        const oldVis = card.querySelector(".abb-v23-pre-vis");
+        if (oldVis) oldVis.remove();
+        const preHtml = global.AbbRichRender.renderPreVisuals(q);
+        if (preHtml && qEl) {
+          const wrap = document.createElement("div");
+          wrap.className = "abb-v23-pre-vis";
+          wrap.innerHTML = preHtml;
+          qEl.insertAdjacentElement("afterend", wrap);
+        }
+        card.querySelectorAll(".options-list .option-item").forEach((btn, idx) => {
+          const rawOpt = q.opsi && q.opsi[idx];
+          if (!rawOpt || !/\\frac|\\sqrt|\^\{|_\{|\\times|\\div|\\pm|\\le|\\ge|\\neq|\\pi/.test(rawOpt)) return;
+          const spans = btn.querySelectorAll("span");
+          if (spans[1]) spans[1].innerHTML = global.AbbRichRender.formatInlineMath(global.AbbRichRender.esc(rawOpt));
+        });
+      }
+
+      if (!isSkdCatMode(st.mode) || card.querySelector(".cat-jump-tabs")) return;
       const firstTwk = st.questions.findIndex(q => q.subtes === "TWK");
       const firstTiu = st.questions.findIndex(q => q.subtes === "TIU");
       const firstTkp = st.questions.findIndex(q => q.subtes === "TKP");

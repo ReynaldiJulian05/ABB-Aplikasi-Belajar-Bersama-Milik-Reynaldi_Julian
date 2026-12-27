@@ -5,7 +5,7 @@
    ============================================================================ */
 "use strict";
 
-const CACHE_NAME = "abb-cache-v22-0-20261227";
+const CACHE_NAME = "abb-cache-v23-0-20261227";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -25,6 +25,7 @@ const PRECACHE_ASSETS = [
   "./src/css/09-v19-ui-polish.css",
   "./src/css/10-v21-fluid-responsive.css",
   "./src/css/11-v22-calm-pro-shell.css",
+  "./src/css/12-v23-rich-math-table.css",
   "./src/js/01-engine-v13.js",
   "./src/js/02-data-stan.js",
   "./src/js/03-gen-stan.js",
@@ -71,6 +72,8 @@ const PRECACHE_ASSETS = [
   "./src/js/45-kedinasan-parametric-gen.js",
   "./src/js/46-public-question-index.js",
   "./src/js/47-v22-app-shell.js",
+  "./src/js/48-rich-math-table-visuals.js",
+  "./src/js/49-rich-visual-bank-v23.js",
   "./src/js/19-pwa-runtime.js"
 ];
 

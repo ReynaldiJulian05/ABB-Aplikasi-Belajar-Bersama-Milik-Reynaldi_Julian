@@ -451,6 +451,37 @@ const app = {
     this.renderStudyQuestion();
   },
 
+  startSubtesDrill(mode, subtes, opts) {
+    const options = opts || {};
+    const targetMode = mode || this.activeMode || "CPNS";
+    this.selectMode(targetMode, "belajar");
+    const subEl = document.getElementById("studySubtes");
+    const searchEl = document.getElementById("studySearch");
+    const diffEl = document.getElementById("studyDiff");
+    const setEl = document.getElementById("studySetSize");
+    if (diffEl) diffEl.value = "ALL";
+    if (setEl) setEl.value = "ALL";
+    if (searchEl) searchEl.value = options.keyword || "";
+    if (subEl) {
+      const hasOpt = Array.from(subEl.options).some(o => o.value === subtes);
+      subEl.value = hasOpt ? subtes : "ALL";
+    }
+    this.applyStudyFilters(false);
+    if (options.baru2026Only && Array.isArray(this.studyFiltered)) {
+      const onlyNew = this.studyFiltered.filter(q => q && q.isBaru2026);
+      if (onlyNew.length) {
+        this.studyFiltered = onlyNew;
+        const prog = this.getCurrentProgress();
+        if (prog) prog.index = 0;
+        this.updateStudyProgressUI();
+        this.renderStudyQuestion();
+      }
+    }
+    if (options.label && typeof this.showToast === "function") {
+      this.showToast(`🎯 Menampilkan latihan: ${options.label} (${this.studyFiltered.length} soal)`);
+    }
+  },
+
   updateStudyProgressUI() {
     const prog = this.getCurrentProgress();
     const total = this.studyFiltered.length;

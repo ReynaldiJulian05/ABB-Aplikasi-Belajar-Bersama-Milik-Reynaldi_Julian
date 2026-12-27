@@ -1,0 +1,292 @@
+/* ============================================================================
+   ABB — Aplikasi Belajar Bersama v23.0 | 12-v23-rich-math-table.css
+   100% Offline Rich Math (Stacked Fractions, Roots, Powers), Responsive Tables,
+   TKP/PPPK Score Tables, SVG Series Jump Arcs, Seating Diagrams & Wartegg Guide
+   ============================================================================ */
+
+/* --- 1. Stacked Math Fractions, Roots, Superscript & Subscript --- */
+.abb-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  padding: 0 2px;
+  font-size: 0.92em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.abb-frac > .abb-num {
+  border-bottom: 1.6px solid currentColor;
+  padding: 0 4px 2px;
+  width: 100%;
+  text-align: center;
+}
+.abb-frac > .abb-den {
+  padding: 2px 4px 0;
+  width: 100%;
+  text-align: center;
+}
+/* Nested fractions inside fractions stay legible */
+.abb-frac .abb-frac {
+  font-size: 0.84em;
+  margin: 1px 0;
+}
+.abb-frac .abb-frac > .abb-num {
+  border-bottom-width: 1.2px;
+}
+
+.abb-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+.abb-sqrt-sign {
+  font-size: 1.15em;
+  line-height: 1;
+  padding-right: 1px;
+  align-self: center;
+}
+.abb-sqrt-idx {
+  font-size: 0.68em;
+  vertical-align: super;
+  margin-right: -2px;
+  align-self: flex-start;
+  line-height: 1;
+}
+.abb-sqrt-body {
+  border-top: 1.5px solid currentColor;
+  padding: 1px 4px 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.abb-math-inline {
+  font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.01em;
+}
+
+/* --- 2. Responsive Data & Score Tables --- */
+.abb-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.abb-rich-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 280px;
+  font-variant-numeric: tabular-nums;
+}
+.abb-rich-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 8px 12px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.abb-rich-table th,
+.abb-rich-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.abb-rich-table th:last-child,
+.abb-rich-table td:last-child {
+  border-right: none;
+}
+.abb-rich-table tr:last-child td {
+  border-bottom: none;
+}
+.abb-rich-table thead th {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.abb-rich-table tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.06);
+}
+.abb-rich-table .is-num {
+  text-align: right;
+}
+.abb-rich-table .is-center {
+  text-align: center;
+}
+.abb-score-table-wrap tr.is-best td {
+  background: rgba(22, 163, 74, 0.12);
+  font-weight: 700;
+}
+.abb-score-table-wrap tr.is-chosen:not(.is-best) td {
+  background: rgba(29, 78, 216, 0.09);
+}
+
+/* --- 3. Inline SVG Series Arcs & Seating Diagrams --- */
+.abb-visual-card {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.abb-visual-card-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.abb-visual-card svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  color: var(--text);
+}
+.abb-rich-img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  margin: 10px auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  object-fit: contain;
+}
+
+/* --- 4. Wartegg 8-Box Visual Guide Grid --- */
+.wartegg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.wartegg-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wartegg-card svg {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+}
+.wartegg-card h4 {
+  margin: 0;
+  font-size: 0.86rem;
+}
+.wartegg-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+@media (max-width: 960px) {
+  .wartegg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .wartegg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- 5. Studio Rich Toolbar & Live Preview --- */
+.uqs-rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  align-items: center;
+}
+.uqs-live-preview {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+.uqs-live-preview-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+@media print {
+  .abb-table-scroll {
+    overflow: visible !important;
+    border-color: #94a3b8 !important;
+  }
+  .abb-visual-card {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    break-inside: avoid;
+  }
+  .abb-frac > .abb-num {
+    border-bottom-color: #000000 !important;
+  }
+}
+
+/* --- 6. Mobile 390px Polish (v23.0 Browser QA) --- */
+@media (max-width: 640px) {
+  .topbar-inner,
+  .header-actions,
+  .abb-topbar-actions {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+  }
+  .header-actions > .btn,
+  .abb-topbar-actions > .btn {
+    white-space: normal !important;
+    max-width: 100%;
+    padding: 6px 10px !important;
+    font-size: 0.78rem !important;
+  }
+  [data-uqs-host] .sub-tabs,
+  [data-uqs-host] .uqs-mode-tabs {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+  }
+  [data-uqs-host] select {
+    min-width: 96px;
+    max-width: 100%;
+  }
+  [data-uqs-host] .grid-4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+

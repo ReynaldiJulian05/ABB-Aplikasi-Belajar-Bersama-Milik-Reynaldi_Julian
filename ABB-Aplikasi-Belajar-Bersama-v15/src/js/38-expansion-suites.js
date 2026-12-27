@@ -356,6 +356,53 @@
             <span id="starSelfScoreOut" style="font-size:0.85rem;font-weight:700;margin-left:8px;"></span>
           </div>
         </div>
+
+        <div class="abb-exp5-layer" style="margin-top:14px;">
+          <h3 style="margin:0 0 6px;">🧩 Panduan Visual Tes Wartegg (8 Kotak Stimulus SVG — 100% Offline)</h3>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0 0 10px;">Gunakan panduan ini untuk melatih keseimbangan <em>benda hidup vs benda mati</em>, kerapian garis, serta urutan pengerjaan (disarankan mulai dari kotak yang paling mudah/organik).</p>
+          <div class="wartegg-grid">
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 1 • Titik Tengah</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 1 titik tengah"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="3.6" fill="currentColor"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Adaptasi &amp; pusat diri.<br/><strong>Ide:</strong> Jam dinding, bunga, kompas.</div>
+            </div>
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 2 • Garis Gelombang</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 2 garis gelombang"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 30 Q30 18 38 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Emosi &amp; empati sosial.<br/><strong>Ide:</strong> Burung terbang, daun, ombak.</div>
+            </div>
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 3 • 3 Garis Naik</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 3 tiga garis meningkat"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><line x1="22" y1="88" x2="22" y2="66" stroke="currentColor" stroke-width="2.6"/><line x1="34" y1="88" x2="34" y2="52" stroke="currentColor" stroke-width="2.6"/><line x1="46" y1="88" x2="46" y2="38" stroke="currentColor" stroke-width="2.6"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Ambisi &amp; arah karier.<br/><strong>Ide:</strong> Tangga naik, gedung bertingkat, grafik.</div>
+            </div>
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 4 • Kotak Hitam</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 4 kotak hitam kanan atas"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><rect x="66" y="20" width="14" height="14" fill="currentColor"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Cara hadapi tekanan/beban.<br/><strong>Ide:</strong> Jendela gedung, papan catur, loker.</div>
+            </div>
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 5 • Dua Garis Tegak</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 5 dua garis tegak berhadapan"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><line x1="18" y1="80" x2="44" y2="54" stroke="currentColor" stroke-width="2.6"/><line x1="36" y1="36" x2="62" y2="62" stroke="currentColor" stroke-width="2.6"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Ketegasan &amp; daya juang.<br/><strong>Ide:</strong> Senter, roket, payung, raket.</div>
+            </div>
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 6 • Garis Siku Terpisah</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 6 garis horizontal dan vertikal terpisah"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><line x1="18" y1="32" x2="54" y2="32" stroke="currentColor" stroke-width="2.6"/><line x1="72" y1="38" x2="72" y2="74" stroke="currentColor" stroke-width="2.6"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Logika &amp; sintesis analitis.<br/><strong>Ide:</strong> Monitor/laptop, buku, bingkai foto.</div>
+            </div>
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 7 • Titik Melengkung</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 7 titik melengkung"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="62" cy="60" r="2.2" fill="currentColor"/><circle cx="70" cy="56" r="2.2" fill="currentColor"/><circle cx="76" cy="49" r="2.2" fill="currentColor"/><circle cx="77" cy="40" r="2.2" fill="currentColor"/><circle cx="72" cy="32" r="2.2" fill="currentColor"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Kepekaan &amp; ketelitian.<br/><strong>Ide:</strong> Rangkaian bunga, jejak kaki, kalung.</div>
+            </div>
+            <div class="wartegg-card">
+              <div class="wartegg-card-head">Kotak 8 • Lengkungan Besar</div>
+              <svg viewBox="0 0 100 100" width="92" height="92" aria-label="Stimulus Wartegg Kotak 8 lengkungan besar"><rect x="4" y="4" width="92" height="92" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 42 Q50 18 82 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              <div class="wartegg-tip"><strong>Aspek:</strong> Perlindungan &amp; kepemimpinan.<br/><strong>Ide:</strong> Payung, helm, atap rumah, jembatan.</div>
+            </div>
+          </div>
+        </div>
       </div>`;
   }
 
